@@ -29,6 +29,35 @@
   #credNote button { font-size: 12.5px; padding: 4px 9px; border-color: var(--line); color: var(--text); }
   #shellVer { color: #6f6f6f; font-size: 11px; white-space: nowrap; }
   nav button.setbtn { border-color: var(--line); font-size: 13px; padding: 6px 12px; }
+  /* 11/30 판 143 반응형: PC는 한 줄 그대로 · 좁아지면 탭이 두 줄로 접힘 · 휴대폰(760px 이하)은 [☰ 지금 화면 ▾]를 누르면 메뉴가 펼쳐짐 */
+  .tabs { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+  .menubtn { display: none; }
+  .navshade { position: fixed; inset: 0; z-index: 15; background: rgba(0, 0, 0, .45); }
+  .navshade[hidden] { display: none; }
+  @media (pointer: coarse) { nav button, nav a { min-height: 40px; } }
+  @media (max-width: 760px) {
+    nav { position: relative; z-index: 20; flex-wrap: wrap; padding: 6px 8px; }
+    nav .sp, nav #admin { display: none; }
+    nav .menubtn { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 7px 12px;
+      color: var(--ink); background: var(--accent); border-color: var(--accent); font-weight: 700; font-size: 15px; }
+    nav .menubtn:hover { color: var(--ink); background: var(--accent); }
+    .menubtn .cur { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+    .menubtn .mi, .menubtn .ca { flex: none; }
+    nav.open .menubtn .ca { transform: rotate(180deg); }
+    .tabs { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 30; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+      padding: 10px; background: var(--bar); border-bottom: 1px solid var(--line); box-shadow: 0 14px 28px rgba(0, 0, 0, .5); max-height: calc(100dvh - 64px); overflow-y: auto; }
+    nav.open .tabs { display: grid; }
+    .tabs button { min-height: 48px; font-size: 15px; text-align: left; padding: 10px 14px; color: var(--text); background: #2a2a2a; border-color: #343434; white-space: normal; }
+    .tabs button:hover { color: var(--text); background: #333; }
+    .tabs button[aria-selected="true"] { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+    nav button.setbtn { min-height: 40px; }
+    #credNote { order: 5; flex-basis: 100%; white-space: normal; }
+    #helperGet { order: 6; }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    nav.open .tabs { animation: vtDrop .14s ease-out; }
+    @keyframes vtDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  }
   .panes { position: relative; min-height: 0; }
   iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #fff; }
   #pBright { background: #242424; }
@@ -50,6 +79,8 @@
 </head>
 <body>
   <nav role="tablist" aria-label="작업 고르기">
+    <button type="button" id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="tabList" aria-label="메뉴 열기, 지금 화면: 사진 밝기 조절"><span class="mi" aria-hidden="true">☰</span><span class="cur" id="menuCur">사진 밝기 조절</span><span class="ca" aria-hidden="true">▾</span></button>
+    <div class="tabs" id="tabList" role="none">
     <button role="tab" id="tBright" aria-controls="pBright" aria-selected="true">사진 밝기 조절</button>
     <button role="tab" id="tAuto" aria-controls="pAuto" aria-selected="false">쇼핑몰 자동화</button>
     <button role="tab" id="tLeave" aria-controls="pLeave" aria-selected="false">연차 관리</button>
@@ -60,13 +91,15 @@
     <button role="tab" id="tTax" aria-controls="pTax" aria-selected="false">세금계산서</button>
     <button role="tab" id="tSms" aria-controls="pSms" aria-selected="false">문자보내기</button><!-- 11/25 사장님: 세금계산서 오른쪽 · 사장 비밀번호로만 -->
     <button role="tab" id="tDesign" aria-controls="pDesign" aria-selected="false">디자인 편집기</button>
+    </div>
     <span class="sp"></span>
     <span id="credNote" role="status" hidden></span>
     <a id="helperGet" class="need" href="vt-helper-install.cmd" download="작업실_도우미_설치.cmd" hidden title="위드유 엑셀을 이 PC 바탕화면에 바로 저장하려면 도우미가 있어야 해요. 받은 파일을 한 번 실행하면 끝나요(PC마다 한 번). 설치했는데도 이 단추가 보이면 주소창 왼쪽 자물쇠에서 「로컬 네트워크 액세스」를 허용으로 바꿔 주세요.">PC 도우미 설치</a>
     <a id="admin" href="#" target="_blank" rel="noopener" hidden>새 탭에서 열기</a>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 142</span>
+    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 143</span>
   </nav>
+  <div class="navshade" id="navShade" hidden></div>
   <div class="panes">
     <iframe id="pBright" role="tabpanel" aria-labelledby="tBright" title="사진 밝기 조절" src="brightness.html" allow="clipboard-read; clipboard-write"></iframe>
     <iframe id="pAuto" role="tabpanel" aria-labelledby="tAuto" title="쇼핑몰 자동화" hidden allow="clipboard-write"></iframe>
@@ -103,6 +136,17 @@
     var NEED = { auto: 'any', pick: 'any', leave: 'any', filter: 'owner', sale: 'owner', consign: 'owner', sales: 'owner', tax: 'owner', sms: 'owner', design: 'owner', settings: 'owner' }, CUR = 'bright';   // 11/24 설정(연결 · 로그인 · 알림 · 비밀번호) = 사장만
     var TITLE = { auto: '쇼핑몰 자동화', pick: '배송관리', leave: '연차 관리', filter: '필터 통계', sale: '세일 관리', consign: '위탁 정산', sales: '매출 통계', tax: '세금계산서', sms: '문자보내기', design: '디자인 편집기', settings: '설정' };
     var gate = document.getElementById('pwGate'), pwIn = document.getElementById('pwIn'), pwMsg = document.getElementById('pwMsg'), pwOk = document.getElementById('pwOk');
+    // 11/30 판 143: 휴대폰 메뉴(☰ 지금 화면 ▾) — 누르면 탭 목록이 펼쳐지고, 탭을 고르거나 바깥 · Esc를 누르면 닫힘. 넓어지면 저절로 닫힘
+    var navEl = document.querySelector('nav'), menuBtn = document.getElementById('menuBtn'), menuCur = document.getElementById('menuCur'), navShade = document.getElementById('navShade');
+    function menuOpen(on) {
+      navEl.classList.toggle('open', !!on); menuBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); navShade.hidden = !on;
+      if (on) { var sel = document.querySelector('#tabList [aria-selected="true"]') || document.querySelector('#tabList button'); try { sel.focus(); } catch (e) {} }
+    }
+    menuBtn.onclick = function () { menuOpen(!navEl.classList.contains('open')); };
+    navShade.onclick = function () { menuOpen(false); };
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navEl.classList.contains('open')) { menuOpen(false); try { menuBtn.focus(); } catch (x) {} } });
+    var wideMq = window.matchMedia ? window.matchMedia('(min-width: 761px)') : null;
+    if (wideMq) { var onWide = function (m) { if (m.matches) menuOpen(false); }; if (wideMq.addEventListener) wideMq.addEventListener('change', onWide); else if (wideMq.addListener) wideMq.addListener(onWide); }
     function sess() { try { var s = JSON.parse(sessionStorage.getItem('autoPw') || 'null'); return s && s.token ? s : null; } catch (e) { return null; } }
     function pass(need) { var s = sess(); if (!s) return null; if (need === 'owner' && s.role !== 'owner') return null; return s; }
     function askPw(name) {
@@ -175,6 +219,9 @@
     window.addEventListener('message', function (e) { if ((e.data || {}).vt === 'vtReady' && /\.googleusercontent\.com$/.test(e.origin)) { credOk = true; clearTimeout(credT); clearTimeout(credT2); if (!CRED) credSay(''); } });
     function show(name) {
       CUR = name;
+      var curName = name === 'bright' ? '사진 밝기 조절' : name === 'pick' ? '쇼핑몰 자동화' : (TITLE[name] || '');   // 휴대폰 메뉴 단추에 지금 화면 이름(찾는 목록은 쇼핑몰 자동화 안)
+      menuCur.textContent = curName; menuBtn.setAttribute('aria-label', '메뉴 열기, 지금 화면: ' + curName);
+      if (navEl.classList.contains('open')) menuOpen(false);
       var locked = NEED[name] && !pass(NEED[name]);
       Object.keys(tabs).forEach(function (k) {
         var on = k === name, tb = document.getElementById(tabs[k][0]);
