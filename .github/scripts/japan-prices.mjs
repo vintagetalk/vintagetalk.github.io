@@ -44,8 +44,9 @@ function price(it) {
   const inVat = ivat + c.inVatUsd * U.send + c.inVatKrw; // 돌려받는 매입 부가세
   const supply = out - inVat + c.margin;                  // 공급가액(남는 돈 포함)
   const sale = supply * 1.1;                              // 부가세 포함 판매가
-  const bale = it.bales ? sale / it.bales : sale / it.kg * it.baleKg;
-  return { container: Math.ceil(sale / 10000) * 10000, bale: Math.ceil(bale / 1000) * 1000 };
+  // 베일 크기를 모르는 종류(톤백 등)는 베일 값 없이 컨테이너 값만
+  const bale = it.bales ? sale / it.bales : (it.baleKg ? sale / it.kg * it.baleKg : 0);
+  return { container: Math.ceil(sale / 10000) * 10000, bale: bale ? Math.ceil(bale / 1000) * 1000 : 0 };
 }
 
 const rows = Object.entries(c.items || {}).filter(([, it]) => it.show !== false).map(([k, it]) => [k, price(it)]);
@@ -60,7 +61,7 @@ const out = [
   `  basisDate: "${J.date}",`,
   `  rate: { jpy100: ${J.base}, source: "하나은행 매매기준율" },`,
   "  items: {",
-  rows.map(([k, p]) => `    "${k}": { container: ${p.container}, bale: ${p.bale} }`).join(",\n"),
+  rows.map(([k, p]) => `    "${k}": { container: ${p.container}` + (p.bale ? `, bale: ${p.bale}` : "") + " }").join(",\n"),
   "  }",
   "};",
   ""
