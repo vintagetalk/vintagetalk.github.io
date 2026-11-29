@@ -6,6 +6,7 @@ window.VT_PRICES = {
   items: {
     "hokkaido": { container: 17510000, bale: 266000 },
     "hardoff-hokkaido": { container: 18270000, bale: 287000 },
+    "hardoff-yamaguchi": { container: 11150000 },
     "bookoff-hokkaido": { container: 23380000, bale: 360000 },
     "2nd-kanto": { container: 23380000, bale: 360000 },
     "shikoku": { container: 18350000, bale: 156000 }
