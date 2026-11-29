@@ -2,12 +2,12 @@
 // 컨테이너는 1만 원, 베일은 1천 원 단위로 올림. 모두 부가세 포함.
 window.VT_PRICES = {
   basisDate: "2026-11-27",
-  rate: { jpy100: 843.52, source: "하나은행 매매기준율" },
+  rate: { jpy100: 838.87, source: "하나은행 매매기준율" },
   items: {
-    "hokkaido": { container: 17580000, bale: 267000 },
-    "hardoff-hokkaido": { container: 18350000, bale: 289000 },
-    "bookoff-hokkaido": { container: 23480000, bale: 361000 },
-    "2nd-kanto": { container: 23480000, bale: 361000 },
-    "shikoku": { container: 18420000, bale: 156000 }
+    "hokkaido": { container: 17510000, bale: 266000 },
+    "hardoff-hokkaido": { container: 18270000, bale: 287000 },
+    "bookoff-hokkaido": { container: 23380000, bale: 360000 },
+    "2nd-kanto": { container: 23380000, bale: 360000 },
+    "shikoku": { container: 18350000, bale: 156000 }
   }
 };
