@@ -89,6 +89,7 @@
     <button role="tab" id="tSales" aria-controls="pSales" aria-selected="false">매출 통계</button>
     <button role="tab" id="tConsign" aria-controls="pConsign" aria-selected="false">위탁 정산</button><!-- 11/25 사장님: 매출 통계와 자리 바꿈(매출 통계 → 위탁 정산 → 세금계산서) -->
     <button role="tab" id="tTax" aria-controls="pTax" aria-selected="false">세금계산서</button>
+    <button role="tab" id="tCleanup" aria-controls="pCleanup" aria-selected="false">FTP삭제</button>
     <button role="tab" id="tSms" aria-controls="pSms" aria-selected="false">문자보내기</button><!-- 11/25 사장님: 세금계산서 오른쪽 · 사장 비밀번호로만 -->
     <button role="tab" id="tDesign" aria-controls="pDesign" aria-selected="false">디자인 편집기</button>
     </div>
@@ -97,11 +98,12 @@
     <a id="helperGet" class="need" href="vt-helper-install.cmd" download="작업실_도우미_설치.cmd" hidden title="위드유 엑셀을 이 PC 바탕화면에 바로 저장하려면 도우미가 있어야 해요. 받은 파일을 한 번 실행하면 끝나요(PC마다 한 번). 설치했는데도 이 단추가 보이면 주소창 왼쪽 자물쇠에서 「로컬 네트워크 액세스」를 허용으로 바꿔 주세요.">PC 도우미 설치</a>
     <a id="admin" href="#" target="_blank" rel="noopener" hidden>새 탭에서 열기</a>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 143</span>
+    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 144</span>
   </nav>
   <div class="navshade" id="navShade" hidden></div>
   <div class="panes">
     <iframe id="pBright" role="tabpanel" aria-labelledby="tBright" title="사진 밝기 조절" src="brightness.html" allow="clipboard-read; clipboard-write"></iframe>
+    <iframe id="pCleanup" role="tabpanel" aria-labelledby="tCleanup" title="FTP삭제" hidden></iframe>
     <iframe id="pAuto" role="tabpanel" aria-labelledby="tAuto" title="쇼핑몰 자동화" hidden allow="clipboard-write"></iframe>
     <iframe id="pPick" role="tabpanel" aria-labelledby="tAuto" title="찾는 목록" hidden></iframe><!-- 11/24 사장님: 위 '배송관리' 탭은 뺌, 쇼핑몰 자동화의 [찾는 목록] 단추로만 이 화면으로 바뀜 -->
     <iframe id="pLeave" role="tabpanel" aria-labelledby="tLeave" title="연차 관리" hidden></iframe><!-- 11/25 사장님: 쇼핑몰 자동화 오른쪽 · 사장 또는 직원 비밀번호 -->
@@ -123,18 +125,19 @@
       </form>
     </div>
   </div>
+  <script src="ftp_cleanup_bridge.js?v=20261204-2"></script>
   <script>
   (function () {
     var exec = 'https:' + '//script.google.com/macros/s/AKfycby66qcbuyVKL0YjL21isQXYAe1yDkkSvnC5s59N7GGKDnTcVqIcs2xHwIenG7NlDbydPg/exec';
     var editor = 'editor.html';   // 빈티지톡 디자인 편집기(11/23 작업실 안으로 옮김 — 같은 폴더 editor.html)
-    var tabs = { bright: ['tBright', 'pBright'], auto: ['tAuto', 'pAuto'], pick: ['tPick', 'pPick'], leave: ['tLeave', 'pLeave'], filter: ['tFilter', 'pFilter'], sale: ['tSale', 'pSale'], consign: ['tConsign', 'pConsign'], sales: ['tSales', 'pSales'], tax: ['tTax', 'pTax'], sms: ['tSms', 'pSms'], design: ['tDesign', 'pDesign'], settings: ['tSet', 'pSet'] };
-    var srcs = { auto: exec, pick: exec + '?page=pick&set=both', leave: exec + '?page=leave', filter: exec + '?page=filter', sale: exec + '?page=sale', consign: exec + '?page=consign', sales: exec + '?page=sales', tax: exec + '?page=tax', sms: exec + '?page=sms', design: 'editor.html', settings: exec + '?page=settings' };   // 배송관리 탭은 '톡·플오 이어서'로 시작, 필터 통계·세일 관리는 큰 화면
+    var tabs = { bright: ['tBright', 'pBright'], cleanup: ['tCleanup', 'pCleanup'], auto: ['tAuto', 'pAuto'], pick: ['tPick', 'pPick'], leave: ['tLeave', 'pLeave'], filter: ['tFilter', 'pFilter'], sale: ['tSale', 'pSale'], consign: ['tConsign', 'pConsign'], sales: ['tSales', 'pSales'], tax: ['tTax', 'pTax'], sms: ['tSms', 'pSms'], design: ['tDesign', 'pDesign'], settings: ['tSet', 'pSet'] };
+    var srcs = { cleanup: exec + '?page=ftp_cleanup', auto: exec, pick: exec + '?page=pick&set=both', leave: exec + '?page=leave', filter: exec + '?page=filter', sale: exec + '?page=sale', consign: exec + '?page=consign', sales: exec + '?page=sales', tax: exec + '?page=tax', sms: exec + '?page=sms', design: 'editor.html', settings: exec + '?page=settings' };   // 배송관리 탭은 '톡·플오 이어서'로 시작, 필터 통계·세일 관리는 큰 화면
     var admin = document.getElementById('admin');
     admin.href = exec;   // 사장님 설정은 자동화 화면에 합쳐짐 — 바깥 창에서 열면 사장님 계정이 확실히 잡힘
     // 비밀번호 문(11/23 밤 사장님): 사진 밝기 조절 = 없음 · 쇼핑몰 자동화 · 배송관리 = 사장 또는 직원 · 나머지(필터 통계 · 세일 관리 · 위탁 정산 · 디자인 편집기) = 사장만.
     // 한 번 넣으면 이 창을 닫을 때까지 계속(sessionStorage + 50분마다 서버 입장표 늘리기). 확인은 웹앱 서버(doPost pw_login), 위탁 정산은 서버가 입장표를 다시 확인함.
-    var NEED = { auto: 'any', pick: 'any', leave: 'any', filter: 'owner', sale: 'owner', consign: 'owner', sales: 'owner', tax: 'owner', sms: 'owner', design: 'owner', settings: 'owner' }, CUR = 'bright';   // 11/24 설정(연결 · 로그인 · 알림 · 비밀번호) = 사장만
-    var TITLE = { auto: '쇼핑몰 자동화', pick: '배송관리', leave: '연차 관리', filter: '필터 통계', sale: '세일 관리', consign: '위탁 정산', sales: '매출 통계', tax: '세금계산서', sms: '문자보내기', design: '디자인 편집기', settings: '설정' };
+    var NEED = { cleanup: 'owner', auto: 'any', pick: 'any', leave: 'any', filter: 'owner', sale: 'owner', consign: 'owner', sales: 'owner', tax: 'owner', sms: 'owner', design: 'owner', settings: 'owner' }, CUR = 'bright';   // 11/24 설정(연결 · 로그인 · 알림 · 비밀번호) = 사장만
+    var TITLE = { cleanup: 'FTP삭제', auto: '쇼핑몰 자동화', pick: '배송관리', leave: '연차 관리', filter: '필터 통계', sale: '세일 관리', consign: '위탁 정산', sales: '매출 통계', tax: '세금계산서', sms: '문자보내기', design: '디자인 편집기', settings: '설정' };
     var gate = document.getElementById('pwGate'), pwIn = document.getElementById('pwIn'), pwMsg = document.getElementById('pwMsg'), pwOk = document.getElementById('pwOk');
     // 11/30 판 143: 휴대폰 메뉴(☰ 지금 화면 ▾) — 누르면 탭 목록이 펼쳐지고, 탭을 고르거나 바깥 · Esc를 누르면 닫힘. 넓어지면 저절로 닫힘
     var navEl = document.querySelector('nav'), menuBtn = document.getElementById('menuBtn'), menuCur = document.getElementById('menuCur'), navShade = document.getElementById('navShade');
@@ -149,6 +152,24 @@
     if (wideMq) { var onWide = function (m) { if (m.matches) menuOpen(false); }; if (wideMq.addEventListener) wideMq.addEventListener('change', onWide); else if (wideMq.addListener) wideMq.addListener(onWide); }
     function sess() { try { var s = JSON.parse(sessionStorage.getItem('autoPw') || 'null'); return s && s.token ? s : null; } catch (e) { return null; } }
     function pass(need) { var s = sess(); if (!s) return null; if (need === 'owner' && s.role !== 'owner') return null; return s; }
+    // 사진 정리는 별도 모듈과 사장 세션으로 연결. 기존 도우미·세일 화면의 통신과 분리한다.
+    var cleanupBridge = null, cleanupFrame = null, cleanupToken = '';
+    function cleanupClose() {
+      if (cleanupBridge) cleanupBridge.close();
+      cleanupBridge = null; cleanupFrame = null; cleanupToken = '';
+    }
+    function cleanupOpen(frame) {
+      var owner = pass('owner'); if (!owner) { cleanupClose(); return; }
+      if (cleanupBridge && cleanupFrame === frame && cleanupToken === owner.token && frame.getAttribute('src')) return;
+      cleanupClose();
+      if (typeof window.installFtpCleanupBridge !== 'function' || !window.crypto || !window.crypto.getRandomValues) throw new Error('cleanup_unavailable');
+      var bytes = new Uint8Array(16); window.crypto.getRandomValues(bytes);
+      var nonce = Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      frame.src = srcs.cleanup + '&mall=oldmarket&t=' + encodeURIComponent(owner.token) + '&bridge=' + nonce;
+      cleanupBridge = window.installFtpCleanupBridge({ nonce: nonce, frame: frame, getOwner: function () { var s = pass('owner'); return s ? s.token : null; } });
+      cleanupFrame = frame; cleanupToken = owner.token;
+    }
+    window.addEventListener('beforeunload', cleanupClose);
     function askPw(name) {
       var s = sess();
       document.getElementById('pwTitle').textContent = TITLE[name] || '';
@@ -159,7 +180,7 @@
     setInterval(function () {   // 창이 열려 있는 동안 입장표가 끊기지 않게
       var s = sess(); if (!s) return;
       fetch(exec, { method: 'POST', body: JSON.stringify({ api: 'pw_ping', token: s.token }) }).then(function (r) { return r.json(); })
-        .then(function (j) { if (j && j.ok === false) { try { sessionStorage.removeItem('autoPw'); } catch (x) {} } }).catch(function () {});
+        .then(function (j) { if (j && j.ok === false) { try { sessionStorage.removeItem('autoPw'); } catch (x) {} cleanupClose(); var cf = document.getElementById('pCleanup'); if (cf) cf.removeAttribute('src'); } }).catch(function () {});
     }, 50 * 60 * 1000);
     document.getElementById('pwForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -199,7 +220,9 @@
         var n = document.createElement('iframe'), u = f.getAttribute('src');
         [].forEach.call(f.attributes, function (at) { if (at.name !== 'src' && at.name !== 'credentialless') n.setAttribute(at.name, at.value); });
         if (on) n.setAttribute('credentialless', '');
-        f.parentNode.replaceChild(n, f); if (u) n.src = u;
+        if (k === 'cleanup') cleanupClose();
+        f.parentNode.replaceChild(n, f);
+        if (u) { if (k === 'cleanup') { try { cleanupOpen(n); } catch (x) {} } else n.src = u; }
       });
     }
     function credSay(t, btn) { if (!credNote) return; credNote.hidden = !t; credNote.innerHTML = ''; if (!t) return; credNote.appendChild(document.createTextNode(t)); if (btn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = btn[0]; b.onclick = btn[1]; credNote.appendChild(b); } }
@@ -230,12 +253,13 @@
       });
       gate.hidden = true;
       var fr = document.getElementById(tabs[name][1]);
-      if (locked) { askPw(name); admin.hidden = true; }
+      if (locked) { if (name === 'cleanup') { cleanupClose(); fr.removeAttribute('src'); } askPw(name); admin.hidden = true; }
       else {
         var withTok = function (u) { return u + '&t=' + encodeURIComponent(pass('owner').token); };   // 사장 입장표를 서버가 다시 확인(위탁 정산 · 설정)
         // 11/24 밤: 웹앱 화면은 모두 입장표를 같이 줌(위탁 정산 · 설정 · 매출 통계는 서버가 사장인지 다시 확인, 나머지는 [텔레그램으로 보내기] 저장 때 확인)
         var ps0 = pass('any'), tokUrl = function (u) { return ps0 && u.indexOf(exec) === 0 ? u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + encodeURIComponent(ps0.token) : u; };
-        if (srcs[name] && !fr.getAttribute('src')) { fr.src = tokUrl(srcs[name]); if (srcs[name].indexOf(exec) === 0) credWatch(); }
+        if (name === 'cleanup') { try { cleanupOpen(fr); credWatch(); } catch (x) { cleanupClose(); fr.removeAttribute('src'); credSay('사진 정리 연결을 열지 못했어요. 작업실을 새로 열어 주세요.'); } }
+        else if (srcs[name] && !fr.getAttribute('src')) { fr.src = tokUrl(srcs[name]); if (srcs[name].indexOf(exec) === 0) credWatch(); }
         if (name === 'auto' && !helperSeen) { helperSeen = true; helperCheck(0); }
         admin.hidden = name !== 'auto' && name !== 'design' && name !== 'settings'; admin.href = name === 'design' ? editor : name === 'settings' ? withTok(srcs.settings) : exec;   // 넓게 쓰고 싶으면 새 탭
         try { fr.focus(); } catch (e) {}
@@ -244,6 +268,7 @@
       if (location.hash !== h) history.replaceState(null, '', location.pathname + location.search + h);
     }
     document.getElementById('tBright').onclick = function () { show('bright'); };
+    document.getElementById('tCleanup').onclick = function () { show('cleanup'); };
     document.getElementById('tAuto').onclick = function () { show('auto'); };
     // 11/24: 쇼핑몰 자동화 화면의 [찾는 목록] 단추가 보내는 신호 → 이 창 안에서 찾는 목록 화면으로 바꿈(매번 새로 읽음)
     window.addEventListener('message', function (e) {
