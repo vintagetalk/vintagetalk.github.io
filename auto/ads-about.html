@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="빈티지톡 광고관리의 기능, 광고계정 데이터 처리 방법과 이용 안내를 확인하세요.">
+  <meta name="theme-color" content="#242822">
+  <title>빈티지톡 광고관리 · 서비스 소개와 개인정보 처리방침</title>
+  <style>
+    :root{color-scheme:light;--ink:#252a24;--muted:#5c635a;--paper:#f5f4ef;--line:#d9ddd2;--accent:#465b37;--soft:#ecefe6}
+    *{box-sizing:border-box}
+    html{scroll-padding-top:24px}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+    a{color:var(--accent);text-underline-offset:4px}
+    a:focus-visible{outline:3px solid #a86f24;outline-offset:5px}
+    .wrap{max-width:960px;margin:auto;padding:0 32px}
+    .masthead{border-bottom:1px solid var(--line)}
+    .masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px}
+    .brand{font-weight:800;letter-spacing:-.5px;text-decoration:none;color:var(--ink)}
+    nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+    nav a{color:var(--muted);text-decoration:none}
+    nav a:hover{text-decoration:underline}
+    .hero{padding:64px 0 46px}
+    .eyebrow{margin:0 0 14px;color:var(--accent);font-size:13px;font-weight:750;letter-spacing:1px}
+    h1{font-size:clamp(30px,5vw,46px);line-height:1.3;letter-spacing:-1.7px;margin:0 0 23px;max-width:700px}
+    .lead{max-width:720px;font-size:18px;color:var(--muted);margin:0 0 26px}
+    .button{display:inline-block;padding:11px 23px;background:var(--ink);color:white;text-decoration:none;border-radius:8px;font-weight:700;min-height:48px}
+    .button:hover{background:var(--accent)}
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0 0}
+    .feature{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+    .feature h2{font-size:17px;margin:0 0 8px;letter-spacing:-.4px}
+    .feature p{font-size:15px;color:var(--muted);margin:0}
+    .document{border-top:1px solid var(--line);padding:40px 0 46px}
+    .document>h2{font-size:27px;line-height:1.4;letter-spacing:-.8px;margin:0 0 7px}
+    .date{color:var(--muted);font-size:13px;margin:0 0 25px}
+    h3{font-size:18px;margin:28px 0 9px;letter-spacing:-.4px}
+    p{margin:0 0 14px}
+    ul{margin:0 0 18px;padding-left:22px}
+    li+li{margin-top:7px}
+    .notice{padding:19px 22px;border-radius:10px;background:var(--soft);margin:22px 0}
+    .notice p:last-child{margin-bottom:0}
+    footer{padding:28px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+    footer .wrap{display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap}
+    @media(max-width:600px){.wrap{padding:0 21px}.masthead .wrap{align-items:flex-start;flex-direction:column;gap:10px;padding-top:18px;padding-bottom:17px}nav{gap:16px;font-size:13px}.hero{padding:38px 0 34px}.lead{font-size:16px}.features{grid-template-columns:1fr;gap:12px;margin-top:27px}.feature{padding:20px}.document{padding:31px 0 35px}.document>h2{font-size:24px}.notice{padding:17px 19px}}
+    @media print{body{background:white}.masthead,nav,.button{display:none}.wrap{max-width:none;padding:0}.hero,.document{padding:20px 0}.feature,.notice{break-inside:avoid}h2,h3{break-after:avoid}a{color:inherit}}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="#about">VINTAGETALK · 빈티지톡 광고관리</a>
+      <nav aria-label="페이지 안내">
+        <a href="#about">서비스 소개</a>
+        <a href="#privacy">개인정보 처리방침</a>
+        <a href="#terms">이용 안내</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="about" aria-labelledby="about-title">
+      <p class="eyebrow">빈티지톡 사업 운영 도구</p>
+      <h1 id="about-title">광고 성과를 살펴보고,<br>확인한 내용을 직접 관리합니다.</h1>
+      <p class="lead">빈티지톡 광고관리는 사업자가 자신의 Meta, Google Ads, 네이버 검색광고를 한 작업실에서 조회하고 관리하는 도구입니다. 연결 권한을 가진 관리자만 광고계정에 접근할 수 있습니다.</p>
+      <a class="button" href="https://vintagetalk.github.io/auto/#ads">광고관리 작업실 열기 →</a>
+      <div class="features">
+        <article class="feature">
+          <h2>세 매체의 광고 성과 조회</h2>
+          <p>기간별 광고비·노출·클릭·구매 전환·구매 전환가치와 추이를 살펴봅니다. 통화, 전환 집계 기준과 제공 범위는 매체별로 구분합니다.</p>
+        </article>
+        <article class="feature">
+          <h2>검토 후 예산·상태 변경</h2>
+          <p>지원하는 캠페인 등의 예산이나 일시중지·재개 설정을 검토하고 직접 적용합니다. 권한이나 광고 유형에 따라 조회만 가능한 항목이 있습니다.</p>
+        </article>
+        <article class="feature">
+          <h2>AI에 전달할 분석 요청</h2>
+          <p>현재 조회한 성과와 사용자가 적은 목표·조건을 분석 요청으로 정리합니다. 내용을 확인하고 복사한 뒤 원하는 AI 서비스에 직접 전달할 수 있습니다.</p>
+        </article>
+        <article class="feature">
+          <h2>상품사진으로 광고 이미지 편집</h2>
+          <p>선택한 상품사진과 문구를 브라우저에서 배치하고 PNG 파일로 내려받습니다. 이미지를 내려받는 동작만으로 광고가 게시되지는 않습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="document" id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">개인정보 처리방침</h2>
+      <p class="date">적용일: 2026년 12월 4일 · 운영 및 문의: 빈티지톡 / <a href="mailto:coolky86@gmail.com">coolky86@gmail.com</a></p>
+      <p>이 방침은 빈티지톡 작업실의 광고관리 기능에서 처리하는 정보를 설명합니다. 작업실의 다른 기능, 각 광고 매체와 외부 AI 서비스가 자체적으로 처리하는 정보는 이 안내의 범위에 포함되지 않습니다.</p>
+
+      <h3>1. 접근하는 정보와 이용 목적</h3>
+      <p>사용자가 연결한 광고계정의 식별번호·이름·통화·시간대·접근 권한, 캠페인 등 광고 항목의 이름·설정·예산·상태, 기간별 광고비·노출·클릭·구매 전환 수·구매 전환가치를 조회합니다. 매체가 제공하고 연결 계정에서 허용한 항목에 한해 성과 표시, 기간 비교와 사용자가 요청한 설정 변경에 사용합니다.</p>
+      <p>Google 연결에는 광고계정 조회·관리에 필요한 Google Ads 권한을 요청합니다. 이 광고관리 모듈은 고객 주문서, 구매자 이름·연락처, 개별 고객의 개인정보를 조회하지 않습니다. 화면의 구매 지표는 광고 매체가 집계한 전환 통계입니다.</p>
+
+      <h3>2. 인증정보와 관리자 접근</h3>
+      <p>광고 API 키, OAuth 클라이언트 정보와 연결 유지용 토큰은 인증 및 매체 API 호출에 사용합니다. 저장하는 인증정보는 Google Apps Script 서버의 ScriptProperties에 보관하며 공개 웹페이지 소스나 통계 응답에 포함하지 않습니다. 광고 데이터 조회와 변경 기능은 작업실에서 권한을 확인한 관리자에게 제공됩니다. 서버 설정에 접근할 권한이 있는 운영 담당자는 연결정보를 관리할 수 있습니다.</p>
+      <p>Google 연결 과정에서는 요청을 확인하기 위한 임시 상태값과 관리자 세션 정보도 서버에 저장합니다. 연결 요청의 유효시간은 10분이며, 사용된 요청은 소비 처리하고 만료된 요청은 후속 연결 처리에서 정리합니다.</p>
+
+      <h3>3. 보관하는 정보와 기간</h3>
+      <p>기간별 성과 원본은 각 광고 매체에서 관리합니다. 작업실은 조회 요청에 따라 API로 가져와 화면에 표시하며, 성과 전체를 별도 데이터베이스에 지속 적재하지 않습니다. 연결 설정과 인증키는 연결 유지에 필요한 동안 서버에 보관하고, 재연결 시 해당 연결정보를 갱신합니다.</p>
+      <p>작업실에서 요청한 변경은 대상·변경 전후 값·시각·확인 결과를 기록합니다. 매체별 최근 최대 20건의 변경 이력을 보관하며 저장 용량에 따라 더 적을 수 있습니다. 변경 중 중복 전송을 막기 위한 임시 계획도 서버에 남습니다. 계획의 적용 유효시간은 10분이고, 이후 보관 기록은 매체별 정리 기준과 후속 처리에 따라 정리됩니다. 매체 자체의 광고 이력은 별도로 유지됩니다.</p>
+
+      <h3>4. 정보 전달과 AI·이미지 기능</h3>
+      <p>인증 및 광고 조회·변경에 필요한 요청은 해당 광고 매체의 API로 전달하고, 서버 처리는 Google Apps Script를 이용합니다. 이 앱은 연결한 광고 데이터를 판매하거나 범용 AI 모델 학습을 위해 제공하지 않습니다.</p>
+      <p>AI 분석 요청은 브라우저에서 만들며 외부 AI 서비스에 자동 전송하지 않습니다. 사용자가 복사 버튼을 누르고 다른 서비스에 직접 붙여 넣어 제출한 경우에는 해당 서비스의 데이터 처리방침이 적용됩니다. 전달 전 성과 정보와 직접 입력한 내용을 확인해 주세요.</p>
+      <p>이미지 편집에 선택한 사진과 입력 문구는 브라우저 안에서 처리하며, 이 편집 기능은 사진을 서버나 AI 서비스로 업로드하지 않습니다. 내려받은 파일과 사용자가 이후 직접 업로드한 파일은 사용자가 관리합니다. 이 공개 안내 페이지에는 별도의 추적 스크립트나 외부 광고를 넣지 않습니다.</p>
+
+      <h3>5. 접근 철회와 삭제 요청</h3>
+      <p>Google 연결 권한은 <a href="https://myaccount.google.com/connections">Google 계정의 서드 파티 연결 관리</a>에서 이 앱에 대한 접근을 철회할 수 있습니다. 다른 매체는 해당 서비스에서 연결 권한 또는 API 키를 해제·폐기할 수 있습니다. 권한 철회만으로 작업실 서버에 저장된 키가 자동 삭제되지는 않습니다.</p>
+      <p>서버의 연결정보·키 및 관련 변경 기록 삭제를 원하면 <a href="mailto:coolky86@gmail.com">coolky86@gmail.com</a>으로 매체명과 삭제할 광고계정을 알려 주세요. 운영 담당자가 요청 권한을 확인한 뒤 서버 저장정보의 삭제를 처리합니다. 이메일에는 비밀번호, API 비밀키, 액세스 토큰을 보내지 마세요. 광고 매체에 남은 데이터의 삭제·보관은 해당 매체의 기능과 정책을 따릅니다.</p>
+      <div class="notice"><p>데이터 처리 내용이 바뀌면 이 페이지의 내용과 적용일을 갱신합니다. 정보 처리에 관한 문의도 위 운영 연락처로 보내실 수 있습니다.</p></div>
+    </section>
+
+    <section class="document" id="terms" aria-labelledby="terms-title">
+      <h2 id="terms-title">이용 안내</h2>
+      <p class="date">적용일: 2026년 12월 4일</p>
+      <ul>
+        <li>이 도구는 사업자가 자신의 광고 운영을 관리하기 위한 기능입니다. 본인에게 조회·관리 권한이 있는 광고계정만 연결하고 사용해 주세요.</li>
+        <li>예산이나 상태 변경은 대상, 통화, 변경 전후 값과 영향을 받는 범위를 최종 확인한 뒤 적용해야 합니다. 적용 요청은 실제 광고계정에 반영될 수 있습니다. 공유 예산이나 상위 캠페인 변경은 여러 광고에 영향을 줄 수 있습니다.</li>
+        <li>광고비는 각 광고 매체의 과금 기준에 따라 매체가 청구합니다. 화면에 표시된 예산과 실제 청구액은 동일하지 않을 수 있습니다. 재개 설정이 확인되어도 심사·일정·결제·상위 상태 등에 따라 즉시 노출되지 않을 수 있습니다.</li>
+        <li>성과와 변경 결과에는 매체의 집계·처리 지연, 권한 제한 또는 API 오류가 있을 수 있습니다. 결과 확인이 필요한 경우 매체 관리자에서 현재 값을 확인해 주세요. 매체별 전환 기준이 다르므로 구매 수치나 광고 수익률을 동일한 기준의 실매출로 단정하지 않습니다.</li>
+        <li>통계 해석과 AI 분석 요청은 운영 판단을 돕는 기능이며 매출이나 광고 성과를 보장하지 않습니다. 이미지·문구는 사용 권한과 내용의 정확성을 확인한 뒤 직접 게시해 주세요.</li>
+      </ul>
+      <p>이용 문의: <a href="mailto:coolky86@gmail.com">coolky86@gmail.com</a></p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><span>빈티지톡 광고관리</span><span><a href="#privacy">개인정보 처리방침</a> · <a href="#terms">이용 안내</a> · <a href="https://vintagetalk.github.io/auto/#ads">작업실</a></span></div>
+  </footer>
+</body>
+</html>
