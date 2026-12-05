@@ -85,6 +85,7 @@
     <button role="tab" id="tAuto" aria-controls="pAuto" aria-selected="false">쇼핑몰 자동화</button>
     <button role="tab" id="tLeave" aria-controls="pLeave" aria-selected="false">연차 관리</button>
     <button role="tab" id="tFilter" aria-controls="pFilter" aria-selected="false">필터 통계</button>
+    <button role="tab" id="tSoldout" aria-controls="pSoldout" aria-selected="false">품절삭제</button>
     <button role="tab" id="tSale" aria-controls="pSale" aria-selected="false">세일 관리</button>
     <button role="tab" id="tSales" aria-controls="pSales" aria-selected="false">매출 통계</button>
     <button role="tab" id="tConsign" aria-controls="pConsign" aria-selected="false">위탁 정산</button><!-- 11/25 사장님: 매출 통계와 자리 바꿈(매출 통계 → 위탁 정산 → 세금계산서) -->
@@ -99,7 +100,7 @@
     <a id="helperGet" class="need" href="vt-helper-install.cmd" download="작업실_도우미_설치.cmd" hidden title="위드유 엑셀을 이 PC 바탕화면에 바로 저장하려면 도우미가 있어야 해요. 받은 파일을 한 번 실행하면 끝나요(PC마다 한 번). 설치했는데도 이 단추가 보이면 주소창 왼쪽 자물쇠에서 「로컬 네트워크 액세스」를 허용으로 바꿔 주세요.">PC 도우미 설치</a>
     <a id="admin" href="#" target="_blank" rel="noopener" hidden>새 탭에서 열기</a>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 145</span>
+    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 146</span>
   </nav>
   <div class="navshade" id="navShade" hidden></div>
   <div class="panes">
@@ -109,6 +110,7 @@
     <iframe id="pPick" role="tabpanel" aria-labelledby="tAuto" title="찾는 목록" hidden></iframe><!-- 11/24 사장님: 위 '배송관리' 탭은 뺌, 쇼핑몰 자동화의 [찾는 목록] 단추로만 이 화면으로 바뀜 -->
     <iframe id="pLeave" role="tabpanel" aria-labelledby="tLeave" title="연차 관리" hidden></iframe><!-- 11/25 사장님: 쇼핑몰 자동화 오른쪽 · 사장 또는 직원 비밀번호 -->
     <iframe id="pFilter" role="tabpanel" aria-labelledby="tFilter" title="필터 통계" hidden allow="clipboard-write"></iframe>
+    <iframe id="pSoldout" role="tabpanel" aria-labelledby="tSoldout" title="품절삭제" hidden allow="clipboard-write"></iframe>
     <iframe id="pSale" role="tabpanel" aria-labelledby="tSale" title="세일 관리" hidden allow="clipboard-write"></iframe>
     <iframe id="pConsign" role="tabpanel" aria-labelledby="tConsign" title="위탁 정산" hidden allow="clipboard-write"></iframe>
     <iframe id="pSales" role="tabpanel" aria-labelledby="tSales" title="매출 통계" hidden allow="clipboard-write"></iframe><!-- 11/24 사장님: 매출 통계는 사장 비밀번호로만(직원은 못 들어감) -->
@@ -132,14 +134,14 @@
   (function () {
     var exec = 'https:' + '//script.google.com/macros/s/AKfycby66qcbuyVKL0YjL21isQXYAe1yDkkSvnC5s59N7GGKDnTcVqIcs2xHwIenG7NlDbydPg/exec';
     var editor = 'editor.html';   // 빈티지톡 디자인 편집기(11/23 작업실 안으로 옮김 — 같은 폴더 editor.html)
-    var tabs = { bright: ['tBright', 'pBright'], cleanup: ['tCleanup', 'pCleanup'], auto: ['tAuto', 'pAuto'], pick: ['tPick', 'pPick'], leave: ['tLeave', 'pLeave'], filter: ['tFilter', 'pFilter'], sale: ['tSale', 'pSale'], consign: ['tConsign', 'pConsign'], sales: ['tSales', 'pSales'], tax: ['tTax', 'pTax'], sms: ['tSms', 'pSms'], design: ['tDesign', 'pDesign'], ads: ['tAds', 'pAds'], settings: ['tSet', 'pSet'] };
-    var srcs = { cleanup: exec + '?page=ftp_cleanup', auto: exec, pick: exec + '?page=pick&set=both', leave: exec + '?page=leave', filter: exec + '?page=filter', sale: exec + '?page=sale', consign: exec + '?page=consign', sales: exec + '?page=sales', tax: exec + '?page=tax', sms: exec + '?page=sms', design: 'editor.html', ads: exec + '?page=ads', settings: exec + '?page=settings' };   // 배송관리 탭은 '톡·플오 이어서'로 시작, 필터 통계·세일 관리는 큰 화면
+    var tabs = { bright: ['tBright', 'pBright'], cleanup: ['tCleanup', 'pCleanup'], auto: ['tAuto', 'pAuto'], pick: ['tPick', 'pPick'], leave: ['tLeave', 'pLeave'], filter: ['tFilter', 'pFilter'], soldout: ['tSoldout', 'pSoldout'], sale: ['tSale', 'pSale'], consign: ['tConsign', 'pConsign'], sales: ['tSales', 'pSales'], tax: ['tTax', 'pTax'], sms: ['tSms', 'pSms'], design: ['tDesign', 'pDesign'], ads: ['tAds', 'pAds'], settings: ['tSet', 'pSet'] };
+    var srcs = { cleanup: exec + '?page=ftp_cleanup', auto: exec, pick: exec + '?page=pick&set=both', leave: exec + '?page=leave', filter: exec + '?page=filter', soldout: exec + '?page=soldout', sale: exec + '?page=sale', consign: exec + '?page=consign', sales: exec + '?page=sales', tax: exec + '?page=tax', sms: exec + '?page=sms', design: 'editor.html', ads: exec + '?page=ads', settings: exec + '?page=settings' };   // 배송관리 탭은 '톡·플오 이어서'로 시작, 필터 통계·세일 관리는 큰 화면
     var admin = document.getElementById('admin');
     admin.href = exec;   // 사장님 설정은 자동화 화면에 합쳐짐 — 바깥 창에서 열면 사장님 계정이 확실히 잡힘
     // 비밀번호 문(11/23 밤 사장님): 사진 밝기 조절 = 없음 · 쇼핑몰 자동화 · 배송관리 = 사장 또는 직원 · 나머지(필터 통계 · 세일 관리 · 위탁 정산 · 디자인 편집기) = 사장만.
     // 한 번 넣으면 이 창을 닫을 때까지 계속(sessionStorage + 50분마다 서버 입장표 늘리기). 확인은 웹앱 서버(doPost pw_login), 위탁 정산은 서버가 입장표를 다시 확인함.
-    var NEED = { cleanup: 'owner', auto: 'any', pick: 'any', leave: 'any', filter: 'owner', sale: 'owner', consign: 'owner', sales: 'owner', tax: 'owner', sms: 'owner', design: 'owner', ads: 'owner', settings: 'owner' }, CUR = 'bright';   // 11/24 설정(연결 · 로그인 · 알림 · 비밀번호) = 사장만
-    var TITLE = { cleanup: 'FTP삭제', auto: '쇼핑몰 자동화', pick: '배송관리', leave: '연차 관리', filter: '필터 통계', sale: '세일 관리', consign: '위탁 정산', sales: '매출 통계', tax: '세금계산서', sms: '문자보내기', design: '디자인 편집기', ads: '광고관리', settings: '설정' };
+    var NEED = { cleanup: 'owner', auto: 'any', pick: 'any', leave: 'any', filter: 'owner', soldout: 'owner', sale: 'owner', consign: 'owner', sales: 'owner', tax: 'owner', sms: 'owner', design: 'owner', ads: 'owner', settings: 'owner' }, CUR = 'bright';   // 11/24 설정(연결 · 로그인 · 알림 · 비밀번호) = 사장만
+    var TITLE = { cleanup: 'FTP삭제', auto: '쇼핑몰 자동화', pick: '배송관리', leave: '연차 관리', filter: '필터 통계', soldout: '품절삭제', sale: '세일 관리', consign: '위탁 정산', sales: '매출 통계', tax: '세금계산서', sms: '문자보내기', design: '디자인 편집기', ads: '광고관리', settings: '설정' };
     var gate = document.getElementById('pwGate'), pwIn = document.getElementById('pwIn'), pwMsg = document.getElementById('pwMsg'), pwOk = document.getElementById('pwOk');
     // 11/30 판 143: 휴대폰 메뉴(☰ 지금 화면 ▾) — 누르면 탭 목록이 펼쳐지고, 탭을 고르거나 바깥 · Esc를 누르면 닫힘. 넓어지면 저절로 닫힘
     var navEl = document.querySelector('nav'), menuBtn = document.getElementById('menuBtn'), menuCur = document.getElementById('menuCur'), navShade = document.getElementById('navShade');
@@ -308,6 +310,7 @@
     });
     document.getElementById('tLeave').onclick = function () { show('leave'); };
     document.getElementById('tFilter').onclick = function () { show('filter'); };
+    document.getElementById('tSoldout').onclick = function () { show('soldout'); };
     document.getElementById('tSale').onclick = function () { show('sale'); };
     document.getElementById('tConsign').onclick = function () { show('consign'); };
     document.getElementById('tSales').onclick = function () { show('sales'); };
