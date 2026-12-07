@@ -108,14 +108,14 @@
     <button role="tab" id="tSms" aria-controls="pSms" aria-selected="false">문자보내기</button><!-- 11/25 사장님: 세금계산서 오른쪽 · 사장 비밀번호로만 -->
     <button role="tab" id="tDesign" aria-controls="pDesign" aria-selected="false">디자인 편집기</button>
     <button role="tab" id="tAds" aria-controls="pAds" aria-selected="false">광고관리</button>
-    <button role="tab" id="tNetwork" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     </div>
     <span class="sp"></span>
     <span id="credNote" role="status" hidden></span>
     <a id="helperGet" class="need" href="vt-helper-install.cmd" download="작업실_도우미_설치.cmd" hidden title="위드유 엑셀을 이 PC 바탕화면에 바로 저장하려면 도우미가 있어야 해요. 받은 파일을 한 번 실행하면 끝나요(PC마다 한 번). 설치했는데도 이 단추가 보이면 주소창 왼쪽 자물쇠에서 「로컬 네트워크 액세스」를 허용으로 바꿔 주세요.">PC 도우미 설치</a>
     <a id="admin" href="#" target="_blank" rel="noopener" hidden>새 탭에서 열기</a>
+    <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 149</span>
+    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 150</span>
   </nav>
   <div class="navshade" id="navShade" hidden></div>
   <div class="panes">
@@ -376,10 +376,6 @@
         if (Array.isArray(saved)) {
           saved.forEach(function (id) { if (deflt.indexOf(id) >= 0 && !seen[id]) { seen[id] = 1; order.push(id); } });
           deflt.forEach(function (id, i) { if (!seen[id]) order.splice(Math.min(i, order.length), 0, id); });
-          if (!seen.tNetwork) {
-            order.splice(order.indexOf('tNetwork'), 1);
-            order.splice(order.indexOf('tSet'), 0, 'tNetwork');
-          }
           order.forEach(function (id) { list.appendChild(document.getElementById(id)); });
         }
       } catch (e) {}
