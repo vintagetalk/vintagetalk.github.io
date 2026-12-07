@@ -75,6 +75,11 @@
   .pwbtns button[type=submit] { background: var(--accent); border-color: var(--accent); color: var(--ink); font-weight: 700; }
   .pwbtns button:disabled { opacity: .6; cursor: default; }
   .pwmsg { margin: 10px 0 0 !important; min-height: 20px; color: #ff9b8a !important; }
+  /* 12/07 판 148 사장님: 위 메뉴 단추를 누르고 있다가(0.4초) 끌면 자리를 옮김 — 순서는 이 PC에 바로 저장 */
+  .tabs button[role="tab"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .tabs button.drag { outline: 2px dashed var(--accent); outline-offset: 2px; box-shadow: 0 6px 16px rgba(0, 0, 0, .55); }
+  .tabs button.drag:not([aria-selected="true"]) { color: var(--text); background: #3a3a3a; }
+  nav.reorder, nav.reorder * { cursor: grabbing !important; }
 </style>
 </head>
 <body>
@@ -101,7 +106,7 @@
     <a id="helperGet" class="need" href="vt-helper-install.cmd" download="작업실_도우미_설치.cmd" hidden title="위드유 엑셀을 이 PC 바탕화면에 바로 저장하려면 도우미가 있어야 해요. 받은 파일을 한 번 실행하면 끝나요(PC마다 한 번). 설치했는데도 이 단추가 보이면 주소창 왼쪽 자물쇠에서 「로컬 네트워크 액세스」를 허용으로 바꿔 주세요.">PC 도우미 설치</a>
     <a id="admin" href="#" target="_blank" rel="noopener" hidden>새 탭에서 열기</a>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 147</span>
+    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 148</span>
   </nav>
   <div class="navshade" id="navShade" hidden></div>
   <div class="panes">
@@ -336,6 +341,67 @@
     document.getElementById('tDesign').onclick = function () { show('design'); };
     document.getElementById('tAds').onclick = function () { show('ads'); };
     document.getElementById('tSet').onclick = function () { show('settings'); };
+    // 12/07 판 148 사장님: 「상단 메뉴 버튼들도 누르고 있으면 버튼 이동이 가능하게」 — 0.4초 누르고 있다가 끌면 자리를 옮김(마우스 · 손가락 둘 다).
+    // 순서는 이 PC(브라우저)에 바로 저장(바꾸면 바로 저장), 다시 열어도 그대로. 나중에 새로 생긴 탭은 원래 자리에 끼움. 키보드: 탭에서 Ctrl+Shift+← / →
+    (function () {
+      var list = document.getElementById('tabList'), KEY = 'vtTabOrder', HOLD = 400, arm = null, drag = null, eat = false;
+      var btns = function () { return [].slice.call(list.querySelectorAll('button[role="tab"]')); };
+      var deflt = btns().map(function (b) { return b.id; });
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(btns().map(function (b) { return b.id; }))); } catch (e) {} }
+      try {
+        var saved = JSON.parse(localStorage.getItem(KEY) || 'null'), seen = {}, order = [];
+        if (Array.isArray(saved)) {
+          saved.forEach(function (id) { if (deflt.indexOf(id) >= 0 && !seen[id]) { seen[id] = 1; order.push(id); } });
+          deflt.forEach(function (id, i) { if (!seen[id]) order.splice(Math.min(i, order.length), 0, id); });
+          order.forEach(function (id) { list.appendChild(document.getElementById(id)); });
+        }
+      } catch (e) {}
+      function disarm() { if (arm) { clearTimeout(arm.t); arm = null; } }
+      function begin() {
+        if (!arm) return; var b = arm.b, id = arm.id; arm = null;
+        drag = { b: b, id: id }; b.classList.add('drag'); navEl.classList.add('reorder');
+        try { b.setPointerCapture(id); } catch (e) {}
+        try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
+      }
+      function finish(e) {
+        if (arm && (!e || e.pointerId === arm.id)) disarm();
+        if (!drag || (e && e.pointerId !== drag.id)) return;
+        drag.b.classList.remove('drag'); navEl.classList.remove('reorder');
+        try { drag.b.releasePointerCapture(drag.id); } catch (x) {}
+        drag = null; eat = true; setTimeout(function () { eat = false; }, 400);   // 끌고 난 뒤의 누르기는 화면을 바꾸지 않음
+        save();
+      }
+      list.addEventListener('pointerdown', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('button[role="tab"]') : null;
+        if (!b || b.parentNode !== list || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        disarm();
+        arm = { b: b, id: e.pointerId, x: e.clientX, y: e.clientY, t: setTimeout(begin, HOLD) };
+      });
+      list.addEventListener('pointermove', function (e) {
+        if (arm && e.pointerId === arm.id && Math.abs(e.clientX - arm.x) + Math.abs(e.clientY - arm.y) > 8) disarm();   // 바로 움직이면 보통 누르기 · 휴대폰 메뉴 밀기
+        if (!drag || e.pointerId !== drag.id) return;
+        e.preventDefault();
+        var hit = null;
+        btns().forEach(function (o) { if (o === drag.b) return; var r = o.getBoundingClientRect(); if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) hit = o; });
+        if (!hit) return;
+        var hr = hit.getBoundingClientRect(), dr = drag.b.getBoundingClientRect(), mid = hr.left + hr.width / 2;
+        var later = !!(drag.b.compareDocumentPosition(hit) & Node.DOCUMENT_POSITION_FOLLOWING), sameRow = Math.abs(hr.top - dr.top) < hr.height / 2;
+        if (sameRow && (later ? e.clientX < mid : e.clientX > mid)) return;   // 같은 줄에서는 가운데를 넘어야 자리 바꿈(왔다 갔다 안 하게)
+        list.insertBefore(drag.b, later ? hit.nextSibling : hit);
+      });
+      list.addEventListener('pointerup', finish);
+      list.addEventListener('pointercancel', finish);
+      list.addEventListener('click', function (e) { if (eat) { eat = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+      list.addEventListener('contextmenu', function (e) { if (arm || drag) e.preventDefault(); });
+      list.addEventListener('touchmove', function (e) { if (drag) e.preventDefault(); }, { passive: false });
+      list.addEventListener('keydown', function (e) {
+        if (!e.ctrlKey || !e.shiftKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+        var b = e.target && e.target.closest ? e.target.closest('button[role="tab"]') : null; if (!b || b.parentNode !== list) return;
+        var all = btns(), i = all.indexOf(b), j = e.key === 'ArrowLeft' ? i - 1 : i + 1; e.preventDefault();
+        if (j < 0 || j >= all.length) return;
+        list.insertBefore(b, e.key === 'ArrowLeft' ? all[j] : all[j].nextSibling); save(); b.focus();
+      });
+    })();
     var start = location.hash.slice(1);
     show(tabs[start] ? start : 'bright');
   })();
