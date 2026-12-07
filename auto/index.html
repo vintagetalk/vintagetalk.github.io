@@ -62,6 +62,14 @@
   iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #fff; }
   #pBright { background: #242424; }
   iframe[hidden] { display: none; }
+  #pNetwork { height: 100%; overflow: auto; padding: clamp(20px, 5vw, 64px) 18px; }
+  .nas-card { max-width: 520px; margin: 0 auto; padding: 24px; background: #2c2c2c; border: 1px solid var(--line); border-radius: 16px; }
+  .nas-card h1 { margin: 0 0 8px; font-size: 22px; }
+  .nas-card p { margin: 0 0 18px; color: var(--sub); font-size: 14px; line-height: 1.6; }
+  .nas-card a { display: inline-block; padding: 10px 18px; color: var(--ink); background: var(--accent); border-radius: 9px; font-size: 15px; font-weight: 700; text-decoration: none; }
+  .nas-card a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .nas-card [role="status"]:not(:empty) { margin: 14px 0 0; color: var(--text); }
+  .nas-card [role="status"]:empty { margin: 0; }
   /* 비밀번호 문(11/23) — 위탁 정산 = 사장, 디자인 편집기 = 사장 · 직원 */
   .pwgate { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 20px; background: #242424; }
   .pwgate[hidden] { display: none; }
@@ -100,13 +108,14 @@
     <button role="tab" id="tSms" aria-controls="pSms" aria-selected="false">문자보내기</button><!-- 11/25 사장님: 세금계산서 오른쪽 · 사장 비밀번호로만 -->
     <button role="tab" id="tDesign" aria-controls="pDesign" aria-selected="false">디자인 편집기</button>
     <button role="tab" id="tAds" aria-controls="pAds" aria-selected="false">광고관리</button>
+    <button role="tab" id="tNetwork" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     </div>
     <span class="sp"></span>
     <span id="credNote" role="status" hidden></span>
     <a id="helperGet" class="need" href="vt-helper-install.cmd" download="작업실_도우미_설치.cmd" hidden title="위드유 엑셀을 이 PC 바탕화면에 바로 저장하려면 도우미가 있어야 해요. 받은 파일을 한 번 실행하면 끝나요(PC마다 한 번). 설치했는데도 이 단추가 보이면 주소창 왼쪽 자물쇠에서 「로컬 네트워크 액세스」를 허용으로 바꿔 주세요.">PC 도우미 설치</a>
     <a id="admin" href="#" target="_blank" rel="noopener" hidden>새 탭에서 열기</a>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 148</span>
+    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 149</span>
   </nav>
   <div class="navshade" id="navShade" hidden></div>
   <div class="panes">
@@ -125,6 +134,14 @@
     <iframe id="pSms" role="tabpanel" aria-labelledby="tSms" title="문자보내기" hidden allow="clipboard-read; clipboard-write"></iframe>
     <iframe id="pDesign" role="tabpanel" aria-labelledby="tDesign" title="디자인 편집기" hidden allow="clipboard-read; clipboard-write"></iframe>
     <iframe id="pAds" role="tabpanel" aria-labelledby="tAds" title="광고관리" hidden allow="clipboard-write"></iframe>
+    <section id="pNetwork" role="tabpanel" aria-labelledby="tNetwork" tabindex="-1" hidden>
+      <div class="nas-card">
+        <h1>사무실 NAS</h1>
+        <p>Windows PC에 NAS 연결 프로그램을 설치한 뒤 아래 버튼을 누르세요. 브라우저가 확인을 요청하면 ‘열기’를 선택하세요.</p>
+        <a id="nasConnect" href="vintagetalk-nas://connect">NAS 연결</a>
+        <p id="nasStatus" role="status"></p>
+      </div>
+    </section>
     <iframe id="pSet" role="tabpanel" aria-labelledby="tSet" title="설정" hidden allow="clipboard-write"></iframe>
     <div class="pwgate" id="pwGate" hidden>
       <form class="pwbox" id="pwForm" autocomplete="off">
@@ -151,14 +168,14 @@
       return head + (head.indexOf('?') < 0 ? '?' : '&') + 't=' + encodeURIComponent(token) + tail;
     }
     var editor = 'editor.html';   // 빈티지톡 디자인 편집기(11/23 작업실 안으로 옮김 — 같은 폴더 editor.html)
-    var tabs = { bright: ['tBright', 'pBright'], cleanup: ['tCleanup', 'pCleanup'], auto: ['tAuto', 'pAuto'], pick: ['tPick', 'pPick'], leave: ['tLeave', 'pLeave'], filter: ['tFilter', 'pFilter'], soldout: ['tSoldout', 'pSoldout'], sale: ['tSale', 'pSale'], consign: ['tConsign', 'pConsign'], sales: ['tSales', 'pSales'], tax_management: ['tTaxManagement', 'pTaxManagement'], tax: ['tTax', 'pTax'], sms: ['tSms', 'pSms'], design: ['tDesign', 'pDesign'], ads: ['tAds', 'pAds'], settings: ['tSet', 'pSet'] };
+    var tabs = { bright: ['tBright', 'pBright'], cleanup: ['tCleanup', 'pCleanup'], auto: ['tAuto', 'pAuto'], pick: ['tPick', 'pPick'], leave: ['tLeave', 'pLeave'], filter: ['tFilter', 'pFilter'], soldout: ['tSoldout', 'pSoldout'], sale: ['tSale', 'pSale'], consign: ['tConsign', 'pConsign'], sales: ['tSales', 'pSales'], tax_management: ['tTaxManagement', 'pTaxManagement'], tax: ['tTax', 'pTax'], sms: ['tSms', 'pSms'], design: ['tDesign', 'pDesign'], ads: ['tAds', 'pAds'], network: ['tNetwork', 'pNetwork'], settings: ['tSet', 'pSet'] };
     var srcs = { cleanup: exec + '?page=ftp_cleanup', auto: exec, pick: exec + '?page=pick&set=both', leave: exec + '?page=leave', filter: exec + '?page=filter', soldout: exec + '?page=soldout', sale: exec + '?page=sale', consign: exec + '?page=consign', sales: exec + '?page=sales', tax_management: taxExec + '?page=tax_management', tax: exec + '?page=tax', sms: exec + '?page=sms', design: 'editor.html', ads: exec + '?page=ads', settings: exec + '?page=settings' };   // 배송관리 탭은 '톡·플오 이어서'로 시작, 필터 통계·세일 관리는 큰 화면
     var admin = document.getElementById('admin');
     admin.href = exec;   // 사장님 설정은 자동화 화면에 합쳐짐 — 바깥 창에서 열면 사장님 계정이 확실히 잡힘
     // 비밀번호 문(11/23 밤 사장님): 사진 밝기 조절 = 없음 · 쇼핑몰 자동화 · 배송관리 = 사장 또는 직원 · 나머지(필터 통계 · 세일 관리 · 위탁 정산 · 디자인 편집기) = 사장만.
     // 한 번 넣으면 이 창을 닫을 때까지 계속(sessionStorage + 50분마다 서버 입장표 늘리기). 확인은 웹앱 서버(doPost pw_login), 위탁 정산은 서버가 입장표를 다시 확인함.
-    var NEED = { cleanup: 'owner', auto: 'any', pick: 'any', leave: 'any', filter: 'owner', soldout: 'owner', sale: 'owner', consign: 'owner', sales: 'owner', tax_management: 'owner', tax: 'owner', sms: 'owner', design: 'owner', ads: 'owner', settings: 'owner' }, CUR = 'bright';   // 11/24 설정(연결 · 로그인 · 알림 · 비밀번호) = 사장만
-    var TITLE = { cleanup: 'FTP삭제', auto: '쇼핑몰 자동화', pick: '배송관리', leave: '연차 관리', filter: '필터 통계', soldout: '품절삭제', sale: '세일 관리', consign: '위탁 정산', sales: '매출 통계', tax_management: '세무관리', tax: '세금계산서', sms: '문자보내기', design: '디자인 편집기', ads: '광고관리', settings: '설정' };
+    var NEED = { cleanup: 'owner', auto: 'any', pick: 'any', leave: 'any', filter: 'owner', soldout: 'owner', sale: 'owner', consign: 'owner', sales: 'owner', tax_management: 'owner', tax: 'owner', sms: 'owner', design: 'owner', ads: 'owner', network: 'any', settings: 'owner' }, CUR = 'bright';   // 11/24 설정(연결 · 로그인 · 알림 · 비밀번호) = 사장만
+    var TITLE = { cleanup: 'FTP삭제', auto: '쇼핑몰 자동화', pick: '배송관리', leave: '연차 관리', filter: '필터 통계', soldout: '품절삭제', sale: '세일 관리', consign: '위탁 정산', sales: '매출 통계', tax_management: '세무관리', tax: '세금계산서', sms: '문자보내기', design: '디자인 편집기', ads: '광고관리', network: '네트워크', settings: '설정' };
     var gate = document.getElementById('pwGate'), pwIn = document.getElementById('pwIn'), pwMsg = document.getElementById('pwMsg'), pwOk = document.getElementById('pwOk');
     // 11/30 판 143: 휴대폰 메뉴(☰ 지금 화면 ▾) — 누르면 탭 목록이 펼쳐지고, 탭을 고르거나 바깥 · Esc를 누르면 닫힘. 넓어지면 저절로 닫힘
     var navEl = document.querySelector('nav'), menuBtn = document.getElementById('menuBtn'), menuCur = document.getElementById('menuCur'), navShade = document.getElementById('navShade');
@@ -263,6 +280,7 @@
     window.addEventListener('message', function (e) { if ((e.data || {}).vt === 'vtReady' && /\.googleusercontent\.com$/.test(e.origin)) { credOk = true; clearTimeout(credT); clearTimeout(credT2); if (!CRED) credSay(''); } });
     function show(name) {
       CUR = name;
+      if (name === 'network') document.getElementById('nasStatus').textContent = '';
       var curName = name === 'bright' ? '사진 밝기 조절' : name === 'pick' ? '쇼핑몰 자동화' : (TITLE[name] || '');   // 휴대폰 메뉴 단추에 지금 화면 이름(찾는 목록은 쇼핑몰 자동화 안)
       menuCur.textContent = curName; menuBtn.setAttribute('aria-label', '메뉴 열기, 지금 화면: ' + curName);
       if (navEl.classList.contains('open')) menuOpen(false);
@@ -340,6 +358,11 @@
     document.getElementById('tSms').onclick = function () { show('sms'); };   // 11/26 문자보내기
     document.getElementById('tDesign').onclick = function () { show('design'); };
     document.getElementById('tAds').onclick = function () { show('ads'); };
+    document.getElementById('tNetwork').onclick = function () { show('network'); };
+    document.getElementById('nasConnect').onclick = function (event) {
+      if (!pass(NEED.network)) { event.preventDefault(); show('network'); return; }
+      document.getElementById('nasStatus').textContent = '이 PC에 NAS 연결을 요청했어요. 진행 상태는 Windows에서 확인하세요.';
+    };
     document.getElementById('tSet').onclick = function () { show('settings'); };
     // 12/07 판 148 사장님: 「상단 메뉴 버튼들도 누르고 있으면 버튼 이동이 가능하게」 — 0.4초 누르고 있다가 끌면 자리를 옮김(마우스 · 손가락 둘 다).
     // 순서는 이 PC(브라우저)에 바로 저장(바꾸면 바로 저장), 다시 열어도 그대로. 나중에 새로 생긴 탭은 원래 자리에 끼움. 키보드: 탭에서 Ctrl+Shift+← / →
@@ -353,6 +376,10 @@
         if (Array.isArray(saved)) {
           saved.forEach(function (id) { if (deflt.indexOf(id) >= 0 && !seen[id]) { seen[id] = 1; order.push(id); } });
           deflt.forEach(function (id, i) { if (!seen[id]) order.splice(Math.min(i, order.length), 0, id); });
+          if (!seen.tNetwork) {
+            order.splice(order.indexOf('tNetwork'), 1);
+            order.splice(order.indexOf('tSet'), 0, 'tNetwork');
+          }
           order.forEach(function (id) { list.appendChild(document.getElementById(id)); });
         }
       } catch (e) {}
