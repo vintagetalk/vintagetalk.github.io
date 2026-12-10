@@ -2,7 +2,7 @@
 // 컨테이너는 1만 원, 베일은 1천 원 단위로 올림. 모두 부가세 포함.
 window.VT_PRICES = {
   basisDate: "2026-12-10",
-  rate: { jpy100: 828.31, source: "하나은행 송금 보낼 때" },
+  rate: { jpy100: 820.34, source: "하나은행 매매기준율" },
   items: {
     "hokkaido": { container: 17220000, bale: 261000 },
     "hardoff-hokkaido": { container: 17800000, bale: 297000 },
