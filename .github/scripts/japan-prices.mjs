@@ -59,7 +59,7 @@ const out = [
   "// 컨테이너는 1만 원, 베일은 1천 원 단위로 올림. 모두 부가세 포함.",
   "window.VT_PRICES = {",
   `  basisDate: "${J.date}",`,
-  `  rate: { jpy100: ${J.send}, source: "하나은행 송금 보낼 때" },`,   // 12/10 사장님: 화면에도 송금 보낼 때 환율(계산에 쓰는 값)을 보여 줌
+  `  rate: { jpy100: ${J.base}, source: "하나은행 매매기준율" },`,   // 화면엔 매매기준율(12/10 사장님 「매매 환율로 적어줘」), 계산은 위에서 송금 보낼 때
   "  items: {",
   rows.map(([k, p]) => `    "${k}": { container: ${p.container}` + (p.bale ? `, bale: ${p.bale}` : "") + " }").join(",\n"),
   "  }",
