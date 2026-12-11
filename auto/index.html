@@ -92,10 +92,10 @@
 </head>
 <body>
   <nav role="tablist" aria-label="작업 고르기">
-    <button type="button" id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="tabList" aria-label="메뉴 열기, 지금 화면: 사진 밝기 조절"><span class="mi" aria-hidden="true">☰</span><span class="cur" id="menuCur">사진 밝기 조절</span><span class="ca" aria-hidden="true">▾</span></button>
+    <button type="button" id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="tabList" aria-label="메뉴 열기, 지금 화면: 스케줄"><span class="mi" aria-hidden="true">☰</span><span class="cur" id="menuCur">스케줄</span><span class="ca" aria-hidden="true">▾</span></button>
     <div class="tabs" id="tabList" role="none">
-    <button role="tab" id="tSchedule" aria-controls="pSchedule" aria-selected="false">스케줄</button><!-- 12/11 판 153 사장님: 양주 창고 누가 왔는지 · 올 예정인지 — 비밀번호 없이 누구나(schedule_page.html) · 맨 앞 -->
-    <button role="tab" id="tBright" aria-controls="pBright" aria-selected="true">사진 밝기 조절</button>
+    <button role="tab" id="tSchedule" aria-controls="pSchedule" aria-selected="true">스케줄</button><!-- 12/11 판 153 사장님: 양주 창고 누가 왔는지 · 올 예정인지 — 비밀번호 없이 누구나(schedule_page.html) · 맨 앞 -->
+    <button role="tab" id="tBright" aria-controls="pBright" aria-selected="false">사진 밝기 조절</button>
     <button role="tab" id="tAuto" aria-controls="pAuto" aria-selected="false">쇼핑몰 자동화</button>
     <button role="tab" id="tLeave" aria-controls="pLeave" aria-selected="false">연차 관리</button>
     <button role="tab" id="tFilter" aria-controls="pFilter" aria-selected="false">필터 통계</button>
@@ -118,12 +118,12 @@
     <a id="admin" href="#" target="_blank" rel="noopener" hidden>새 탭에서 열기</a>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 153</span>
+    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 154</span>
   </nav>
   <div class="navshade" id="navShade" hidden></div>
   <div class="panes">
     <iframe id="pSchedule" role="tabpanel" aria-labelledby="tSchedule" title="스케줄" hidden allow="clipboard-write"></iframe>
-    <iframe id="pBright" role="tabpanel" aria-labelledby="tBright" title="사진 밝기 조절" src="brightness.html" allow="clipboard-read; clipboard-write"></iframe>
+    <iframe id="pBright" role="tabpanel" aria-labelledby="tBright" title="사진 밝기 조절" src="brightness.html" hidden allow="clipboard-read; clipboard-write"></iframe>
     <iframe id="pCleanup" role="tabpanel" aria-labelledby="tCleanup" title="FTP삭제" hidden></iframe>
     <iframe id="pAuto" role="tabpanel" aria-labelledby="tAuto" title="쇼핑몰 자동화" hidden allow="clipboard-write"></iframe>
     <iframe id="pPick" role="tabpanel" aria-labelledby="tAuto" title="찾는 목록" hidden></iframe><!-- 11/24 사장님: 위 '배송관리' 탭은 뺌, 쇼핑몰 자동화의 [찾는 목록] 단추로만 이 화면으로 바뀜 -->
@@ -180,7 +180,7 @@
     admin.href = exec;   // 사장님 설정은 자동화 화면에 합쳐짐 — 바깥 창에서 열면 사장님 계정이 확실히 잡힘
     // 비밀번호 문(11/23 밤 사장님): 사진 밝기 조절 = 없음 · 쇼핑몰 자동화 · 배송관리 = 사장 또는 직원 · 나머지(필터 통계 · 세일 관리 · 위탁 정산 · 디자인 편집기) = 사장만.
     // 한 번 넣으면 이 창을 닫을 때까지 계속(sessionStorage + 50분마다 서버 입장표 늘리기). 확인은 웹앱 서버(doPost pw_login), 위탁 정산은 서버가 입장표를 다시 확인함.
-    var NEED = { cleanup: 'owner', auto: 'any', pick: 'any', leave: 'any', filter: 'owner', soldout: 'owner', sale: 'owner', consign: 'owner', import: 'owner', whsales: 'owner', sales: 'owner', tax_management: 'owner', tax: 'owner', sms: 'owner', design: 'owner', ads: 'owner', network: 'any', settings: 'owner' }, CUR = 'bright';   // 11/24 설정(연결 · 로그인 · 알림 · 비밀번호) = 사장만
+    var NEED = { cleanup: 'owner', auto: 'any', pick: 'any', leave: 'any', filter: 'owner', soldout: 'owner', sale: 'owner', consign: 'owner', import: 'owner', whsales: 'owner', sales: 'owner', tax_management: 'owner', tax: 'owner', sms: 'owner', design: 'owner', ads: 'owner', network: 'any', settings: 'owner' }, CUR = 'schedule';   // 11/24 설정(연결 · 로그인 · 알림 · 비밀번호) = 사장만
     var TITLE = { schedule: '스케줄', cleanup: 'FTP삭제', auto: '쇼핑몰 자동화', pick: '배송관리', leave: '연차 관리', filter: '필터 통계', soldout: '품절삭제', sale: '세일 관리', consign: '위탁 정산', import: '수입현황', whsales: '창고매출', sales: '매출 통계', tax_management: '세무관리', tax: '세금계산서', sms: '문자보내기', design: '디자인 편집기', ads: '광고관리', network: '네트워크', settings: '설정' };
     var gate = document.getElementById('pwGate'), pwIn = document.getElementById('pwIn'), pwMsg = document.getElementById('pwMsg'), pwOk = document.getElementById('pwOk');
     // 11/30 판 143: 휴대폰 메뉴(☰ 지금 화면 ▾) — 누르면 탭 목록이 펼쳐지고, 탭을 고르거나 바깥 · Esc를 누르면 닫힘. 넓어지면 저절로 닫힘
@@ -242,7 +242,7 @@
         })
         .catch(function () { pwOk.disabled = false; pwMsg.textContent = '확인을 못 했어요. 인터넷을 확인하고 다시 눌러 주세요.'; });
     });
-    document.getElementById('pwCancel').onclick = function () { gate.hidden = true; show('bright'); };
+    document.getElementById('pwCancel').onclick = function () { gate.hidden = true; show('schedule'); };
     // 11/25: 이 PC에 도우미(위드유 엑셀을 바탕화면에 저장 · 127.0.0.1:47815)가 있는지 — 윈도우 PC에서 비밀번호로 들어와 쇼핑몰 자동화를 열 때 확인. 없거나 옛 판이면 [PC 도우미 설치]가 보임
     var helperGet = document.getElementById('helperGet'), helperT = null, helperSeen = false;
     function helperCheck(left) {
@@ -310,7 +310,7 @@
         admin.hidden = name !== 'auto' && name !== 'design' && name !== 'settings'; admin.href = name === 'design' ? editor : name === 'settings' ? withTok(srcs.settings) : exec;   // 넓게 쓰고 싶으면 새 탭
         try { fr.focus(); } catch (e) {}
       }
-      var h = name === 'bright' ? '' : '#' + name;
+      var h = name === 'schedule' ? '' : '#' + name;   // 12/11 판 154: 첫 화면 = 스케줄(주소 끝 # 없음)
       if (location.hash !== h) history.replaceState(null, '', location.pathname + location.search + h);
     }
     document.getElementById('tBright').onclick = function () { show('bright'); };
@@ -436,7 +436,7 @@
       });
     })();
     var start = location.hash.slice(1);
-    show(tabs[start] ? start : 'bright');
+    show(tabs[start] ? start : 'schedule');   // 12/11 판 154 사장님: 작업실 들어가면 첫 화면이 스케줄
   })();
   </script>
 </body>
