@@ -128,7 +128,7 @@
     <a id="admin" href="#" target="_blank" rel="noopener" hidden>새 탭에서 열기</a>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 155</span>
+    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 156</span>
   </nav>
   <div class="navshade" id="navShade" hidden></div>
   <div class="panes">
@@ -185,6 +185,11 @@
       return head + (head.indexOf('?') < 0 ? '?' : '&') + 't=' + encodeURIComponent(token) + tail;
     }
     var editor = 'editor.html';   // 빈티지톡 디자인 편집기(11/23 작업실 안으로 옮김 — 같은 폴더 editor.html)
+    var yjFrames={},yjPending={};
+    function yjFocus(k){
+      var f=yjFrames[k];if(!f||!yjPending[k])return;
+      f.w.postMessage({vt:'yjFocus',schedule:yjPending[k]},f.o);delete yjPending[k];
+    }
     var tabs = { schedule: ['tSchedule', 'pSchedule'], bright: ['tBright', 'pBright'], cleanup: ['tCleanup', 'pCleanup'], auto: ['tAuto', 'pAuto'], pick: ['tPick', 'pPick'], leave: ['tLeave', 'pLeave'], filter: ['tFilter', 'pFilter'], soldout: ['tSoldout', 'pSoldout'], sale: ['tSale', 'pSale'], consign: ['tConsign', 'pConsign'], import: ['tImport', 'pImport'], whsales: ['tWhsales', 'pWhsales'], sales: ['tSales', 'pSales'], tax_management: ['tTaxManagement', 'pTaxManagement'], tax: ['tTax', 'pTax'], sms: ['tSms', 'pSms'], design: ['tDesign', 'pDesign'], ads: ['tAds', 'pAds'], network: ['tNetwork', 'pNetwork'], settings: ['tSet', 'pSet'] };
     var srcs = { schedule: exec + '?page=schedule', cleanup: exec + '?page=ftp_cleanup', auto: exec, pick: exec + '?page=pick&set=both', leave: exec + '?page=leave', filter: exec + '?page=filter', soldout: exec + '?page=soldout', sale: exec + '?page=sale', consign: exec + '?page=consign', import: exec + '?page=import', whsales: exec + '?page=whsales', sales: exec + '?page=sales', tax_management: taxExec + '?page=tax_management', tax: exec + '?page=tax', sms: exec + '?page=sms', design: 'editor.html', ads: exec + '?page=ads', settings: exec + '?page=settings' };   // 배송관리 탭은 '톡·플오 이어서'로 시작, 필터 통계·세일 관리는 큰 화면
     var admin = document.getElementById('admin');
@@ -322,6 +327,7 @@
         else if (srcs[name] && !fr.getAttribute('src')) { fr.src = tokUrl(srcs[name]); if (isWorkroomExec(srcs[name])) credWatch(); }
         if (name === 'auto' && !helperSeen) { helperSeen = true; helperCheck(0); }
         admin.hidden = name !== 'auto' && name !== 'design' && name !== 'settings'; admin.href = name === 'design' ? editor : name === 'settings' ? withTok(srcs.settings) : exec;   // 넓게 쓰고 싶으면 새 탭
+        if(yjFrames[name])yjFrames[name].w.postMessage({vt:'yjRefresh'},yjFrames[name].o);
         try { fr.focus(); } catch (e) {}
       }
       var h = name === 'schedule' ? '' : '#' + name;   // 12/11 판 154: 첫 화면 = 스케줄(주소 끝 # 없음)
@@ -334,6 +340,9 @@
     // 11/24: 쇼핑몰 자동화 화면의 [찾는 목록] 단추가 보내는 신호 → 이 창 안에서 찾는 목록 화면으로 바꿈(매번 새로 읽음)
     window.addEventListener('message', function (e) {
       var d = e.data || {}; if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
+      if(d.vt==='yjReady'&&/^(schedule|import|whsales|tax|sales)$/.test(d.tab)){
+        yjFrames[d.tab]={w:e.source,o:e.origin};yjFocus(d.tab);return;
+      }
       if(d.vt==='showTaxManagement'&&d.view==='settings'){
         var tmOwner=pass('owner');if(!tmOwner){show('tax_management');return;}
         document.getElementById('pTaxManagement').src=withWorkroomToken(taxExec+'?page=tax_management&view=settings',tmOwner.token);show('tax_management');return;
@@ -341,7 +350,10 @@
       if (d.vt === 'saleMall' && /^(oldmarket|k2sun2000|korshin7)$/.test(d.mall)) {   // 11/25: 세일 관리에서 가게를 고르면 그 가게 화면으로
         var so = pass('owner'); if (!so) return; document.getElementById('pSale').src = exec + '?page=sale&mall=' + d.mall + '&t=' + encodeURIComponent(so.token) + '&v=' + Date.now(); return;
       }
-      if (d.vt === 'goTab' && /^(consign|tax|sales|auto|import|whsales)$/.test(d.tab)) { show(d.tab); return; }   // auto = 찾는 목록의 [닫기]   // 11/25: 세금계산서 화면의 [위탁 정산 열기]
+      if (d.vt === 'goTab' && /^(consign|tax|sales|auto|import|whsales|schedule)$/.test(d.tab)) {
+        if(d.yjId&&/^(schedule|import)$/.test(d.tab)&&/^[\w-]{1,60}$/.test(d.yjId))yjPending[d.tab]=d.yjId;
+        show(d.tab);yjFocus(d.tab);return;
+      }   // auto = 찾는 목록의 [닫기]   // 11/25: 세금계산서 화면의 [위탁 정산 열기]
       if (d.vt === 'saveDesk' && typeof d.name === 'string' && typeof d.b64 === 'string') {   // 11/25: 위드유 엑셀을 이 PC 바탕화면에(PC 도우미 127.0.0.1:47815 가 저장) — 입장표가 있을 때만
         var back = function (o) { o.vt = 'saveDeskDone'; o.id = d.id; try { e.source.postMessage(o, e.origin); } catch (x2) {} };
         if (!pass('any')) { back({ ok: false, msg: '비밀번호로 들어온 뒤에 쓸 수 있어요.' }); return; }
