@@ -26,11 +26,12 @@ try { [J, U] = await Promise.all([rate("FX_JPYKRW"), rate("FX_USDKRW")]); }
 catch (e) { console.log("환율을 못 읽음 — 어제 가격 유지:", e.message); process.exit(0); }
 
 const ok = J.base > 500 && J.base < 1500 && J.send > 500 && J.send < 1500 && U.send > 900 && U.send < 2500
-  && /^\d{4}-\d{2}-\d{2}$/.test(J.date);
+  && /^\d{4}-\d{2}-\d{2}$/.test(J.date) && J.date === U.date;
 if (!ok) { console.log("환율 값이 이상함 — 어제 가격 유지"); process.exit(0); }
 
 const old = readFileSync(FILE, "utf8");
 const oldDate = (old.match(/basisDate:\s*"([^"]+)"/) || [])[1];
+if (oldDate && J.date < oldDate) { console.log("이전 날짜 환율 — 기존 가격 유지"); process.exit(0); }
 if (!force && oldDate === J.date) { console.log("이미 오늘(" + J.date + ") 환율로 계산됨 — 건너뜀"); process.exit(0); }
 
 const c = cost;
@@ -42,11 +43,14 @@ function price(it) {
   const freight = c.freightUsd * U.send + c.freightKrw;  // 운임·통관·운송
   const out = send + duty + ivat + freight;               // 나간 돈
   const inVat = ivat + c.inVatUsd * U.send + c.inVatKrw; // 돌려받는 매입 부가세
-  const supply = out - inVat + c.margin;                  // 공급가액(남는 돈 포함)
-  const sale = supply * 1.1;                              // 부가세 포함 판매가
-  // 베일 크기를 모르는 종류(톤백 등)는 베일 값 없이 컨테이너 값만
-  const bale = it.bales ? sale / it.bales : (it.baleKg ? sale / it.kg * it.baleKg : 0);
-  return { container: Math.ceil(sale / 10000) * 10000, bale: bale ? Math.ceil(bale / 1000) * 1000 : 0 };
+  // 미확정 송금 수수료와 물류비 변동분만 반영한다. 수입 부가세는 중복 가산하지 않는다.
+  const bankReserve = Math.ceil(send * 0.005);
+  const logisticsReserve = Math.ceil((freight + (cif - send) * c.duty) * 0.03);
+  const supply = out - inVat + c.margin + bankReserve + logisticsReserve;
+  const container = Math.ceil(supply * (1 + c.vat) / 10000) * 10000;
+  // 게시하는 컨테이너 가격 기준으로 베일가 산출. 톤백은 컨테이너만 표시.
+  const bale = it.bales ? container / it.bales : (it.baleKg ? container / it.kg * it.baleKg : 0);
+  return { container, bale: bale ? Math.ceil(bale / 1000) * 1000 : 0 };
 }
 
 const rows = Object.entries(c.items || {}).filter(([, it]) => it.show !== false).map(([k, it]) => [k, price(it)]);
