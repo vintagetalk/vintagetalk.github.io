@@ -4,39 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1f1f1f">
+<meta name="theme-color" content="#19362f">
 <title>빈티지 작업실</title>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%232E2E2E'/%3E%3Cpath d='M32 12a20 20 0 0 1 0 40z' fill='%23FFC83D'/%3E%3Cpath d='M32 12a20 20 0 0 0 0 40z' fill='%23626262'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23F3F3F3' stroke-width='4'/%3E%3C/svg%3E">
 <style>
-  :root { --bar:#1f1f1f; --line:#3a3a3a; --text:#f3f3f3; --sub:#a9a9a9; --accent:#ffc83d; --ink:#1c1c1c;
+  :root { --bar:#19362f; --line:#415d54; --text:#fcfffd; --sub:#ccdbd5; --accent:#ffda80; --ink:#192e28;
     --ui:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #242424; color: var(--text); font-family: var(--ui); }
-  body { display: grid; grid-template-rows: auto 1fr; height: 100vh; height: 100dvh; overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: #132b25; color: var(--text); font-family: var(--ui); }
+  body { display: grid; grid-template-rows: auto minmax(0,1fr); grid-template-columns: minmax(0,1fr); height: 100vh; height: 100dvh; overflow: hidden; }
   nav { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--bar); border-bottom: 1px solid var(--line); }
-  nav button { font: inherit; font-size: 14px; color: var(--sub); background: transparent; border: 1px solid transparent;
-    border-radius: 7px; padding: 7px 14px; cursor: pointer; white-space: nowrap; }
-  nav button:hover { color: var(--text); background: #2c2c2c; }
+  button, a { touch-action: manipulation; }
+  nav button { font: inherit; font-size: clamp(13px, .8vw, 14px); color: var(--sub); background: transparent; border: 1px solid transparent;
+    border-radius: 8px; padding: 7px clamp(7px, .64vw, 14px); cursor: pointer; white-space: nowrap; }
+  nav button:hover { color: var(--text); background: #315047; }
   nav button[aria-selected="true"] { color: var(--ink); background: var(--accent); border-color: var(--accent); font-weight: 700; }
   nav button:focus-visible, nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   nav .sp { flex: 1; }
   nav a { color: var(--sub); font-size: 13px; text-decoration: none; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; white-space: nowrap; }
   nav a:hover { color: var(--text); border-color: #5a5a5a; }
-  nav a[hidden] { display: none; }
+  nav a[hidden], nav:not(.uses-helper) #helperGet { display: none; }
   nav a.need { color: var(--ink); background: var(--accent); border-color: var(--accent); font-weight: 700; }
   #credNote { color: var(--accent); font-size: 12.5px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
   #credNote[hidden] { display: none; }
-  #shellVer { color: #6f6f6f; font-size: 11px; white-space: nowrap; }
+  #shellVer { color: #aac3b9; font-size: 11px; white-space: nowrap; }
+  @media (max-width: 420px) { #shellVer { display: none; } }
   nav button.setbtn { border-color: var(--line); font-size: 13px; padding: 6px 12px; }
-  /* 11/30 판 143 반응형: PC는 한 줄 그대로 · 좁아지면 탭이 두 줄로 접힘 · 휴대폰(760px 이하)은 [☰ 지금 화면 ▾]를 누르면 메뉴가 펼쳐짐 */
-  .tabs { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+  /* 폭이 좁으면 상단 메뉴를 두 줄로, 휴대폰과 세로 태블릿은 펼침 메뉴로 표시 */
+  .tabs { display: flex; align-items: center; gap: 4px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
   .menubtn { display: none; }
   .navshade { position: fixed; inset: 0; z-index: 15; background: rgba(0, 0, 0, .45); }
   .navshade[hidden] { display: none; }
   @media (pointer: coarse) { nav button, nav a { min-height: 40px; } }
-  @media (max-width: 760px) {
+  @media (max-width: 1000px) {
     nav { position: relative; z-index: 20; flex-wrap: wrap; padding: 6px 8px; }
     nav .sp, nav #admin { display: none; }
     nav .menubtn { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 7px 12px;
@@ -46,16 +48,17 @@
     .menubtn .mi, .menubtn .ca { flex: none; }
     nav.open .menubtn .ca { transform: rotate(180deg); }
     .tabs { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 30; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-      padding: 10px; background: var(--bar); border-bottom: 1px solid var(--line); box-shadow: 0 14px 28px rgba(0, 0, 0, .5); max-height: calc(100dvh - 64px); overflow-y: auto; }
+      padding: 10px; background: var(--bar); border-bottom: 1px solid var(--line); box-shadow: 0 14px 28px rgba(0, 0, 0, .5); max-height: calc(100dvh - 100%); overflow-y: auto; overscroll-behavior: contain; }
     nav.open .tabs { display: grid; }
-    .tabs button { min-height: 48px; font-size: 15px; text-align: left; padding: 10px 14px; color: var(--text); background: #2a2a2a; border-color: #343434; white-space: normal; }
-    .tabs button:hover { color: var(--text); background: #333; }
+    .tabs button { min-height: 46px; font-size: 15px; text-align: left; padding: 9px 12px; color: var(--text); background: #24443b; border-color: var(--line); white-space: normal; }
+    .tabs button:hover { color: var(--text); background: #315047; }
     .tabs button[aria-selected="true"] { color: var(--ink); background: var(--accent); border-color: var(--accent); }
     nav button.setbtn { min-height: 40px; }
     #credNote { order: 5; flex-basis: 100%; white-space: normal; }
     #helperGet { order: 6; }
   }
-  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 600px) and (max-width: 1000px) { .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1000px) and (prefers-reduced-motion: no-preference) {
     nav.open .tabs { animation: vtDrop .14s ease-out; }
     @keyframes vtDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
   }
@@ -63,13 +66,23 @@
   iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #fff; }
   #pBright { background: #242424; }
   iframe[hidden] { display: none; }
-  #paneLoading { position: absolute; z-index: 3; top: 18px; left: 50%; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; background: var(--bar); color: var(--text); box-shadow: 0 2px 10px #0004; font-size: 14px; white-space: nowrap; pointer-events: none; }
-  .panes.sub #paneLoading { top: 59px; }
+  #paneLoading:not([hidden]) { position: absolute; z-index: 3; top: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+    width: max-content; max-width: calc(100% - 24px); padding: 10px 14px; border-radius: 12px; background: var(--bar); color: var(--text);
+    box-shadow: 0 5px 18px #0c302532; font-size: 14px; line-height: 1.5; word-break: keep-all; pointer-events: none; }
+  .panes.sub #paneLoading:not([hidden]) { top: 56px; }
+  #paneLoading::before { content: ""; flex: none; width: 13px; height: 13px; border: 2px solid #ffffff42; border-top-color: var(--accent); border-radius: 50%; }
+  #paneLoading.failed::before { content: "!"; border-color: var(--accent); color: var(--accent); font-weight: bold; font-size: 11px; text-align: center; line-height: 13px; }
+  #paneRetry { pointer-events: auto; flex: none; font: inherit; font-size: 13px; font-weight: bold; border: 0; background: var(--accent); color: var(--ink); padding: 7px 10px; border-radius: 7px; cursor: pointer; }
+  #paneRetry:focus-visible, .pwbtns button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    #paneLoading:not(.failed)::before { animation: vtSpin .8s linear infinite; }
+    @keyframes vtSpin { to { transform: rotate(360deg); } }
+  }
   /* 12/12 판 155: 「수입 · 창고매출」 한 탭 — 맨 위 얇은 줄에서 창고매출(컨테이너 순수익) | 수입현황(원가 · 서류) 바꿈 */
   .subsw { position: absolute; top: 0; left: 0; right: 0; height: 42px; z-index: 2; display: flex; align-items: stretch; gap: 2px; padding: 0 10px; background: var(--bar); border-bottom: 1px solid var(--line); }
   .subsw[hidden] { display: none; }
   .subsw button { font: inherit; font-size: 14px; color: var(--sub); background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 0 14px; cursor: pointer; white-space: nowrap; }
-  .subsw button small { font-size: 12px; color: #7d7d7d; margin-left: 6px; }
+  .subsw button small { font-size: 12px; color: #a3bcb2; margin-left: 6px; }
   .subsw button:hover { color: var(--text); }
   .subsw button[aria-selected="true"] { color: var(--text); font-weight: 700; border-bottom-color: var(--accent); }
   .subsw button[aria-selected="true"] small { color: var(--sub); font-weight: 400; }
@@ -77,7 +90,7 @@
   .panes.sub #pImport, .panes.sub #pWhsales { top: 42px; height: calc(100% - 42px); }
   @media (max-width: 760px) { .subsw { padding: 0 4px; } .subsw button { flex: 1 1 0; padding: 0 6px; } .subsw button small { display: none; } }
   #pNetwork { height: 100%; overflow: auto; padding: clamp(20px, 5vw, 64px) 18px; }
-  .nas-card { max-width: 520px; margin: 0 auto; padding: 24px; background: #2c2c2c; border: 1px solid var(--line); border-radius: 16px; }
+  .nas-card { max-width: 520px; margin: 0 auto; padding: 24px; background: var(--bar); border: 1px solid var(--line); border-radius: 16px; }
   .nas-card h1 { margin: 0 0 8px; font-size: 22px; }
   .nas-card p { margin: 0 0 18px; color: var(--sub); font-size: 14px; line-height: 1.6; }
   .nas-card a { display: inline-block; padding: 10px 18px; color: var(--ink); background: var(--accent); border-radius: 9px; font-size: 15px; font-weight: 700; text-decoration: none; }
@@ -85,18 +98,19 @@
   .nas-card [role="status"]:not(:empty) { margin: 14px 0 0; color: var(--text); }
   .nas-card [role="status"]:empty { margin: 0; }
   /* 비밀번호 문(11/23) — 위탁 정산 = 사장, 디자인 편집기 = 사장 · 직원 */
-  .pwgate { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 20px; background: #242424; }
+  .pwgate { position: absolute; inset: 0; z-index: 5; display: flex; overflow: auto; padding: 16px; background: radial-gradient(ellipse at top, #294b41, #132b25 75%); }
   .pwgate[hidden] { display: none; }
-  .pwbox { width: 100%; max-width: 360px; background: #2c2c2c; border: 1px solid var(--line); border-radius: 16px; padding: 24px 24px 18px; color: var(--text); }
-  .pwbox h2 { margin: 0 0 4px; font-size: 20px; }
+  .pwbox { margin: auto; width: 100%; max-width: 370px; background: #1f3d34; border: 1px solid var(--line); border-radius: 18px; padding: 24px 24px 18px; color: var(--text); box-shadow: 0 20px 48px #061e1866; }
+  .pwbox h2 { margin: 0 0 6px; font-size: 21px; }
   .pwbox p { margin: 0 0 14px; color: var(--sub); font-size: 14px; line-height: 1.5; }
-  .pwbox input { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid #555; background: #1f1f1f; color: var(--text); margin-bottom: 12px; }
+  .pwbox input { width: 100%; font: inherit; font-size: 16px; padding: 11px 12px; border-radius: 10px; border: 1px solid #759188; background: #132b25; color: var(--text); margin-bottom: 16px; }
   .pwbox input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   .pwbtns { display: flex; gap: 8px; justify-content: flex-end; }
   .pwbtns button { font: inherit; font-size: 14px; border-radius: 9px; padding: 9px 16px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--sub); }
   .pwbtns button[type=submit] { background: var(--accent); border-color: var(--accent); color: var(--ink); font-weight: 700; }
   .pwbtns button:disabled { opacity: .6; cursor: default; }
-  .pwmsg { margin: 10px 0 0 !important; min-height: 20px; color: #ff9b8a !important; }
+  .pwbox .pwmsg { margin: 10px 0 0; min-height: 21px; color: #ffb0a4; }
+  .pwbox[aria-busy="true"] .pwmsg { color: var(--sub); }
   /* 12/07 판 148 사장님: 위 메뉴 단추를 누르고 있다가(0.4초) 끌면 자리를 옮김 — 순서는 이 PC에 바로 저장 */
   .tabs button[role="tab"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   .tabs button.drag { outline: 2px dashed var(--accent); outline-offset: 2px; box-shadow: 0 6px 16px rgba(0, 0, 0, .55); }
@@ -131,7 +145,7 @@
     <a id="admin" href="#" target="_blank" rel="noopener" hidden>새 탭에서 열기</a>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 껍데기 화면의 판 번호">판 158</span>
+    <span id="shellVer" title="작업실 화면 버전">판 159</span>
   </nav>
   <div class="navshade" id="navShade" hidden></div>
   <div class="panes">
@@ -163,18 +177,18 @@
       </div>
     </section>
     <iframe id="pSet" role="tabpanel" aria-labelledby="tSet" title="설정" hidden allow="clipboard-write"></iframe>
-    <div id="paneLoading" role="status" hidden></div>
+    <div id="paneLoading" hidden><span id="paneStatus" role="status" aria-live="polite"></span><button id="paneRetry" type="button" hidden>다시 열기</button></div>
     <div class="pwgate" id="pwGate" hidden>
-      <form class="pwbox" id="pwForm" autocomplete="off">
+      <form class="pwbox" id="pwForm" aria-labelledby="pwTitle" autocomplete="off">
         <h2 id="pwTitle">위탁 정산</h2>
         <p id="pwSub">사장 비밀번호를 넣어 주세요.</p>
-        <input type="password" id="pwIn" autocomplete="current-password" aria-label="비밀번호" required>
-        <div class="pwbtns"><button type="button" id="pwCancel">다른 탭으로</button><button type="submit" id="pwOk">들어가기</button></div>
+        <input type="password" id="pwIn" autocomplete="current-password" aria-label="비밀번호" aria-describedby="pwSub pwMsg" required>
+        <div class="pwbtns"><button type="button" id="pwCancel">스케줄로</button><button type="submit" id="pwOk">들어가기</button></div>
         <p class="pwmsg" id="pwMsg" aria-live="polite"></p>
       </form>
     </div>
   </div>
-  <script src="ftp_cleanup_bridge.js?v=20261206-1"></script>
+  <script defer src="ftp_cleanup_bridge.js?v=20261206-1"></script>
   <script>
   (function () {
     var exec = 'https:' + '//script.google.com/macros/s/AKfycby66qcbuyVKL0YjL21isQXYAe1yDkkSvnC5s59N7GGKDnTcVqIcs2xHwIenG7NlDbydPg/exec';
@@ -211,40 +225,97 @@
     }
     menuBtn.onclick = function () { menuOpen(!navEl.classList.contains('open')); };
     navShade.onclick = function () { menuOpen(false); };
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navEl.classList.contains('open')) { menuOpen(false); try { menuBtn.focus(); } catch (x) {} } });
-    var wideMq = window.matchMedia ? window.matchMedia('(min-width: 761px)') : null;
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (navEl.classList.contains('open')) { menuOpen(false); menuBtn.focus(); }
+        else if (!gate.hidden) show('schedule');
+        return;
+      }
+      // 방향키는 포커스만 옮긴다. Enter/Space로 열기 전에는 서버를 부르지 않는다.
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)) return;
+      if (!e.target.closest || !e.target.closest('[role="tab"]')) return;
+      var group = e.target.closest('[role="tablist"]');
+      if (!group) return;
+      var choices = [].slice.call(group.querySelectorAll('button[role="tab"]')).filter(function (b) { return b.getClientRects().length; });
+      var i = choices.indexOf(e.target), n = choices.length;
+      if (i < 0) return;
+      e.preventDefault();
+      choices[e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowLeft' ? -1 : 1) + n) % n].focus();
+    });
+    var wideMq = window.matchMedia ? window.matchMedia('(min-width: 1001px)') : null;
     if (wideMq) { var onWide = function (m) { if (m.matches) menuOpen(false); }; if (wideMq.addEventListener) wideMq.addEventListener('change', onWide); else if (wideMq.addListener) wideMq.addListener(onWide); }
     function sess() { try { var s = JSON.parse(sessionStorage.getItem('autoPw') || 'null'); return s && s.token ? s : null; } catch (e) { return null; } }
     function pass(need) { var s = sess(); if (!s) return null; if (need === 'owner' && s.role !== 'owner') return null; return s; }
     var paneLoading = document.getElementById('paneLoading');
-    var loadingPanes = {}, warmTimer, warming = '';
+    var paneStatus = document.getElementById('paneStatus'), paneRetry = document.getElementById('paneRetry');
+    var loadingPanes = {}, warmedAt = {}, warmTimer, warming = '';
     var nextWarehousePane = { whsales: 'import', import: 'whsales' };
     function pane(name) { return document.getElementById(tabs[name][1]); }
     function showLoading() {
-      var busy = loadingPanes[CUR] && !pane(CUR).hidden;
-      paneLoading.hidden = !busy;
-      paneLoading.textContent = busy ? pane(CUR).title + ' 여는 중…' : '';
+      var state = loadingPanes[CUR], fr = pane(CUR);
+      paneLoading.hidden = !state || fr.hidden || !gate.hidden;
+      if (paneLoading.hidden) return;
+      var offline = navigator.onLine === false, failed = state.failed || offline;
+      paneLoading.classList.toggle('failed', !!failed);
+      paneStatus.textContent = offline ? '인터넷 연결을 확인해 주세요.' :
+        failed ? fr.title + ' 화면을 열지 못했어요.' :
+        state.slow ? fr.title + ' 응답을 기다리고 있어요.' : fr.title + ' 여는 중…';
+      paneRetry.hidden = !failed && !state.slow;
+      paneRetry.textContent = CUR === 'pick' ? '자동화로' : '다시 열기';
+    }
+    function clearLoad(name) {
+      if (loadingPanes[name]) clearTimeout(loadingPanes[name].timer);
+      delete loadingPanes[name];
+      if (warming === name) warming = '';
+      pane(name).removeAttribute('aria-busy');
     }
     function loadPane(name, url) {
+      clearLoad(name);
+      delete warmedAt[name];
       delete yjFrames[name];
-      loadingPanes[name] = true;
+      var state = loadingPanes[name] = {};
+      state.timer = setTimeout(function () {
+        if (loadingPanes[name] === state) { state.slow = true; showLoading(); }
+      }, 12000);
+      pane(name).setAttribute('aria-busy', 'true');
       pane(name).src = url;
       showLoading();
     }
+    function failedLoad(name) {
+      clearLoad(name);
+      loadingPanes[name] = { failed: true };
+      showLoading();
+    }
+    window.addEventListener('online', showLoading);
+    window.addEventListener('offline', showLoading);
+    paneRetry.onclick = function () {
+      var name = CUR, state = loadingPanes[name];
+      if (!state || !gate.hidden || paneLoading.hidden || (NEED[name] && !pass(NEED[name]))) { show(name); return; }
+      if (navigator.onLine === false) { showLoading(); return; }
+      // 배송준비중 이동 명령은 재전송하지 않는다. 실제 진행 여부를 자동화에서 확인한다.
+      if (name === 'pick') { show('auto'); return; }
+      if (name === 'cleanup') { cleanupClose(); clearLoad(name); show(name); return; }
+      var url = pane(name).getAttribute('src');
+      if (url && (isWorkroomExec(url) || url === editor || url === 'brightness.html')) loadPane(name, url);
+    };
     function warmPane(name) {
-      if (!name || name === CUR || warming || loadingPanes[CUR] || document.hidden || !gate.hidden || navigator.connection && navigator.connection.saveData) return;
+      var conn = navigator.connection;
+      if (!name || name === CUR || warming || loadingPanes[CUR] || document.hidden || !gate.hidden || navigator.onLine === false ||
+          (conn && (conn.saveData || /2g/.test(conn.effectiveType)))) return;
       var session = pass(NEED[name]);
       if (!session || pane(name).getAttribute('src')) return;
-      warming = name;
       loadPane(name, withWorkroomToken(srcs[name], session.token));
+      warming = name;
     }
     Object.keys(tabs).forEach(function (name) {
       var frame = pane(name);
       if (frame.tagName !== 'IFRAME') return;
+      frame.addEventListener('error', function () { if (loadingPanes[name]) failedLoad(name); });
       frame.addEventListener('load', function () {
-        if (!loadingPanes[name]) return;
-        delete loadingPanes[name];
-        if (warming === name) warming = '';
+        if (!loadingPanes[name] || !frame.getAttribute('src')) return;
+        if (navigator.onLine === false && isWorkroomExec(srcs[name])) { failedLoad(name); return; }
+        if (warming === name && CUR !== name) warmedAt[name] = Date.now();
+        clearLoad(name);
         showLoading();
         if (CUR === name && nextWarehousePane[name]) {
           clearTimeout(warmTimer);
@@ -253,34 +324,43 @@
       });
     });
     // 메뉴 위에서 잠시 멈추면 조회 화면 하나를 미리 연다.
-    [['tSchedule', 'schedule'], ['tWhsales', 'whsales'], ['sWhsales', 'whsales'], ['sImport', 'import']].forEach(function (target) {
+    [['tSchedule', 'schedule'], ['tWhsales', 'whsales'], ['sWhsales', 'whsales'], ['sImport', 'import'], ['tFilter', 'filter']].forEach(function (target) {
       var button = document.getElementById(target[0]);
       button.addEventListener('pointerenter', function (e) {
-        if (e.pointerType !== 'mouse') return;
+        if (e.pointerType !== 'mouse' || e.buttons) return;
         clearTimeout(warmTimer);
-        warmTimer = setTimeout(function () { warmPane(target[1]); }, 180);
+        warmTimer = setTimeout(function () { warmPane(target[1]); }, target[1] === 'filter' ? 350 : 180);
       });
       button.addEventListener('pointerleave', function () { clearTimeout(warmTimer); });
     });
     function resetSessionPanes() {
       clearTimeout(warmTimer);
       warming = '';
+      warmedAt = {};
       cleanupClose();
       Object.keys(srcs).forEach(function (name) {
         if (!isWorkroomExec(srcs[name])) return;
-        delete loadingPanes[name];
+        clearLoad(name);
         delete yjFrames[name];
-        pane(name).removeAttribute('src');
+        if (pane(name).getAttribute('src')) pane(name).removeAttribute('src');
       });
     }
     // 사진 정리는 별도 모듈과 사장 세션으로 연결. 기존 도우미·세일 화면의 통신과 분리한다.
-    var cleanupBridge = null, cleanupFrame = null, cleanupToken = '';
+    var cleanupBridge = null, cleanupFrame = null, cleanupToken = '', bridgeReady = false;
+    document.addEventListener('DOMContentLoaded', function () {
+      bridgeReady = true;
+      if (CUR === 'cleanup' && pass('owner') && !cleanupBridge) show('cleanup');
+    });
     function cleanupClose() {
       if (cleanupBridge) cleanupBridge.close();
       cleanupBridge = null; cleanupFrame = null; cleanupToken = '';
     }
     function cleanupOpen(frame) {
       var owner = pass('owner'); if (!owner) { cleanupClose(); return; }
+      if (!bridgeReady && typeof window.installFtpCleanupBridge !== 'function') {
+        connectionNote.textContent = '사진 정리 도구 준비 중…'; connectionNote.hidden = false;
+        return;
+      }
       if (cleanupBridge && cleanupFrame === frame && cleanupToken === owner.token && frame.getAttribute('src')) return;
       cleanupClose();
       if (typeof window.installFtpCleanupBridge !== 'function' || !window.crypto || !window.crypto.getRandomValues) throw new Error('cleanup_unavailable');
@@ -291,12 +371,23 @@
       cleanupFrame = frame; cleanupToken = owner.token;
     }
     window.addEventListener('beforeunload', cleanupClose);
+    var pwForm = document.getElementById('pwForm'), pwFlight = null;
+    function endLogin(cancel) {
+      var request = pwFlight;
+      if (!request) return;
+      pwFlight = null;
+      clearTimeout(request.timer);
+      if (cancel && request.controller) request.controller.abort();
+      pwForm.removeAttribute('aria-busy');
+      pwOk.disabled = pwIn.readOnly = false;
+      pwOk.textContent = '들어가기';
+    }
     function askPw(name) {
       var s = sess();
       document.getElementById('pwTitle').textContent = TITLE[name] || '';
       document.getElementById('pwSub').textContent = NEED[name] === 'owner' ? (s && s.role === 'staff' ? '여기는 사장 비밀번호로만 들어가요.' : '사장 비밀번호를 넣어 주세요.') : '사장 또는 직원 비밀번호를 넣어 주세요.';
       pwMsg.textContent = ''; pwIn.value = ''; gate.hidden = false;
-      setTimeout(function () { try { pwIn.focus(); } catch (e) {} }, 30);
+      try { pwIn.focus(); } catch (e) {}
     }
     setInterval(function () {   // 창이 열려 있는 동안 입장표가 끊기지 않게
       var s = sess(); if (!s) return;
@@ -305,27 +396,44 @@
           var current = sess();
           if (!j || j.ok !== false || !current || current.token !== s.token) return;
           try { sessionStorage.removeItem('autoPw'); } catch (x) {}
+          yjPending = {};
           resetSessionPanes();
           show(CUR);
         }).catch(function () {});
     }, 50 * 60 * 1000);
-    document.getElementById('pwForm').addEventListener('submit', function (e) {
+    pwForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = CUR, need = NEED[name], pw = pwIn.value; if (!need || !pw || pwOk.disabled) return;
-      pwOk.disabled = true; pwMsg.textContent = '확인 중…';
-      fetch(exec, { method: 'POST', body: JSON.stringify({ api: 'pw_login', pw: pw, need: need }) })
-        .then(function (r) { return r.json(); })
+      var name = CUR, need = NEED[name], pw = pwIn.value; if (gate.hidden || !need || !pw || pwFlight) return;
+      if (navigator.onLine === false) { pwMsg.textContent = '인터넷 연결을 확인한 뒤 다시 눌러 주세요.'; return; }
+      var request = pwFlight = { controller: window.AbortController ? new window.AbortController() : null };
+      request.timer = setTimeout(function () {
+        if (request !== pwFlight) return;
+        endLogin(true);
+        pwMsg.textContent = '확인이 지연되고 있어요. 다시 눌러 주세요.';
+        pwOk.focus();
+      }, 18000);
+      pwForm.setAttribute('aria-busy', 'true');
+      pwOk.disabled = pwIn.readOnly = true; pwOk.textContent = '확인 중…'; pwMsg.textContent = '';
+      var options = { method: 'POST', body: JSON.stringify({ api: 'pw_login', pw: pw, need: need }) };
+      if (request.controller) options.signal = request.controller.signal;
+      fetch(exec, options)
+        .then(function (r) { if (r.ok === false) throw new Error('login_http'); return r.json(); })
         .then(function (j) {
-          pwOk.disabled = false; pwIn.value = '';
-          if (!j || !j.ok || !j.r) { pwMsg.textContent = (j && j.msg) || '비밀번호가 맞지 않아요.'; pwIn.focus(); return; }
+          if (request !== pwFlight) return;
+          endLogin(false); pwIn.value = '';
+          if (!j || !j.ok || !j.r || !j.r.token) { pwMsg.textContent = (j && j.msg) || '비밀번호를 확인해 주세요.'; pwIn.focus(); return; }
           if (need === 'owner' && j.r.role !== 'owner') { pwMsg.textContent = '여기는 사장 비밀번호로만 들어가요.'; pwIn.focus(); return; }
-          try { sessionStorage.setItem('autoPw', JSON.stringify({ token: j.r.token, role: j.r.role })); } catch (x) {}
+          try { sessionStorage.setItem('autoPw', JSON.stringify({ token: j.r.token, role: j.r.role })); }
+          catch (x) { pwMsg.textContent = '이 브라우저에서 사이트 데이터 저장을 허용해 주세요.'; return; }
           resetSessionPanes();
-          show(CUR);
+          show(name);
         })
-        .catch(function () { pwOk.disabled = false; pwMsg.textContent = '확인을 못 했어요. 인터넷을 확인하고 다시 눌러 주세요.'; });
+        .catch(function () {
+          if (request !== pwFlight) return;
+          endLogin(false); pwMsg.textContent = '서버에 연결하지 못했어요. 다시 눌러 주세요.';
+        });
     });
-    document.getElementById('pwCancel').onclick = function () { gate.hidden = true; show('schedule'); };
+    document.getElementById('pwCancel').onclick = function () { show('schedule'); };
     // 11/25: 이 PC에 도우미(위드유 엑셀을 바탕화면에 저장 · 127.0.0.1:47815)가 있는지 — 윈도우 PC에서 비밀번호로 들어와 쇼핑몰 자동화를 열 때 확인. 없거나 옛 판이면 [PC 도우미 설치]가 보임
     var helperGet = document.getElementById('helperGet'), helperT = null, helperSeen = false;
     function helperCheck(left) {
@@ -339,18 +447,26 @@
     helperGet.addEventListener('click', function () { clearTimeout(helperT); helperT = setTimeout(function () { helperCheck(24); }, 8000); });   // 받은 파일을 실행하면 4분 안에 단추가 저절로 사라짐
     // 로딩 속도와 관계없이 원래의 로그인 환경과 열린 화면을 유지한다.
     var connectionNote=document.getElementById('credNote');
-    function show(name) {
+    function show(name, linked) {
+      var previous = CUR;
+      if (!gate.hidden && previous === name && NEED[name] && !pass(NEED[name])) {
+        menuOpen(false); pwIn.focus(); return;
+      }
+      endLogin(true); pwIn.value = '';
+      clearTimeout(warmTimer);
       CUR = name;
       connectionNote.hidden=true;
       if (name === 'network') document.getElementById('nasStatus').textContent = '';
       var curName = name === 'bright' ? '사진 밝기 조절' : name === 'pick' ? '쇼핑몰 자동화' : (TITLE[name] || '');   // 휴대폰 메뉴 단추에 지금 화면 이름(찾는 목록은 쇼핑몰 자동화 안)
       menuCur.textContent = curName; menuBtn.setAttribute('aria-label', '메뉴 열기, 지금 화면: ' + curName);
       if (navEl.classList.contains('open')) menuOpen(false);
-      var locked = NEED[name] && !pass(NEED[name]);
+      var locked = !!NEED[name] && !pass(NEED[name]);
+      navEl.classList.toggle('uses-helper', !locked && /^(auto|pick|sms)$/.test(name));
       Object.keys(tabs).forEach(function (k) {
-        var on = k === name, tb = document.getElementById(tabs[k][0]);
-        if (tb) tb.setAttribute('aria-selected', (on || (name === 'pick' && k === 'auto') || (name === 'import' && k === 'whsales')) ? 'true' : 'false');   // 12/12 판 155: 수입현황은 「수입 · 창고매출」 탭 안   // 찾는 목록은 탭이 없어서 '쇼핑몰 자동화'에 불 켬
-        document.getElementById(tabs[k][1]).hidden = !on || locked;
+        var on = k === name, tb = document.getElementById(tabs[k][0]), frame = pane(k);
+        var selected = on || (name === 'pick' && k === 'auto') || (name === 'import' && k === 'whsales');
+        if (tb && tb.getAttribute('aria-selected') !== String(selected)) tb.setAttribute('aria-selected', String(selected));
+        if (frame.hidden !== (!on || locked)) frame.hidden = !on || locked;
       });
       gate.hidden = true;
       var inWh = name === 'import' || name === 'whsales', whSub = document.getElementById('whSub');   // 12/12 판 155 창고매출 | 수입현황 줄
@@ -362,13 +478,20 @@
         var withTok = function (u) { return u + '&t=' + encodeURIComponent(pass('owner').token); };   // 사장 입장표를 서버가 다시 확인(위탁 정산 · 설정)
         // 11/24 밤: 웹앱 화면은 모두 입장표를 같이 줌(위탁 정산 · 설정 · 매출 통계는 서버가 사장인지 다시 확인, 나머지는 [텔레그램으로 보내기] 저장 때 확인)
         var ps0 = pass('any'), tokUrl = function (u) { return withWorkroomToken(u, ps0 && ps0.token); };
-        if (name === 'cleanup') { try { cleanupOpen(fr); } catch (x) { cleanupClose(); fr.removeAttribute('src'); connectionNote.textContent='사진 정리 연결을 열지 못했어요. 작업실을 새로 열어 주세요.'; connectionNote.hidden=false; } }
+        // 필터 통계는 자체 재조회 신호가 없으므로 오래된 미리보기만 새로 받는다.
+        if (name === 'filter' && warmedAt[name] && Date.now() - warmedAt[name] > 30000) loadPane(name, tokUrl(srcs[name]));
+        if (name === 'cleanup') { try { cleanupOpen(fr); } catch (x) { cleanupClose(); clearLoad(name); fr.removeAttribute('src'); connectionNote.textContent='사진 정리 연결을 열지 못했어요. 작업실을 새로 열어 주세요.'; connectionNote.hidden=false; } }
         else if ((srcs[name] || name === 'bright') && !fr.getAttribute('src')) {
           loadPane(name, name === 'bright' ? 'brightness.html' : tokUrl(srcs[name]));
         }
         if (name === 'auto' && !helperSeen) { helperSeen = true; helperCheck(0); }
         admin.hidden = name !== 'auto' && name !== 'design' && name !== 'settings'; admin.href = name === 'design' ? editor : name === 'settings' ? withTok(srcs.settings) : exec;   // 넓게 쓰고 싶으면 새 탭
-        if(yjFrames[name] && !loadingPanes[name])yjFrames[name].w.postMessage({vt:'yjRefresh'},yjFrames[name].o);
+        // 막 준비한 화면의 첫 조회와 재클릭에 중복 조회를 보내지 않는다. 연동 이동은 항상 갱신한다.
+        var justWarmed = warmedAt[name] && Date.now() - warmedAt[name] < 3000;
+        delete warmedAt[name];
+        if (yjFrames[name] && !loadingPanes[name] && (linked || (previous !== name && !justWarmed))) {
+          yjFrames[name].w.postMessage({vt:'yjRefresh'},yjFrames[name].o);
+        }
         try { fr.focus(); } catch (e) {}
       }
       showLoading();
@@ -387,14 +510,14 @@
       }
       if(d.vt==='showTaxManagement'&&d.view==='settings'){
         var tmOwner=pass('owner');if(!tmOwner){show('tax_management');return;}
-        document.getElementById('pTaxManagement').src=withWorkroomToken(taxExec+'?page=tax_management&view=settings',tmOwner.token);show('tax_management');return;
+        loadPane('tax_management',withWorkroomToken(taxExec+'?page=tax_management&view=settings',tmOwner.token));show('tax_management');return;
       }
       if (d.vt === 'saleMall' && /^(oldmarket|k2sun2000|korshin7)$/.test(d.mall)) {   // 11/25: 세일 관리에서 가게를 고르면 그 가게 화면으로
-        var so = pass('owner'); if (!so) return; document.getElementById('pSale').src = exec + '?page=sale&mall=' + d.mall + '&t=' + encodeURIComponent(so.token) + '&v=' + Date.now(); return;
+        var so = pass('owner'); if (!so) return; loadPane('sale', exec + '?page=sale&mall=' + d.mall + '&t=' + encodeURIComponent(so.token) + '&v=' + Date.now()); return;
       }
       if (d.vt === 'goTab' && /^(consign|tax|sales|auto|import|whsales|schedule)$/.test(d.tab)) {
         if(d.yjId&&/^(schedule|import)$/.test(d.tab)&&/^[\w-]{1,60}$/.test(d.yjId))yjPending[d.tab]=d.yjId;
-        show(d.tab);yjFocus(d.tab);return;
+        show(d.tab,true);yjFocus(d.tab);return;
       }   // auto = 찾는 목록의 [닫기]   // 11/25: 세금계산서 화면의 [위탁 정산 열기]
       if (d.vt === 'saveDesk' && typeof d.name === 'string' && typeof d.b64 === 'string') {   // 11/25: 위드유 엑셀을 이 PC 바탕화면에(PC 도우미 127.0.0.1:47815 가 저장) — 입장표가 있을 때만
         var back = function (o) { o.vt = 'saveDeskDone'; o.id = d.id; try { e.source.postMessage(o, e.origin); } catch (x2) {} };
@@ -419,9 +542,10 @@
         return;
       }
       if (d.vt !== 'showPick') return;
-      var set = /^(both|talk|plusok)$/.test(d.set) ? d.set : 'both', fr = document.getElementById('pPick');
+      var set = /^(both|talk|plusok)$/.test(d.set) ? d.set : 'both';
       var ps = pass('any');   // 11/24: 배송준비중으로 옮기려면 서버가 입장표(사장 또는 직원)를 확인함
-      fr.src = exec + '?page=pick&set=' + set + (ps ? '&t=' + encodeURIComponent(ps.token) : '') + (d.move ? '&move=1' : '') + '&v=' + Date.now(); show('pick');
+      if (ps) loadPane('pick', exec + '?page=pick&set=' + set + '&t=' + encodeURIComponent(ps.token) + (d.move ? '&move=1' : '') + '&v=' + Date.now());
+      show('pick');
     });
     document.getElementById('tLeave').onclick = function () { show('leave'); };
     document.getElementById('tFilter').onclick = function () { show('filter'); };
@@ -505,7 +629,7 @@
       });
     })();
     var start = location.hash.slice(1);
-    show(tabs[start] ? start : 'schedule');   // 12/11 판 154 사장님: 작업실 들어가면 첫 화면이 스케줄
+    show(Object.prototype.hasOwnProperty.call(tabs, start) ? start : 'schedule');   // 12/11 판 154 사장님: 작업실 들어가면 첫 화면이 스케줄
   })();
   </script>
 </body>
