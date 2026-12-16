@@ -116,6 +116,57 @@
   .tabs button.drag { outline: 2px dashed var(--accent); outline-offset: 2px; box-shadow: 0 6px 16px rgba(0, 0, 0, .55); }
   .tabs button.drag:not([aria-selected="true"]) { color: var(--text); background: #3a3a3a; }
   nav.reorder, nav.reorder * { cursor: grabbing !important; }
+  #deskOpen { display:inline-flex; align-items:center; gap:6px; background:#ffffff0d; border-color:#ffffff36; color:var(--text); }
+  #deskOpen:hover { background:#36564c; }
+  #deskOpen svg { color:var(--accent); }
+  #desk { width:min(552px,calc(100vw - 24px)); max-width:100%; padding:0; background:#f9faf8; border:1px solid #d6e0db; border-radius:18px; box-shadow:0 20px 80px #0c241e40; color:#163b31; font-size:14px; text-align:left; }
+  #desk[open] { display:flex; flex-direction:column; max-height:86vh; max-height:86dvh; }
+  #desk::backdrop { background:#0f201d80; }
+  #deskHead,#deskFoot { display:flex; align-items:center; gap:12px; padding:16px 20px; background:white; }
+  #deskHead { border-bottom:1px solid #dfe7e1; }
+  #desk h2 { margin:0 auto 0 0; font-size:19px; letter-spacing:-.045em; }
+  #desk button,#desk input { font:inherit; color:inherit; border:1px solid #dce6df; border-radius:9px; background:white; padding:9px 12px; cursor:pointer; }
+  #desk :focus-visible { outline:3px solid #388575; outline-offset:1px; }
+  #desk button:hover { border-color:#61867b; background:#ecf5f0; }
+  #desk button:disabled { opacity:.65; cursor:wait; }
+  #desk #deskClose { font-size:22px; line-height:1; padding:6px 10px; }
+  #desk #deskQuery { box-sizing:border-box; width:100%; min-width:0; cursor:text; background:#f4f7f5; padding:12px; }
+  #deskContent { overflow:auto; overscroll-behavior:contain; padding:16px 20px 18px; }
+  #deskResults { margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  #deskResults button { text-align:left; font-weight:600; }
+  #deskResults button[aria-current] { color:#12604f; background:#e6f1ec; border-color:#99bbad; }
+  #deskResults button[aria-current]::after { content:'현재'; float:right; font-size:11px; margin:2px 0 0 3px; }
+  #deskFoot { font-size:12px; color:#50615c; line-height:1.6; border-top:1px solid #e1e7e3; padding:12px 20px; }
+  #desk #deskMode { color:white; background:#175949; border-color:#175949; font-size:13px; font-weight:700; }
+  #deskNote { margin:0 0 12px; line-height:1.6; color:#50615c; }
+  #deskRows { display:grid; gap:6px; }
+  #deskRows button { display:grid; grid-template-columns:auto 1fr 12px; align-items:center; column-gap:8px; row-gap:4px; padding:12px; text-align:left; }
+  #deskRows button::after { content:'›'; grid-column:3; grid-row:1/3; color:#6b867c; font-size:20px; }
+  #deskRows small { grid-column:1/3; color:#4b6159; font-size:13px; line-height:1.5; word-break:keep-all; }
+  #deskRows em { font-weight:600; line-height:1.5; font-style:normal; font-size:12px; justify-self:start; padding:2px 7px; border-radius:6px; background:#eff2f1; color:#4c635b; }
+  #deskRows .ok { background:#e0f1e7; color:#195e3d; }
+  #deskRows .check,#deskRows .unknown { background:#fff0d8; color:#924111; }
+  #deskRows .wait { background:#e6eefb; color:#27548e; }
+  #desk #deskAgain { margin-left:auto; flex:none; }
+  #desk [hidden] { display:none!important; }
+  @media(min-width:1001px) and (max-width:1710px) {
+    nav { gap:4px; padding:6px; }
+    nav .tabs { gap:3px; }
+    nav .tabs button { padding:7px 6px; }
+    nav .tabs button[aria-selected=true] { box-shadow:inset 0 -2px #162f2540; }
+    #deskOpen span { display:none; }
+  }
+  @media(max-width:620px) {
+    nav { gap:4px; }
+    nav .menubtn { flex-basis:0; padding:7px 8px; gap:5px; }
+    #deskOpen { padding:8px; min-width:36px; justify-content:center; }
+    #deskOpen span { display:none; }
+    nav button.setbtn { padding:6px 8px; }
+    #deskContent,#deskHead,#deskFoot { padding:12px; word-break:keep-all; }
+    #desk #deskQuery { font-size:16px; }
+    #deskResults button { padding:10px 8px; font-size:13px; }
+  }
+  @media(prefers-reduced-motion:reduce) { #paneLoading::before { animation:none!important; } }
 </style>
 </head>
 <body>
@@ -143,10 +194,19 @@
     <span id="credNote" role="status" hidden></span>
     <a id="helperGet" class="need" href="vt-helper-install.cmd" download="작업실_도우미_설치.cmd" hidden title="위드유 엑셀을 이 PC 바탕화면에 바로 저장하려면 도우미가 있어야 해요. 받은 파일을 한 번 실행하면 끝나요(PC마다 한 번). 설치했는데도 이 단추가 보이면 주소창 왼쪽 자물쇠에서 「로컬 네트워크 액세스」를 허용으로 바꿔 주세요.">PC 도우미 설치</a>
     <a id="admin" href="#" target="_blank" rel="noopener" hidden>새 탭에서 열기</a>
+    <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 159</span>
+    <span id="shellVer" title="작업실 화면 버전">판 160</span>
   </nav>
+  <dialog id="desk" aria-labelledby="deskTitle">
+    <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
+    <div id="deskContent">
+      <div id="deskFind"><input type="search" id="deskQuery" placeholder="메뉴나 작업 검색" aria-label="메뉴나 작업 검색" autocomplete="off"><div id="deskResults"></div></div>
+      <div id="deskStatus" hidden><p role="status" id="deskNote"></p><div id="deskRows"></div></div>
+    </div>
+    <div id="deskFoot"><span id="deskHint"></span><button id="deskAgain" hidden>다시 확인</button></div>
+  </dialog>
   <div class="navshade" id="navShade" hidden></div>
   <div class="panes">
     <iframe id="pSchedule" role="tabpanel" aria-labelledby="tSchedule" title="스케줄" hidden allow="clipboard-write"></iframe>
@@ -226,6 +286,7 @@
     menuBtn.onclick = function () { menuOpen(!navEl.classList.contains('open')); };
     navShade.onclick = function () { menuOpen(false); };
     document.addEventListener('keydown', function (e) {
+      if (byId && byId('desk').open) return;
       if (e.key === 'Escape') {
         if (navEl.classList.contains('open')) { menuOpen(false); menuBtn.focus(); }
         else if (!gate.hidden) show('schedule');
@@ -333,7 +394,88 @@
       });
       button.addEventListener('pointerleave', function () { clearTimeout(warmTimer); });
     });
+    var byId = function (id) { return document.getElementById(id); };
+    var desk = byId('desk'), query = byId('deskQuery'), mode = byId('deskMode'), again = byId('deskAgain');
+    var deskCache, deskSeq = 0, fetchingDesk = false;
+    var names = Object.assign({}, TITLE, {pick:'찾는 목록',import:'수입현황',whsales:'창고매출',bright:'사진 밝기 조절'});
+    var aliases = {consign:'위탁정산 요청 택배비 달력',import:'수입창고매출 통관 도착 입고 증빙',whsales:'창고재고 수익 베일 임대료',sales:'신고 부가세 그래프 매출통계',tax:'발행 발급 세금계산서',soldout:'품절 삭제 복구',sale:'할인 적용 세일관리',settings:'연결 텔레그램 비밀번호',schedule:'일정 예약 작업 수거',leave:'휴가 직원',auto:'주문 상품',ads:'광고 예산',cleanup:'사진 삭제 FTP',network:'NAS 공유 폴더'};
+    function deskOwner() { return gate.hidden && NEED[CUR] === 'owner' && pass('owner'); }
+    function deskButton(k) {
+      var b = document.createElement('button');
+      b.onclick = function () { desk.close(); show(k); };
+      return b;
+    }
+    function findMenu() {
+      var box = byId('deskResults'), clean = function(s){return s.toLowerCase().replace(/\s|·/g,'');}, v = clean(query.value);
+      box.replaceChildren();
+      Object.keys(tabs).forEach(function (k) {
+        if (k==='pick') return; // 찾는 목록은 자동화 안에서 열어야 유효한 목록을 받는다.
+        if (clean(names[k]+' '+(aliases[k]||'')+(k==='auto'?' 찾는목록 배송':'' )).indexOf(v) < 0) return;
+        var b = deskButton(k); b.textContent = names[k];
+        if (k===CUR) b.setAttribute('aria-current','page');
+        box.appendChild(b);
+      });
+      if (!box.children.length) box.textContent = '일치하는 메뉴가 없습니다.';
+    }
+    function drawStatus(j) {
+      var box = byId('deskRows'), labels = {ok:'확인됨',check:'확인 필요',wait:'대기·진행',unknown:'조회 실패',idle:'참고'};
+      var order = ['check','unknown','wait','idle','ok'], count = 0;
+      box.replaceChildren();
+      j.rows.slice().sort(function(a,b){return order.indexOf(a.status)-order.indexOf(b.status);}).forEach(function(r){
+        if (!Object.prototype.hasOwnProperty.call(tabs,r.tab) || !labels[r.status]) return;
+        if (/^(check|unknown)$/.test(r.status)) count++;
+        var b = deskButton(r.tab), head = document.createElement('strong'), tag = document.createElement('em'), desc = document.createElement('small');
+        head.textContent = r.label; tag.className = r.status; tag.textContent = labels[r.status]; desc.textContent = r.note;
+        b.append(head,tag,desc); box.appendChild(b);
+      });
+      byId('deskNote').textContent = (count ? '먼저 확인할 업무 '+count+'개' : '조회한 기록에 경고가 없습니다.')+' · '+j.at+' 기준';
+    }
+    function deskRefresh(force) {
+      var auth = deskOwner(); if (!auth || fetchingDesk) return;
+      if (!force && deskCache && deskCache.token===auth.token && Date.now()-deskCache.time < 30000) { drawStatus(deskCache.data); return; }
+      var id = ++deskSeq, ctl = new AbortController();
+      fetchingDesk = again.disabled = true; deskCache = null;
+      byId('deskRows').replaceChildren(); byId('deskNote').textContent='최근 작업 기록을 확인하고 있습니다…';
+      function current() { var s = deskOwner(); return desk.open && id===deskSeq && s && s.token===auth.token; }
+      var timer = setTimeout(function(){ ctl.abort(); },20000);
+      fetch(exec,{method:'POST',signal:ctl.signal,body:JSON.stringify({api:'workroom_pulse',token:auth.token})})
+        .then(function(r){ if(!r.ok)throw Error(); return r.json(); })
+        .then(function(j){
+          if (!current()) return;
+          if (!j || !j.ok || !Array.isArray(j.rows) || !j.rows.length) {
+            if (j && j.auth) { byId('deskNote').textContent='접속 시간이 지났습니다. 입력한 내용을 보관한 뒤 작업실을 다시 열어 주세요.'; return; }
+            throw Error();
+          }
+          drawStatus(j); deskCache={token:auth.token,time:Date.now(),data:j};
+        }).catch(function(){ if(current()) byId('deskNote').textContent='기록을 받지 못했습니다. 연결 상태를 확인하고 다시 시도하세요.'; })
+        .finally(function(){clearTimeout(timer); if(id===deskSeq) fetchingDesk=again.disabled=false;});
+    }
+    function deskView(status) {
+      var owner = deskOwner(); status = status && !!owner;
+      byId('deskTitle').textContent = status?'업무 확인':'메뉴 찾기';
+      mode.hidden = !owner; mode.textContent = status?'메뉴 찾기':'업무 확인';
+      byId('deskFind').hidden = status;
+      byId('deskStatus').hidden = again.hidden = !status;
+      byId('deskHint').textContent = status?'저장 기록 기준입니다. 항목을 누르면 해당 메뉴가 열립니다.':'Enter로 첫 메뉴 열기 · Esc로 닫기';
+      byId('deskContent').scrollTop=0;
+      if(status) deskRefresh(false);
+      else { query.value=''; findMenu(); query.focus(); }
+    }
+    function deskClear() {
+      deskCache=null; deskSeq++; fetchingDesk=again.disabled=false; byId('deskRows').replaceChildren(); byId('deskNote').textContent='';
+      if (desk.open) desk.close();
+    }
+    var openDesk=byId('deskOpen');
+    openDesk.onclick=function(){menuOpen(false);desk.showModal();deskView(!!deskOwner());};
+    mode.onclick=function(){deskView(byId('deskStatus').hidden);};
+    again.onclick=function(){deskRefresh(true);};
+    byId('deskClose').onclick=function(){desk.close();};
+    desk.onclick=function(e){if(e.target===desk)desk.close();};
+    query.oninput=findMenu;
+    query.onkeydown=function(e){if(!e.isComposing && e.key==='Enter'){var b=byId('deskResults').querySelector('button');if(b)b.click();}};
+    document.addEventListener('keydown',function(e){ if(e.altKey && e.code==='KeyK' && !desk.open){e.preventDefault();openDesk.click();} });
     function resetSessionPanes() {
+      deskClear();
       clearTimeout(warmTimer);
       warming = '';
       warmedAt = {};
@@ -389,18 +531,27 @@
       pwMsg.textContent = ''; pwIn.value = ''; gate.hidden = false;
       try { pwIn.focus(); } catch (e) {}
     }
-    setInterval(function () {   // 창이 열려 있는 동안 입장표가 끊기지 않게
+    var lastPing=Date.now(), pingBusy=false;
+    function extendSession() {   // 절전 복귀 시에도 최근 로그인과 겹치지 않게 확인
+      if (pingBusy || navigator.onLine===false || Date.now()-lastPing<40*60000) return;
       var s = sess(); if (!s) return;
-      fetch(exec, { method: 'POST', body: JSON.stringify({ api: 'pw_ping', token: s.token }) }).then(function (r) { return r.json(); })
+      pingBusy=true;
+      var ctrl=new AbortController(), timeout=setTimeout(function(){ctrl.abort();},18000);
+      fetch(exec, { method: 'POST', signal:ctrl.signal, body: JSON.stringify({ api: 'pw_ping', token: s.token }) }).then(function (r) { return r.json(); })
         .then(function (j) {
           var current = sess();
-          if (!j || j.ok !== false || !current || current.token !== s.token) return;
+          if (!j || !current || current.token !== s.token) return;
+          if (j.ok===true) lastPing=Date.now();
+          if (j.ok!==false) return;
           try { sessionStorage.removeItem('autoPw'); } catch (x) {}
           yjPending = {};
           resetSessionPanes();
           show(CUR);
-        }).catch(function () {});
-    }, 50 * 60 * 1000);
+        }).catch(function () {}).finally(function(){pingBusy=false;clearTimeout(timeout);});
+    }
+    setInterval(extendSession, 50*60*1000);
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden)extendSession(); });
+    window.addEventListener('online',extendSession);
     pwForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = CUR, need = NEED[name], pw = pwIn.value; if (gate.hidden || !need || !pw || pwFlight) return;
@@ -425,7 +576,7 @@
           if (need === 'owner' && j.r.role !== 'owner') { pwMsg.textContent = '여기는 사장 비밀번호로만 들어가요.'; pwIn.focus(); return; }
           try { sessionStorage.setItem('autoPw', JSON.stringify({ token: j.r.token, role: j.r.role })); }
           catch (x) { pwMsg.textContent = '이 브라우저에서 사이트 데이터 저장을 허용해 주세요.'; return; }
-          resetSessionPanes();
+          lastPing=Date.now(); resetSessionPanes();
           show(name);
         })
         .catch(function () {
@@ -449,18 +600,25 @@
     var connectionNote=document.getElementById('credNote');
     function show(name, linked) {
       var previous = CUR;
+      if (desk.open || previous!==name) deskClear();
       if (!gate.hidden && previous === name && NEED[name] && !pass(NEED[name])) {
         menuOpen(false); pwIn.focus(); return;
       }
       endLogin(true); pwIn.value = '';
       clearTimeout(warmTimer);
       CUR = name;
+      if (yjFrames.schedule && previous!==name) yjFrames.schedule.w.postMessage({vt:'yjVisible',active:name==='schedule'},yjFrames.schedule.o);
       connectionNote.hidden=true;
       if (name === 'network') document.getElementById('nasStatus').textContent = '';
       var curName = name === 'bright' ? '사진 밝기 조절' : name === 'pick' ? '쇼핑몰 자동화' : (TITLE[name] || '');   // 휴대폰 메뉴 단추에 지금 화면 이름(찾는 목록은 쇼핑몰 자동화 안)
       menuCur.textContent = curName; menuBtn.setAttribute('aria-label', '메뉴 열기, 지금 화면: ' + curName);
       if (navEl.classList.contains('open')) menuOpen(false);
       var locked = !!NEED[name] && !pass(NEED[name]);
+      var ownerDesk = !locked && NEED[name] === 'owner';
+      var caption = ownerDesk ? '업무 확인' : '메뉴 찾기';
+      openDesk.querySelector('span').textContent=caption;
+      openDesk.setAttribute('aria-label', caption);
+      openDesk.title=(ownerDesk?'업무 확인 · 메뉴 찾기':'메뉴 찾기')+' (Alt+K)';
       navEl.classList.toggle('uses-helper', !locked && /^(auto|pick|sms)$/.test(name));
       Object.keys(tabs).forEach(function (k) {
         var on = k === name, tb = document.getElementById(tabs[k][0]), frame = pane(k);
@@ -506,7 +664,9 @@
     window.addEventListener('message', function (e) {
       var d = e.data || {}; if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
       if(d.vt==='yjReady'&&/^(schedule|import|whsales|tax|sales)$/.test(d.tab)){
-        yjFrames[d.tab]={w:e.source,o:e.origin};yjFocus(d.tab);return;
+        yjFrames[d.tab]={w:e.source,o:e.origin};
+        if (d.tab==='schedule') e.source.postMessage({vt:'yjVisible',active:CUR==='schedule'},e.origin);
+        yjFocus(d.tab);return;
       }
       if(d.vt==='showTaxManagement'&&d.view==='settings'){
         var tmOwner=pass('owner');if(!tmOwner){show('tax_management');return;}
