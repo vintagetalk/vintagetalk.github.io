@@ -218,7 +218,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 160</span>
+    <span id="shellVer" title="작업실 화면 버전">판 161</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -335,7 +335,9 @@
     function pane(name) { return document.getElementById(tabs[name][1]); }
     // GAS 화면의 저장 색상을 상단 메뉴에도 적용한다. 인증·업무 데이터와 분리된 PC별 설정이다.
     var shellSkin = (function () {
-      var key = 'vtWorkroomSkin.1', peers = {};
+      var key = 'vtWorkroomSkin.1', historyKey = key + '.previous', peers = {};
+      var names = Object.keys(srcs).concat('all');
+      var base = {id:'color-01',dark:false,bg:'#f6f9f8',pn:'#ffffff',tx:'#182521',mu:'#51675f',pr:'#2b785e',on:'#ffffff',bd:'#bfcfca',dg:'#b32231'};
       var props = { bg:'--canvas', pn:'--bar', tx:'--text', mu:'--sub', pr:'--accent', on:'--on', bd:'--line', dg:'--danger' };
       var fields = Object.keys(props), root = document.documentElement;
       function checked(d) {
@@ -349,18 +351,84 @@
         }
         return skin;
       }
-      function read() {
+      // 기존 저장 형식은 유지하고 메뉴별 예외를 포함한 직전 상태를 한 단계만 보관한다.
+      function mapOf(obj, palette) {
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
         var values = {};
-        try {
-          var obj = JSON.parse(localStorage.getItem(key) || '{}');
-          Object.keys(srcs).concat('all').forEach(function (k) {
-            var skin = checked(obj[k]);
-            if (skin) values[k] = skin;
-          });
-        } catch (_) {}
+        names.forEach(function (k) {
+          var skin = palette ? palette.get(obj[k]) : checked(obj[k]);
+          if (skin) values[k] = skin;
+        });
+        if (!Object.keys(values).length) return null;
+        if (!values.all) values.all = base;
         return values;
       }
-      var saved = read();
+      function ids(map) {
+        if (!map) return null;
+        var result = {};
+        names.forEach(function (k) { if (map[k]) result[k] = map[k].id; });
+        return result;
+      }
+      function signature(map) { return JSON.stringify(ids(map)); }
+      var saved = null, previous = null;
+      function read() {
+        var raw;
+        try { raw = localStorage.getItem(key); } catch (_) { return; }
+        saved = previous = null;
+        try {
+          saved = mapOf(JSON.parse(raw));
+          var old = JSON.parse(localStorage.getItem(historyKey));
+          if (saved && old && old.after === signature(saved)) previous = mapOf(old.before);
+        } catch (_) {}
+      }
+      read();
+      function persist() {
+        try {
+          localStorage.setItem(key, JSON.stringify(saved));
+          if (previous) localStorage.setItem(historyKey, JSON.stringify({before:previous,after:signature(saved)}));
+          else localStorage.removeItem(historyKey);
+        } catch (_) {} // 저장소가 차단된 창에서도 현재 세션의 선택과 복원은 유지한다.
+      }
+      function initial(d, skin, name) {
+        var palette = new Map([[base.id,base],[skin.id,skin]]);
+        if (Array.isArray(d.palette)) d.palette.slice(0, 2 * names.length).forEach(function (item) {
+          var valid = checked(item);
+          if (valid) palette.set(valid.id,valid);
+        });
+        var defaults = {all:d.only ? base : skin};
+        if (d.only) defaults[name] = skin;
+        return {selection:mapOf(d.selection,palette) || defaults,previous:mapOf(d.previous,palette)};
+      }
+      // 같은 사이트의 편집 도구는 조작부만 맞춘다. 상품 사진과 쇼핑몰 미리보기는 그대로 둔다.
+      function tintTools(name, skin) {
+        try {
+          var doc = pane(name).contentDocument;
+          var path = name === 'bright' ? 'brightness.html' : 'editor.html';
+          if (!doc || !doc.head || doc.URL !== new URL(path, document.baseURI).href) return;
+          var style = doc.getElementById('vtToolColor');
+          if (!skin) { if (style) style.remove(); return; }
+          if (!style) {
+            style = doc.createElement('style');
+            style.id = 'vtToolColor';
+            doc.head.appendChild(style);
+          }
+          var tokens = fields.map(function(k){return props[k]+':'+skin[k];}).join(';');
+          style.textContent = name === 'bright'
+            ? '#top,#bottom{'+tokens+';--ink:var(--on);--zero:var(--sub);--track:var(--line);color:var(--text)}'
+              + '#top .tone input.num:focus,#top .btn:not(.primary):not(.held):not(:active),#bottom .btn:not(.primary):not(.held):not(:active){background:var(--canvas);border-color:var(--line)}'
+              + '#top .btn:hover,#bottom .btn:hover{outline:1px solid var(--accent)}'
+              + '#top input[type=range]::-webkit-slider-thumb{border-color:var(--accent)}'
+              + '#top input[type=range]::-moz-range-thumb{border-color:var(--accent)}'
+            : '#bar,#hello{'+tokens+';background:var(--bar);color:var(--text)}#st{color:var(--sub)}'
+              + '#bar button{background:var(--canvas);color:var(--text);border-color:var(--line)}'
+              + '#bar button.on{background:var(--accent);border-color:var(--accent);color:var(--on)}'
+              + '#bar button:is(:hover,:focus-visible){outline:2px solid var(--accent)}';
+        } catch (_) {}
+      }
+      ['bright','design'].forEach(function(name){
+        var f = pane(name);
+        if (f && f.addEventListener) f.addEventListener('load',function(){ if (CUR === name) showSkin(); });
+      });
       function paint(skin) {
         fields.forEach(function (k) {
           if (skin) root.style.setProperty(props[k], skin[k]);
@@ -368,6 +436,7 @@
         });
         root.toggleAttribute('data-dark', !!(skin && skin.dark));
         document.querySelector('meta[name="theme-color"]').content = skin ? skin.bg : '#f6f9f8';
+        if (CUR === 'bright' || CUR === 'design') tintTools(CUR,skin);
       }
       // Apps Script는 자체 iframe 안에 화면을 한 번 더 넣으므로 실제 탭까지 부모를 확인한다.
       function sender(e) {
@@ -383,42 +452,54 @@
         } catch (_) {}
       }
       function showSkin() {
-        var skin = saved[CUR] || saved.all, peer = peers[CUR];
-        paint(skin || (peer && peer.last));
-        // 처음 열었을 때는 메뉴 자체의 선택을 존중한다. 저장된 설정만 현재 탭에 복원한다.
-        if (!skin || !peer || pane(CUR).hidden || !gate.hidden) return;
+        var peer = peers[CUR], visible = peer && !pane(CUR).hidden && gate.hidden;
+        // 저장된 값이 없을 때만 처음 보이는 메뉴의 선택을 가져온다. 미리 불러온 탭은 제외한다.
+        if (!saved && visible) {
+          saved = peer.initial.selection;
+          previous = peer.initial.previous;
+        }
+        var skin = saved && (saved[CUR] || saved.all);
+        paint(skin);
+        if (!skin || !visible) return;
         try {
-          peer.w.postMessage({vt:'vtSkinSync', id:skin.id, only:!!saved[CUR]}, peer.o);
+          peer.w.postMessage({vt:'vtSkinSync', id:skin.id, only:!!saved[CUR],selection:ids(saved),previous:ids(previous)}, peer.o);
         } catch (_) {}
       }
       window.addEventListener('message', function (e) {
         var d = e.data;
-        if (!d || d.vt !== 'vtSkin' || typeof d.action !== 'string' || !/^(init|preview|save|restore|clear)$/.test(d.action)) return;
+        if (!d || d.vt !== 'vtSkin' || typeof d.action !== 'string' || !/^(init|preview|save|restore|clear|base|undo)$/.test(d.action)) return;
         if (d.only !== undefined && typeof d.only !== 'boolean') return;
         var skin = checked(d), name = skin && sender(e);
         if (!name) return;
         var visible = name === CUR && !pane(name).hidden && gate.hidden;
         if (d.action === 'init') {
-          peers[name] = {w:e.source, o:e.origin, last:skin};
+          peers[name] = {w:e.source, o:e.origin, initial:initial(d,skin,name)};
           if (visible) showSkin();
           return;
         }
-        if (!visible) return;
+        var peer = peers[name];
+        if (!visible || !peer || peer.w !== e.source || peer.o !== e.origin || !saved) return;
         if (d.action === 'preview') { paint(skin); return; }
-        var selected = saved[name] || saved.all;
-        if (d.action === 'restore' && selected && selected.id !== skin.id) return;
-        peers[name] = {w:e.source, o:e.origin, last:skin};
-        if (d.action === 'save' || d.action === 'clear') {
-          if (d.action === 'clear') delete saved[name];
-          else if (d.only) saved[name] = skin;
-          else saved = {all:skin};
-          try { localStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
-          if (d.action === 'clear') { showSkin(); return; }
+        // 미리보기 해제 응답을 다시 전송하지 않는다.
+        if (d.action === 'restore') { paint(saved[name] || saved.all); return; }
+        if (d.action === 'undo') {
+          if (previous) { saved = previous; previous = null; persist(); }
+        } else {
+          var next = Object.assign({}, saved);
+          if (d.action === 'base') next.all = skin;
+          else if (d.action === 'clear') delete next[name];
+          else if (d.only) next[name] = skin;
+          else next = {all:skin};
+          if (signature(next) !== signature(saved)) {
+            previous = saved;
+            saved = next;
+            persist();
+          }
         }
-        paint(saved[name] || saved.all || skin);
+        showSkin();
       });
       window.addEventListener('storage', function (e) {
-        if (e.key === key) { saved = read(); showSkin(); }
+        if (e.key === key || e.key === historyKey) { read(); showSkin(); }
       });
       return {show:showSkin, forget:function (name) { delete peers[name]; }};
     })();
