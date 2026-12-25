@@ -19,7 +19,17 @@ html,body{margin:0;height:100%;font:14px "Noto Sans KR","Malgun Gothic",sans-ser
 #st{color:#bbb;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
 #stage{position:fixed;left:0;right:0;top:46px;bottom:0;width:100%;height:calc(100% - 46px);border:0;background:#fff}
 #hello{position:fixed;inset:46px 0 0 0;display:flex;align-items:center;justify-content:center;color:#ddd;font-size:16px;text-align:center;line-height:1.8;padding:0 20px}
-@media (max-width:600px){#st{display:none}}
+@media (max-width:640px){
+  #bar{height:94px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:32px 44px;gap:4px 6px;padding:5px 8px}
+  #bar b{font-size:13px;overflow:hidden;text-overflow:ellipsis}
+  #bar .sp{display:none}
+  #st{grid-column:2;max-width:none;text-align:right;min-width:0}
+  #bar button{width:100%;min-width:0;height:44px;padding:4px;font-size:clamp(12px,3.65vw,14px);white-space:normal;word-break:keep-all}
+  #bLive{grid-column:1;grid-row:2}
+  #bPub{grid-column:2;grid-row:2}
+  #stage{top:94px;height:calc(100% - 94px)}
+  #hello{top:94px}
+}
 </style>
 </head>
 <body>

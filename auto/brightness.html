@@ -400,7 +400,7 @@ function makeTone(key, min, max, def) {
     num.value = fmt(t.value);
   };
   range.addEventListener('input', () => t.set(range.value, true));
-  range.addEventListener('change', () => { if (!coarse) range.blur(); });
+  // 키보드로 연속 조절할 수 있도록 값 변경 후에도 초점을 유지한다.
   range.addEventListener('dblclick', () => t.set(def, true));
   range.addEventListener('wheel', e => { e.preventDefault(); t.set(t.value + (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 10 : 1), true); }, { passive: false });
   num.addEventListener('focus', () => { num.value = fmt(t.value); setTimeout(() => num.select(), 0); });
@@ -592,19 +592,57 @@ function makeItem(file, key) {
   strip.appendChild(d);
   return it;
 }
+// 파일명·용량·수정 시각이 같아도 다른 폴더의 사진일 수 있어 내용까지 대조한다.
+async function samePhoto(a, b, items) {
+  if (a === b) return true;
+  try {
+    const block = 256 * 1024;
+    for (let i = 0; i < a.size; i += block) {
+      if (app.items !== items) return false;
+      const x = new Uint8Array(await a.slice(i, i + block).arrayBuffer());
+      const y = new Uint8Array(await b.slice(i, i + block).arrayBuffer());
+      if (x.length !== y.length) return false;
+      for (let j = 0; j < x.length; j++) if (x[j] !== y[j]) return false;
+    }
+    return true;
+  } catch (_) { return false; } // 확인할 수 없으면 두 장을 모두 남긴다.
+}
+let addQueue = Promise.resolve();
 function addFiles(files) {
+  const items = app.items;
+  addQueue = addQueue.then(() => appendFiles(files, items)).catch(() => {
+    if (items === app.items) showMsg('사진을 추가하지 못했습니다. 다시 골라 주세요.', 3500);
+  });
+}
+async function appendFiles(files, items) {
+  if (items !== app.items) return;
   const list = files.filter(f => f && (EXT.test(f.name) || /^image\//.test(f.type || '')));
   if (!list.length) { showMsg('넣은 것 가운데 사진 파일이 없습니다.\nJPG, PNG 같은 사진을 넣어 주세요.', 3500); return; }
   list.sort((a, b) => a.name.localeCompare(b.name, 'ko', { numeric: true, sensitivity: 'base' }));
-  let firstKey = null;
-  for (const f of list) {
+  const additions = [], candidates = new Map();
+  function bucket(f) {
     const key = f.name + '|' + f.size + '|' + f.lastModified;
-    if (!firstKey) firstKey = key;
-    if (!app.items.some(x => x.key === key)) app.items.push(makeItem(f, key));
+    if (!candidates.has(key)) candidates.set(key, []);
+    return candidates.get(key);
   }
+  for (const it of items) bucket(it.file).push(it.file);
+  let first = null;
+  for (const f of list) {
+    let found = null;
+    const group = bucket(f);
+    for (const other of group) {
+      if (await samePhoto(f, other, items)) { found = other; break; }
+      if (items !== app.items) return;
+    }
+    if (items !== app.items) return;
+    if (!found) { additions.push(f); group.push(f); }
+    if (!first) first = found || f;
+  }
+  // File 자체를 캐시 키로 써서 이름이 같은 두 사진의 미리보기도 구분한다.
+  for (const f of additions) items.push(makeItem(f, f));
   updateMode();
   thumbLoop();
-  select(app.items.findIndex(x => x.key === firstKey));
+  select(items.findIndex(x => x.file === first));
 }
 function updateMode() {
   document.body.classList.toggle('has', app.items.length > 0);
@@ -612,7 +650,6 @@ function updateMode() {
   requestAnimationFrame(sizeCanvas);
 }
 function clearList() {
-  if (!app.items.length) return;
   app.items = []; strip.textContent = ''; app.cur = -1; app.token++;
   trimCache(new Set());
   R.clear(); app.img = null;
@@ -668,6 +705,8 @@ async function select(i) {
   if (i < 0 || i >= app.items.length) return;
   app.cur = i;
   const tok = ++app.token, it = app.items[i];
+  // 사진을 전환하는 즉시 이전 화면과 오류 안내를 지운다.
+  app.img = null; R.clear(); R.draw(app); showMsg(null);
   highlight(); info();
   const slow = setTimeout(() => { if (tok === app.token) showMsg('불러오는 중…'); }, 180);
   let bmp;
@@ -743,7 +782,7 @@ async function collect(entries) {
 // 키
 window.addEventListener('keydown', e => {
   const tag = (e.target && e.target.tagName) || '';
-  if (tag === 'INPUT' && e.target.type !== 'range') return;
+  if (tag === 'INPUT' && (e.target.type !== 'range' || /^(ArrowLeft|ArrowRight|PageUp|PageDown|Home|End)$/.test(e.key))) return;
   const k = e.key;
   if (k === 'ArrowLeft' || k === 'PageUp') { go(-1); e.preventDefault(); }
   else if (k === 'ArrowRight' || k === 'PageDown') { go(1); e.preventDefault(); }
