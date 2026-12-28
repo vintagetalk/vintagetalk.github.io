@@ -219,7 +219,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 162</span>
+    <span id="shellVer" title="작업실 화면 버전">판 163</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -668,7 +668,40 @@
     query.oninput=findMenu;
     query.onkeydown=function(e){if(!e.isComposing && e.key==='Enter'){var b=byId('deskResults').querySelector('button');if(b)b.click();}};
     document.addEventListener('keydown',function(e){ if(e.altKey && e.code==='KeyK' && !desk.open){e.preventDefault();openDesk.click();} });
+    // 급여 본문은 Apps Script의 중첩 프레임에서 실행된다. 실제 급여 프레임에서 온 신호만 처리한다.
+    var prFrame=null, prRequireLogin=false;
+    function prChild(w) {
+      try {
+        var fr=pane('payroll');
+        if(!fr || !fr.getAttribute('src') || !w)return false;
+        for(var n=0;n<6;n++){
+          if(w===fr.contentWindow)return true;
+          if(w===window || !w.parent || w===w.parent)break;
+          w=w.parent;
+        }
+      }catch(e){}
+      return false;
+    }
+    function prVisible(){
+      if(!prFrame)return;
+      var active=CUR==='payroll'&&!document.hidden&&!prRequireLogin&&!!pass('owner')&&gate.hidden;
+      try{prFrame.w.postMessage({vt:'prVisible',active:active},prFrame.o);}catch(e){}
+    }
+    function prMessage(e,d){
+      if(!prChild(e.source)||!pass('owner'))return;
+      if(d.vt==='prReady'){
+        prFrame={w:e.source,o:e.origin};prVisible();return;
+      }
+      if(d.vt!=='prLocked')return;
+      if(prFrame&&prFrame.w!==e.source)return;
+      prFrame=null; prRequireLogin=true;
+      var f=pane('payroll');f.hidden=true;clearLoad('payroll');shellSkin.forget('payroll');f.removeAttribute('src');
+      if(CUR==='payroll'){show('payroll');pwMsg.textContent='급여 화면을 잠갔습니다. 대표 비밀번호로 다시 열어 주세요.';}
+    }
+    document.addEventListener('visibilitychange',prVisible);
+    window.addEventListener('pageshow',prVisible);
     function resetSessionPanes() {
+      prFrame=null;prRequireLogin=false;
       deskClear();
       clearTimeout(warmTimer);
       warming = '';
@@ -808,7 +841,7 @@
       var curName = name === 'bright' ? '사진 밝기 조절' : name === 'pick' ? '쇼핑몰 자동화' : (TITLE[name] || '');   // 휴대폰 메뉴 단추에 지금 화면 이름(찾는 목록은 쇼핑몰 자동화 안)
       menuCur.textContent = curName; menuBtn.setAttribute('aria-label', '메뉴 열기, 지금 화면: ' + curName);
       if (navEl.classList.contains('open')) menuOpen(false);
-      var locked = !!NEED[name] && !pass(NEED[name]);
+      var locked = !!NEED[name] && (!pass(NEED[name]) || (name==='payroll' && prRequireLogin));
       var ownerDesk = !locked && NEED[name] === 'owner';
       var caption = ownerDesk ? '업무 확인' : '메뉴 찾기';
       openDesk.querySelector('span').textContent=caption;
@@ -847,6 +880,7 @@
         }
         try { fr.focus(); } catch (e) {}
       }
+      prVisible();
       shellSkin.show();
       showLoading();
       var h = name === 'schedule' ? '' : '#' + name;   // 12/11 판 154: 첫 화면 = 스케줄(주소 끝 # 없음)
@@ -859,6 +893,7 @@
     // 11/24: 쇼핑몰 자동화 화면의 [찾는 목록] 단추가 보내는 신호 → 이 창 안에서 찾는 목록 화면으로 바꿈(매번 새로 읽음)
     window.addEventListener('message', function (e) {
       var d = e.data || {}; if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin)) return;
+      if(d.vt==='prReady'||d.vt==='prLocked'){prMessage(e,d);return;}
       if(d.vt==='yjReady'&&/^(schedule|import|whsales|tax|sales)$/.test(d.tab)){
         yjFrames[d.tab]={w:e.source,o:e.origin};
         if (d.tab==='schedule') e.source.postMessage({vt:'yjVisible',active:CUR==='schedule'},e.origin);
