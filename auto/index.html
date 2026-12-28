@@ -205,6 +205,7 @@
     <button role="tab" id="tConsign" aria-controls="pConsign" aria-selected="false">위탁 정산</button><!-- 11/25 사장님: 매출 통계와 자리 바꿈(매출 통계 → 위탁 정산 → 세금계산서) -->
         <button role="tab" id="tWhsales" aria-controls="pWhsales" aria-selected="false">수입 · 창고매출</button><!-- 12/12 판 155 사장님 「창고매출하고 수입관리하고 합쳐」 → 탭 하나(안에서 창고매출 | 수입현황 바꿈) --><!-- 12/11 판 152 사장님: 양주 창고 매출 · 컨테이너 수익 · 뒷물건 — 사장 비밀번호로만(whsales_page.html) -->
     <button role="tab" id="tTaxManagement" aria-controls="pTaxManagement" aria-selected="false">세무관리</button>
+    <button role="tab" id="tPayroll" aria-controls="pPayroll" aria-selected="false">직원 급여</button>
     <button role="tab" id="tTax" aria-controls="pTax" aria-selected="false">세금계산서</button>
     <button role="tab" id="tCleanup" aria-controls="pCleanup" aria-selected="false">FTP삭제</button>
     <button role="tab" id="tSms" aria-controls="pSms" aria-selected="false">문자보내기</button><!-- 11/25 사장님: 세금계산서 오른쪽 · 사장 비밀번호로만 -->
@@ -218,7 +219,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 161</span>
+    <span id="shellVer" title="작업실 화면 버전">판 162</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -245,6 +246,7 @@
     <iframe id="pWhsales" role="tabpanel" aria-labelledby="sWhsales" title="창고매출" hidden allow="clipboard-write"></iframe>
     <iframe id="pSales" role="tabpanel" aria-labelledby="tSales" title="매출 통계" hidden allow="clipboard-write"></iframe><!-- 11/24 사장님: 매출 통계는 사장 비밀번호로만(직원은 못 들어감) -->
     <iframe id="pTaxManagement" role="tabpanel" aria-labelledby="tTaxManagement" title="세무관리" hidden allow="clipboard-read; clipboard-write"></iframe>
+    <iframe id="pPayroll" role="tabpanel" aria-labelledby="tPayroll" title="직원 급여" hidden allow="clipboard-write"></iframe>
     <iframe id="pTax" role="tabpanel" aria-labelledby="tTax" title="세금계산서" hidden allow="clipboard-read; clipboard-write"></iframe><!-- 11/25 사장님: 매출 통계 오른쪽 · 사장 비밀번호로만 -->
     <iframe id="pSms" role="tabpanel" aria-labelledby="tSms" title="문자보내기" hidden allow="clipboard-read; clipboard-write"></iframe>
     <iframe id="pDesign" role="tabpanel" aria-labelledby="tDesign" title="디자인 편집기" hidden allow="clipboard-read; clipboard-write"></iframe>
@@ -289,14 +291,14 @@
       var f=yjFrames[k];if(!f||!yjPending[k])return;
       f.w.postMessage({vt:'yjFocus',schedule:yjPending[k]},f.o);delete yjPending[k];
     }
-    var tabs = { schedule: ['tSchedule', 'pSchedule'], bright: ['tBright', 'pBright'], cleanup: ['tCleanup', 'pCleanup'], auto: ['tAuto', 'pAuto'], pick: ['tPick', 'pPick'], leave: ['tLeave', 'pLeave'], filter: ['tFilter', 'pFilter'], soldout: ['tSoldout', 'pSoldout'], sale: ['tSale', 'pSale'], consign: ['tConsign', 'pConsign'], import: ['tImport', 'pImport'], whsales: ['tWhsales', 'pWhsales'], sales: ['tSales', 'pSales'], tax_management: ['tTaxManagement', 'pTaxManagement'], tax: ['tTax', 'pTax'], sms: ['tSms', 'pSms'], design: ['tDesign', 'pDesign'], ads: ['tAds', 'pAds'], network: ['tNetwork', 'pNetwork'], settings: ['tSet', 'pSet'] };
-    var srcs = { schedule: exec + '?page=schedule', cleanup: exec + '?page=ftp_cleanup', auto: exec, pick: exec + '?page=pick&set=both', leave: exec + '?page=leave', filter: exec + '?page=filter', soldout: exec + '?page=soldout', sale: exec + '?page=sale', consign: exec + '?page=consign', import: exec + '?page=import', whsales: exec + '?page=whsales', sales: exec + '?page=sales', tax_management: taxExec + '?page=tax_management', tax: exec + '?page=tax', sms: exec + '?page=sms', design: 'editor.html', ads: exec + '?page=ads', settings: exec + '?page=settings' };   // 배송관리 탭은 '톡·플오 이어서'로 시작, 필터 통계·세일 관리는 큰 화면
+    var tabs = { schedule: ['tSchedule', 'pSchedule'], bright: ['tBright', 'pBright'], cleanup: ['tCleanup', 'pCleanup'], auto: ['tAuto', 'pAuto'], pick: ['tPick', 'pPick'], leave: ['tLeave', 'pLeave'], filter: ['tFilter', 'pFilter'], soldout: ['tSoldout', 'pSoldout'], sale: ['tSale', 'pSale'], consign: ['tConsign', 'pConsign'], import: ['tImport', 'pImport'], whsales: ['tWhsales', 'pWhsales'], sales: ['tSales', 'pSales'], tax_management: ['tTaxManagement', 'pTaxManagement'], payroll: ['tPayroll', 'pPayroll'], tax: ['tTax', 'pTax'], sms: ['tSms', 'pSms'], design: ['tDesign', 'pDesign'], ads: ['tAds', 'pAds'], network: ['tNetwork', 'pNetwork'], settings: ['tSet', 'pSet'] };
+    var srcs = { schedule: exec + '?page=schedule', cleanup: exec + '?page=ftp_cleanup', auto: exec, pick: exec + '?page=pick&set=both', leave: exec + '?page=leave', filter: exec + '?page=filter', soldout: exec + '?page=soldout', sale: exec + '?page=sale', consign: exec + '?page=consign', import: exec + '?page=import', whsales: exec + '?page=whsales', sales: exec + '?page=sales', tax_management: taxExec + '?page=tax_management', payroll: taxExec + '?page=tax_management&view=payroll', tax: exec + '?page=tax', sms: exec + '?page=sms', design: 'editor.html', ads: exec + '?page=ads', settings: exec + '?page=settings' };   // 배송관리 탭은 '톡·플오 이어서'로 시작, 필터 통계·세일 관리는 큰 화면
     var admin = document.getElementById('admin');
     admin.href = exec;   // 사장님 설정은 자동화 화면에 합쳐짐 — 바깥 창에서 열면 사장님 계정이 확실히 잡힘
     // 비밀번호 문(11/23 밤 사장님): 사진 밝기 조절 = 없음 · 쇼핑몰 자동화 · 배송관리 = 사장 또는 직원 · 나머지(필터 통계 · 세일 관리 · 위탁 정산 · 디자인 편집기) = 사장만.
     // 한 번 넣으면 이 창을 닫을 때까지 계속(sessionStorage + 50분마다 서버 입장표 늘리기). 확인은 웹앱 서버(doPost pw_login), 위탁 정산은 서버가 입장표를 다시 확인함.
-    var NEED = { cleanup: 'owner', auto: 'any', pick: 'any', leave: 'any', filter: 'owner', soldout: 'owner', sale: 'owner', consign: 'owner', import: 'owner', whsales: 'owner', sales: 'owner', tax_management: 'owner', tax: 'owner', sms: 'owner', design: 'owner', ads: 'owner', network: 'any', settings: 'owner' }, CUR = 'schedule';   // 11/24 설정(연결 · 로그인 · 알림 · 비밀번호) = 사장만
-    var TITLE = { schedule: '스케줄', cleanup: 'FTP삭제', auto: '쇼핑몰 자동화', pick: '배송관리', leave: '연차 관리', filter: '필터 통계', soldout: '품절삭제', sale: '세일 관리', consign: '위탁 정산', import: '수입 · 창고매출', whsales: '수입 · 창고매출', sales: '매출 통계', tax_management: '세무관리', tax: '세금계산서', sms: '문자보내기', design: '디자인 편집기', ads: '광고관리', network: '네트워크', settings: '설정' };
+    var NEED = { cleanup: 'owner', auto: 'any', pick: 'any', leave: 'any', filter: 'owner', soldout: 'owner', sale: 'owner', consign: 'owner', import: 'owner', whsales: 'owner', sales: 'owner', tax_management: 'owner', payroll: 'owner', tax: 'owner', sms: 'owner', design: 'owner', ads: 'owner', network: 'any', settings: 'owner' }, CUR = 'schedule';   // 11/24 설정(연결 · 로그인 · 알림 · 비밀번호) = 사장만
+    var TITLE = { schedule: '스케줄', cleanup: 'FTP삭제', auto: '쇼핑몰 자동화', pick: '배송관리', leave: '연차 관리', filter: '필터 통계', soldout: '품절삭제', sale: '세일 관리', consign: '위탁 정산', import: '수입 · 창고매출', whsales: '수입 · 창고매출', sales: '매출 통계', tax_management: '세무관리', payroll: '직원 급여', tax: '세금계산서', sms: '문자보내기', design: '디자인 편집기', ads: '광고관리', network: '네트워크', settings: '설정' };
     var gate = document.getElementById('pwGate'), pwIn = document.getElementById('pwIn'), pwMsg = document.getElementById('pwMsg'), pwOk = document.getElementById('pwOk');
     // 11/30 판 143: 휴대폰 메뉴(☰ 지금 화면 ▾) — 누르면 탭 목록이 펼쳐지고, 탭을 고르거나 바깥 · Esc를 누르면 닫힘. 넓어지면 저절로 닫힘
     var navEl = document.querySelector('nav'), menuBtn = document.getElementById('menuBtn'), menuCur = document.getElementById('menuCur'), navShade = document.getElementById('navShade');
@@ -590,7 +592,7 @@
     var desk = byId('desk'), query = byId('deskQuery'), mode = byId('deskMode'), again = byId('deskAgain');
     var deskCache, deskSeq = 0, fetchingDesk = false;
     var names = Object.assign({}, TITLE, {pick:'찾는 목록',import:'수입현황',whsales:'창고매출',bright:'사진 밝기 조절'});
-    var aliases = {consign:'위탁정산 요청 택배비 달력',import:'수입창고매출 통관 도착 입고 증빙',whsales:'창고재고 수익 베일 임대료',sales:'신고 부가세 그래프 매출통계',tax:'발행 발급 세금계산서',soldout:'품절 삭제 복구',sale:'할인 적용 세일관리',settings:'연결 텔레그램 비밀번호',schedule:'일정 예약 작업 수거',leave:'휴가 직원',auto:'주문 상품',ads:'광고 예산',cleanup:'사진 삭제 FTP',network:'NAS 공유 폴더'};
+    var aliases = {consign:'위탁정산 요청 택배비 달력',import:'수입창고매출 통관 도착 입고 증빙',whsales:'창고재고 수익 베일 임대료',sales:'신고 부가세 그래프 매출통계',payroll:'급여대장 월급 임금 인건비',tax:'발행 발급 세금계산서',soldout:'품절 삭제 복구',sale:'할인 적용 세일관리',settings:'연결 텔레그램 비밀번호',schedule:'일정 예약 작업 수거',leave:'휴가 직원',auto:'주문 상품',ads:'광고 예산',cleanup:'사진 삭제 FTP',network:'NAS 공유 폴더'};
     function deskOwner() { return gate.hidden && NEED[CUR] === 'owner' && pass('owner'); }
     function deskButton(k) {
       var b = document.createElement('button');
@@ -911,6 +913,7 @@
     document.getElementById('sImport').onclick = function () { show('import'); };
     document.getElementById('tSales').onclick = function () { show('sales'); };
     document.getElementById('tTaxManagement').onclick = function () { show('tax_management'); };
+    document.getElementById('tPayroll').onclick = function () { show('payroll'); };
     document.getElementById('tTax').onclick = function () { show('tax'); };
     document.getElementById('tSms').onclick = function () { show('sms'); };   // 11/26 문자보내기
     document.getElementById('tDesign').onclick = function () { show('design'); };
@@ -932,7 +935,12 @@
         var saved = JSON.parse(localStorage.getItem(KEY) || 'null'), seen = {}, order = [];
         if (Array.isArray(saved)) {
           saved.forEach(function (id) { if (deflt.indexOf(id) >= 0 && !seen[id]) { seen[id] = 1; order.push(id); } });
-          deflt.forEach(function (id, i) { if (!seen[id]) order.splice(Math.min(i, order.length), 0, id); });
+          deflt.forEach(function (id, i) {
+            if (seen[id]) return;
+            // 기존 순서는 유지하고 새 급여 메뉴만 세무관리 옆에 둔다.
+            var at = id === 'tPayroll' ? order.indexOf('tTaxManagement') + 1 : i;
+            order.splice(Math.min(at, order.length), 0, id);
+          });
           order.forEach(function (id) { list.appendChild(document.getElementById(id)); });
         }
       } catch (e) {}
