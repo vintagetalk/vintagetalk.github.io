@@ -25,7 +25,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--canvas);color:var(--text);font-family:var(--ui);-webkit-tap-highlight-color:transparent}
-body{display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;overflow:hidden}
+body{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100vh;height:100dvh;overflow:hidden}
 button{font:inherit}
 .btn{background:#3b3b3b;border:1px solid #575757;color:var(--text);border-radius:7px;padding:8px 16px;font-size:14px;cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .btn:hover{background:#474747;border-color:#6a6a6a}
@@ -54,9 +54,14 @@ input[type=range]::-moz-range-track{height:var(--th);border-radius:999px;backgro
 input[type=range]::-moz-range-thumb{width:var(--tw);height:var(--tw);border-radius:50%;background:#fff;border:2.5px solid var(--ink);box-sizing:border-box}
 input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--accent)}
 .tbtns{display:flex;gap:8px;align-items:center;padding-bottom:3px}
+#toneHelp:not(:empty){position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;padding:10px 15px;background:#352725;color:#ffc6bb;border:1px solid #83524a;border-radius:6px;font-size:14px}
+#imports:not([hidden]){display:flex;align-items:center;gap:8px;padding:7px 12px;background:#393327;border-bottom:1px solid #665635;min-width:0}
+#readNote{flex:1;min-width:0;max-height:15vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-line;color:#ffe1a8;font-size:14px;line-height:1.5}
+#imports .btn{padding:7px 10px}
+body.has #discard{display:none}
 
 /* 가운데: 사진 */
-#area{position:relative;overflow:hidden;background:var(--canvas);touch-action:none;min-height:0}
+#area{grid-row:3;position:relative;overflow:hidden;background:var(--canvas);touch-action:none;min-height:0}
 #view{position:absolute;inset:0;width:100%;height:100%;display:block}
 #area.pan{cursor:grab}
 #area.panning{cursor:grabbing}
@@ -78,7 +83,7 @@ body.orig.has #badge{display:block}
 #drop span{font-size:30px;font-weight:700;color:var(--accent)}
 
 /* 아래: 사진 목록 */
-#bottom{background:var(--bar);border-top:1px solid var(--line);padding:8px 12px 8px 10px;display:none;align-items:center;gap:14px;min-width:0}
+#bottom{grid-row:4;background:var(--bar);border-top:1px solid var(--line);padding:8px 12px 8px 10px;display:none;align-items:center;gap:14px;min-width:0}
 body.has #bottom{display:flex}
 #strip{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
 #strip::-webkit-scrollbar{display:none}
@@ -110,6 +115,8 @@ body.single #strip{visibility:hidden}
   .btn{padding:8px 12px}
   #tools{gap:6px}
   #clear .long{display:none}
+  #imports{flex-wrap:wrap;justify-content:flex-end}
+  #readNote{flex-basis:100%}
 }
 </style>
 </head>
@@ -122,7 +129,13 @@ body.single #strip{visibility:hidden}
     <button class="btn" id="orig" title="누르고 있는 동안 고치기 전 사진을 보여 줍니다. 스페이스바를 누르고 있어도 됩니다.">원본 보기</button>
     <button class="btn" id="reset" title="명도 150, 대비 100, 밝기 0으로 되돌립니다.">처음 값</button>
   </div>
+  <div id="toneHelp" role="alert"></div>
 </header>
+<div id="imports" hidden>
+  <div id="readNote" role="status" aria-atomic="true"></div>
+  <button class="btn" id="retryRead" hidden>다시 읽기</button>
+  <button class="btn" id="discard">목록 비우기</button>
+</div>
 <main id="area">
   <canvas id="view"></canvas>
   <div id="empty"><div class="box">
@@ -150,7 +163,7 @@ body.single #strip{visibility:hidden}
 <script>
 'use strict';
 (function () {
-const VERSION = '1.2';
+const VERSION = '1.3';
 
 // ===== 계산: 2026-11-21 사장님 컴퓨터 포토샵 CC 2018에서 잰 값 (PC 프로그램과 같음) =====
 // 명도 = 「명도/대비」 명도(레거시 아님) 잰 표, 대비 = 입력 + 대비×G[입력], 밝기 = 「색조/채도」 밝기
@@ -379,11 +392,18 @@ function paintTone(t) {
   t.range.style.setProperty('--fill', stripe + ', ' + fill);
   t.rw.style.setProperty('--zt', z.toFixed(5));
 }
+let toneTimer;
+function toneHelp(message = '') {
+  clearTimeout(toneTimer);
+  $('toneHelp').textContent = message;
+  if (message) toneTimer = setTimeout(() => toneHelp(), 4000);
+}
 function makeTone(key, min, max, def) {
   const range = $('r' + key), num = $('n' + key);
   const t = { min, max, def, value: def, range, num, rw: range.parentNode, onchange: null };
   range.min = min; range.max = max; range.step = 1; range.value = def;
   t.set = function (v, fire) {
+    toneHelp();
     v = Math.round(Number(v));
     if (!isFinite(v)) v = t.value;
     v = Math.max(min, Math.min(max, v));
@@ -393,24 +413,38 @@ function makeTone(key, min, max, def) {
     paintTone(t);
     if (changed && fire && t.onchange) t.onchange(t);
   };
-  const commit = () => {
-    const s = num.value.trim().replace(/−/g, '-').replace(/\+/g, '');
-    const v = parseInt(s, 10);
-    if (!isNaN(v)) t.set(v, true);
+  const reject = () => {
     num.value = fmt(t.value);
+    toneHelp(range.labels[0].textContent + ' 값은 ' + fmt(min) + '부터 ' + fmt(max) + '까지 정수로 입력하세요. 현재 값은 ' + fmt(t.value) + '입니다.');
+    return false;
+  };
+  const commit = () => {
+    const s = num.value.trim().replace(/^−/, '-');
+    if (!/^[+-]?\d+$/.test(s) || Number(s) < min || Number(s) > max) return reject();
+    t.set(Number(s), true);
+    num.value = fmt(t.value);
+    return true;
   };
   range.addEventListener('input', () => t.set(range.value, true));
   // 키보드로 연속 조절할 수 있도록 값 변경 후에도 초점을 유지한다.
   range.addEventListener('dblclick', () => t.set(def, true));
   range.addEventListener('wheel', e => { e.preventDefault(); t.set(t.value + (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 10 : 1), true); }, { passive: false });
   num.addEventListener('focus', () => { num.value = fmt(t.value); setTimeout(() => num.select(), 0); });
+  // 한 줄 입력창이 붙여넣은 여러 행의 줄바꿈을 지워 숫자를 합치기 전에 차단한다.
+  num.addEventListener('paste', e => {
+    if (e.clipboardData && /[\r\n]/.test(e.clipboardData.getData('text/plain').trim())) {
+      e.preventDefault(); reject(); num.select();
+    }
+  });
   num.addEventListener('blur', commit);
   num.addEventListener('keydown', e => {
     const step = e.shiftKey ? 10 : 1;
-    if (e.key === 'Enter') { commit(); num.blur(); e.preventDefault(); }
+    if (e.key === 'Enter') { num.blur(); e.preventDefault(); }
     else if (e.key === 'Escape') { num.value = fmt(t.value); num.blur(); e.preventDefault(); }
-    else if (e.key === 'ArrowUp') { commit(); t.set(t.value + step, true); num.value = fmt(t.value); num.select(); e.preventDefault(); }
-    else if (e.key === 'ArrowDown') { commit(); t.set(t.value - step, true); num.value = fmt(t.value); num.select(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      if (commit()) t.set(t.value + (e.key === 'ArrowUp' ? step : -step), true);
+      num.value = fmt(t.value); num.select(); e.preventDefault();
+    }
   });
   num.value = fmt(def);
   paintTone(t);
@@ -608,11 +642,12 @@ async function samePhoto(a, b, items) {
   } catch (_) { return false; } // 확인할 수 없으면 두 장을 모두 남긴다.
 }
 let addQueue = Promise.resolve();
-function addFiles(files) {
-  const items = app.items;
+function addFiles(files, items = app.items) {
+  if (items !== app.items) return;
   addQueue = addQueue.then(() => appendFiles(files, items)).catch(() => {
     if (items === app.items) showMsg('사진을 추가하지 못했습니다. 다시 골라 주세요.', 3500);
   });
+  return addQueue;
 }
 async function appendFiles(files, items) {
   if (items !== app.items) return;
@@ -651,6 +686,9 @@ function updateMode() {
 }
 function clearList() {
   app.items = []; strip.textContent = ''; app.cur = -1; app.token++;
+  // 이전 목록의 폴더 읽기와 중복 비교가 끝나지 않아도 새 목록은 즉시 시작한다.
+  addQueue = Promise.resolve();
+  reading = 0; failures = []; skipped.clear(); readNotice();
   trimCache(new Set());
   R.clear(); app.img = null;
   showMsg(null); updateMode(); info(); scheduleDraw();
@@ -762,26 +800,81 @@ window.addEventListener('drop', e => {
     const item = dt.items[i];
     if (item.kind === 'file' && typeof item.webkitGetAsEntry === 'function') { const en = item.webkitGetAsEntry(); if (en) entries.push(en); }
   }
-  if (entries.length) collect(entries).then(addFiles);
+  if (entries.length) collect(entries);
   else if (dt.files && dt.files.length) addFiles(Array.from(dt.files));
 });
-const fileOf = en => new Promise(res => en.file(res, () => res(null)));
-const readAll = rd => new Promise(res => rd.readEntries(res, () => res([])));
+let reading = 0, failures = [];
+const skipped = new Set();
+function readNotice() {
+  const lines = [];
+  if (reading) lines.push('사진을 읽고 있습니다…');
+  if (failures.length) {
+    lines.push('읽기 실패 ' + failures.length + '건 · ' + failures.map(f => f.label).join(', '));
+    lines.push('파일이나 폴더 연결을 확인한 뒤 다시 읽어 주세요.');
+  }
+  if (skipped.size) lines.push('하위 폴더 ' + skipped.size + '개는 제외했습니다. 필요한 폴더를 따로 끌어다 놓으세요.');
+  $('readNote').textContent = lines.join('\n');
+  $('imports').hidden = !lines.length;
+  $('retryRead').hidden = !failures.length;
+  $('retryRead').disabled = !!reading;
+}
+$('discard').addEventListener('click', clearList);
+$('retryRead').addEventListener('click', () => {
+  if (reading || !failures.length) return;
+  // 목록 자체가 끊긴 폴더는 처음부터 다시 읽는다. 이미 추가한 사진은 내용 비교로 거른다.
+  const failedFolders = new Set(failures.filter(f => f.entry.isDirectory).map(f => f.entry));
+  const retry = failures.filter(f => !failedFolders.has(f.parent));
+  failures = [];
+  collect(retry.map(f => f.entry));
+});
+const fileOf = en => new Promise((resolve, reject) => en.file(resolve, reject));
+const readAll = rd => new Promise((resolve, reject) => rd.readEntries(resolve, reject));
 async function collect(entries) {
-  const out = [];
-  for (const en of entries) {
-    if (en.isFile) out.push(await fileOf(en));
-    else if (en.isDirectory) {
-      const rd = en.createReader();
-      for (;;) { const batch = await readAll(rd); if (!batch.length) break; for (const c of batch) if (c.isFile) out.push(await fileOf(c)); }
+  // 목록을 비운 뒤 도착한 파일, 실패 안내, 폴더 목록 모두 이전 목록에만 속한다.
+  const items = app.items, out = [];
+  const current = () => items === app.items;
+  async function readFile(entry, parent) {
+    try {
+      const file = await fileOf(entry);
+      if (!file) throw new Error('empty file entry');
+      out.push(file);
+    } catch (_) {
+      if (current()) failures.push({entry, parent, label: entry.fullPath || entry.name});
     }
   }
-  return out.filter(Boolean);
+  reading++; readNotice();
+  try {
+    for (const en of entries) {
+      if (!current()) return;
+      if (en.isFile) await readFile(en);
+      else if (en.isDirectory) {
+        try {
+          const rd = en.createReader();
+          for (;;) {
+            if (!current()) return;
+            const batch = await readAll(rd);
+            if (!batch.length) break;
+            for (const c of batch) {
+              if (!current()) return;
+              if (c.isFile) await readFile(c, en);
+              else if (c.isDirectory) skipped.add(c.fullPath || en.name + '/' + c.name);
+            }
+          }
+        } catch (_) {
+          if (current()) failures.push({entry: en, label: '폴더 ' + en.name + ' (목록 중단)'});
+        }
+      }
+    }
+    if (current() && (out.length || (!failures.length && !skipped.size))) await addFiles(out, items);
+  } finally {
+    if (current()) { reading--; readNotice(); }
+  }
 }
 
 // 키
 window.addEventListener('keydown', e => {
   const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'BUTTON' && $('imports').contains(e.target) && e.key === ' ') return;
   if (tag === 'INPUT' && (e.target.type !== 'range' || /^(ArrowLeft|ArrowRight|PageUp|PageDown|Home|End)$/.test(e.key))) return;
   const k = e.key;
   if (k === 'ArrowLeft' || k === 'PageUp') { go(-1); e.preventDefault(); }
