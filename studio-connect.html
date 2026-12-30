@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wWLZWJ/M3/bm/mPms+h1KxAN3+4Pr5aqCqXyoBVIQJk='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:">
+<link rel="icon" href="data:,">
+<title>빈티지톡 촬영실 · 카페24 연결</title>
+<style>
+*{box-sizing:border-box}html{font-family:system-ui,"Malgun Gothic",sans-serif;color:#1b3730;background:#f2f6f4}body{margin:0;display:grid;min-height:100svh;place-items:center;padding:18px}main{width:min(100%,510px);border:1px solid #dae4de;border-radius:19px;background:white;padding:clamp(22px,5vw,40px);box-shadow:0 14px 50px #18382b0c;word-break:keep-all}header{font-size:14px;letter-spacing:.04em;color:#1f6b56;font-weight:750}header:before{content:"";display:inline-block;vertical-align:middle;margin-right:9px;border:4px solid #26795f;box-shadow:0 0 0 2px #ace2cd;border-radius:50%;height:8px;width:8px}h1{font-size:clamp(23px,5vw,29px);line-height:1.38;letter-spacing:-.045em;margin:32px 0 13px}p{font-size:16px;line-height:1.72;margin:0;color:#405c54}button{cursor:pointer;border:0;display:block;border-radius:9px;background:#166548;color:white;padding:15px 12px;font:bold 16px system-ui;width:100%;margin-top:24px}button[hidden]{display:none}footer{margin-top:30px;padding-top:16px;border-top:1px solid #e5ece8;color:#596b66;line-height:1.65;font-size:13px}
+</style>
+</head>
+<body><main>
+<header>빈티지톡 촬영실</header>
+<section role="status" aria-live="polite">
+<h1 id="headline">카페24 쇼핑몰 연결</h1>
+<p id="hint">촬영실 프로그램에서 설정 → 로그인·연결을 열어 쇼핑몰을 선택하고 카페24 승인을 시작하세요.</p>
+</section>
+<button id="copy" hidden>승인 주소 복사</button>
+<footer>승인 주소는 촬영실에만 입력하세요. 채팅이나 메일로 공유하지 마세요. 최종 연결 여부는 촬영실에서 확인할 수 있습니다.</footer>
+</main>
+<script>
+(()=>{'use strict';
+const head=document.getElementById('headline'),hint=document.getElementById('hint'),btn=document.getElementById('copy');
+const say=(a,b)=>{head.textContent=a;hint.textContent=b};
+const reset=()=>{history.replaceState(null,'',location.pathname)};
+if(!location.search)return;
+if(window.top!==window.self){reset();return}
+const query=new URLSearchParams(location.search);
+if(query.has('error')){reset();say('승인을 완료하지 못했습니다','촬영실에서 선택한 쇼핑몰과 로그인한 관리자 계정이 일치하는지 확인한 뒤 다시 시작하세요.');return}
+const one=k=>query.getAll(k).length===1&&Boolean(query.get(k));
+if(!one('code')||!one('state')||location.hash||location.href.length>8192){reset();say('촬영실에서 연결을 시작하세요','촬영실 프로그램의 설정 → 로그인·연결에서 해당 쇼핑몰의 카페24 승인을 다시 시작하세요.');return}
+say('카페24에서 회신이 왔습니다','승인 주소를 복사한 다음, 지금 연결 중인 촬영실의 해당 쇼핑몰 승인 주소 칸에 바로 붙여 넣으세요.');
+btn.hidden=false;
+const clear=()=>{reset();btn.hidden=true;btn.onclick=null};
+const timer=setTimeout(()=>{clear();say('복사 시간이 지났습니다','연결이 끝나지 않았다면 촬영실에서 승인을 다시 시작하세요.')},60000);
+btn.onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.href)}
+ catch{hint.textContent='브라우저 주소창의 전체 주소를 직접 복사해 촬영실에 바로 붙여 넣으세요.';return}
+ clearTimeout(timer);clear();say('승인 주소를 복사했습니다','촬영실에 지금 붙여 넣고 연결 결과를 확인하세요. 완료 후에는 클립보드의 승인 주소도 지워 주세요.')
+};
+addEventListener('pagehide',()=>{clearTimeout(timer);clear()},{once:true});
+})();
+</script>
+</body>
+</html>
