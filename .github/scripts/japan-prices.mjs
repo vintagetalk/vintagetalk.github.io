@@ -47,10 +47,13 @@ function price(it) {
   const bankReserve = Math.ceil(send * 0.005);
   const logisticsReserve = Math.ceil((freight + (cif - send) * c.duty) * 0.03);
   const supply = out - inVat + c.margin + bankReserve + logisticsReserve;
-  const container = Math.ceil(supply * (1 + c.vat) / 10000) * 10000;
+  const container = Number.isSafeInteger(it.fixedSale) && it.fixedSale >= 1000000 && it.fixedSale < 1e9
+    ? it.fixedSale : Math.ceil(supply * (1 + c.vat) / 10000) * 10000;
   // 게시하는 컨테이너 가격 기준으로 베일가 산출. 톤백은 컨테이너만 표시.
   const bale = it.bales ? container / it.bales : (it.baleKg ? container / it.kg * it.baleKg : 0);
-  return { container, bale: bale ? Math.ceil(bale / 1000) * 1000 : 0 };
+  return { container, bale: bale ? Math.ceil(bale / 1000) * 1000 : 0,
+           plan: it.planPct == null ? null : (Number.isFinite(it.planPct) && it.planPct > -100 && it.planPct < 1000 ? Math.round(it.planPct*100)/100 : null),
+           indicative: it.indicative === true };
 }
 
 const rows = Object.entries(c.items || {}).filter(([, it]) => it.show !== false).map(([k, it]) => [k, price(it)]);
@@ -65,7 +68,7 @@ const out = [
   `  basisDate: "${J.date}",`,
   `  rate: { jpy100: ${J.base}, source: "하나은행 매매기준율" },`,   // 화면엔 매매기준율(12/10 사장님 「매매 환율로 적어줘」), 계산은 위에서 송금 보낼 때
   "  items: {",
-  rows.map(([k, p]) => `    "${k}": { container: ${p.container}` + (p.bale ? `, bale: ${p.bale}` : "") + " }").join(",\n"),
+  rows.map(([k, p]) => `    "${k}": { container: ${p.container}` + (p.bale ? ", bale: " + p.bale : "") + ", planPct: " + JSON.stringify(p.plan) + ", indicative: " + String(p.indicative) + " }").join(",\n"),
   "  }",
   "};",
   ""
