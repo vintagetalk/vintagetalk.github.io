@@ -354,27 +354,27 @@
   #msConnectBar{align-items:center;gap:10px;justify-content:space-between;padding:0 16px;font-size:14px;background:var(--bar);color:var(--sub)}
   #msConnectBar button{font-weight:700;color:var(--accent);border-bottom:0;cursor:pointer;padding:6px 12px;border:1px solid var(--accent);border-radius:8px}
   @media(max-width:500px){#msConnectBar{padding:0 6px}#msConnectBar button{font-size:13px}}
-#vtLibrary{--forest:#176651;--paper:#f4f7f6;--grey:#516761;--line:#d5e2dc;--ink:#162e28;box-sizing:border-box;width:min(1180px,97vw);height:min(890px,94dvh);max-width:97vw;max-height:94dvh;padding:0;color:var(--ink);background:var(--paper);border:0;border-radius:18px;box-shadow:0 28px 84px #061a1d42;font:14px/1.5 "Malgun Gothic",system-ui,sans-serif;letter-spacing:-.015em}
+#vtLibrary{--forest:var(--vtpr);--paper:var(--vtbg);--grey:var(--vtmu);--ink:var(--vttx);box-sizing:border-box;width:min(1180px,97vw);height:min(890px,94dvh);max-width:97vw;max-height:94dvh;padding:0;color:var(--ink);background:var(--paper);border:0;border-radius:18px;box-shadow:0 28px 84px #061a1d42;font:14px/1.5 "Malgun Gothic",system-ui,sans-serif;letter-spacing:-.015em}
 #vtLibrary::backdrop{background:rgba(8,30,28,.55);backdrop-filter:blur(3px)}
 #vtLibrary[open]{display:flex;flex-direction:column;overflow:hidden}
 #vtLibrary *{box-sizing:border-box;min-width:0}
 #vtLibrary [hidden]{display:none!important}
 #vtLibrary :is(p,h2,h3){margin:0;color:inherit}
-#vtLibrary :is(button,input,select){appearance:auto;padding:8px 11px;background:white;border:1px solid #cbd9d2;border-radius:8px;font:inherit;color:var(--ink);line-height:1.4;min-height:37px;max-width:100%}
+#vtLibrary :is(button,input,select){appearance:auto;padding:8px 11px;background:var(--vtpn);border:1px solid var(--vtbd);border-radius:8px;font:inherit;color:var(--ink);line-height:1.4;min-height:37px;max-width:100%}
 #vtLibrary button{cursor:pointer;font-weight:600;white-space:normal}
-#vtLibrary :is(button,input,select):focus-visible{outline:3px solid #49ab8f;outline-offset:1px}
+#vtLibrary :is(button,input,select):focus-visible{outline:3px solid var(--vtpr);outline-offset:1px}
 #vtLibrary button:disabled{opacity:.45;cursor:default}
-#vtLibrary button:hover:not(:disabled){border-color:var(--forest);background:#e6f4ee;color:#0d4a3d}
-#vtLibrary .vtl-head{background:#133b35;color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 24px;flex:none}
+#vtLibrary button:hover:not(:disabled){border-color:var(--forest);background:var(--wash);color:var(--vtpr)}
+#vtLibrary .vtl-head{background:var(--vtpr);color:var(--vton);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 24px;flex:none}
 #vtLibrary .vtl-head h2{font-size:22px;font-weight:700}
-#vtLibrary .vtl-head p{font-size:13px;color:#cce6dc;margin-top:2px}
-#vtLibrary .vtl-head button{flex:none;background:transparent;border-color:#ffffff63;color:white}
+#vtLibrary .vtl-head p{font-size:13px;color:var(--vton);margin-top:2px}
+#vtLibrary .vtl-head button{flex:none;background:transparent;border-color:#ffffff63;color:var(--vton)}
 #vtLibrary .vtl-scroller{overflow:auto;overscroll-behavior:contain;flex:1}
-#vtLibrary .vtl-tools{background:white;padding:15px 22px 13px;border-bottom:1px solid var(--line)}
+#vtLibrary .vtl-tools{background:var(--vtpn);padding:15px 22px 13px;border-bottom:1px solid var(--line)}
 #vtLibrary .vtl-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 #vtLibrary .vtl-tabs{margin-bottom:12px;gap:6px}
-#vtLibrary .vtl-tabs button{border:0;color:#46645d;background:#f1f5f4;padding-inline:14px}
-#vtLibrary button[aria-pressed=true]{background:#176651;color:white;border-color:#176651}
+#vtLibrary .vtl-tabs button{border:0;color:var(--vtmu);background:var(--vtbg);padding-inline:14px}
+#vtLibrary button[aria-pressed=true]{background:var(--vtpr);color:var(--vton);border-color:var(--vtpr)}
 #vtLibrary .vtl-query{flex:1 1 175px}
 #vtLibrary .vtl-room{flex:1 1 174px}
 #vtLibrary .vtl-tags{margin-top:11px;gap:6px}
@@ -384,24 +384,24 @@
 #vtLibrary .vtl-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
 #vtLibrary .vtl-summary h3{font-size:17px}
 #vtLibrary .vtl-day{font-size:15px;margin:18px 0 8px;font-weight:700}
-#vtLibrary .vtl-entry{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px;overflow-wrap:anywhere}
+#vtLibrary .vtl-entry{background:var(--vtpn);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px;overflow-wrap:anywhere}
 #vtLibrary .vtl-entry .vtl-meta{display:flex;flex-wrap:wrap;gap:6px 11px;align-items:center;color:var(--grey);font-size:13px}
 #vtLibrary .vtl-meta strong{color:var(--ink);font-size:14px}
-#vtLibrary .vtl-tag{background:#e9f5ef;color:#16604a;border-radius:5px;font-size:12px;padding:3px 7px}
-#vtLibrary .vtl-tag.review,#vtLibrary .vtl-alert{background:#fff1d6;color:#774510}
+#vtLibrary .vtl-tag{background:var(--wash);color:var(--vtpr);border-radius:5px;font-size:12px;padding:3px 7px}
+#vtLibrary .vtl-tag.review,#vtLibrary .vtl-alert{background:var(--wash);color:var(--vtdg)}
 #vtLibrary .vtl-alert{display:block;padding:8px 11px;border-radius:7px;margin-top:9px;font-size:13px}
 #vtLibrary .vtl-text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;font-size:15px;color:var(--ink);font-weight:400}
 #vtLibrary details{margin-top:8px;display:block}
 #vtLibrary summary{color:var(--forest);font-weight:650;cursor:pointer;font-size:13px}
-#vtLibrary .vtl-empty{background:white;border:1px dashed #b5cac2;padding:27px;border-radius:12px;line-height:1.8;margin:12px 0}
-#vtLibrary .vtl-table{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px;margin-block:10px}
+#vtLibrary .vtl-empty{background:var(--vtpn);border:1px dashed var(--vtbd);padding:27px;border-radius:12px;line-height:1.8;margin:12px 0}
+#vtLibrary .vtl-table{overflow:auto;background:var(--vtpn);border:1px solid var(--line);border-radius:12px;margin-block:10px}
 #vtLibrary table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
-#vtLibrary :is(th,td){padding:10px 13px;vertical-align:middle;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left;line-height:1.5;color:var(--ink);background:white}
+#vtLibrary :is(th,td){padding:10px 13px;vertical-align:middle;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left;line-height:1.5;color:var(--ink);background:var(--vtpn)}
 #vtLibrary tr:last-child td{border-bottom:0}
-#vtLibrary th{background:#e6f1eb;font-weight:700}
+#vtLibrary th{background:var(--wash);font-weight:700}
 #vtLibrary td strong{color:var(--forest);font-size:16px}
-#vtLibrary .vtl-warn{color:#8c5012;font-weight:650}
-#vtLibrary .vtl-calc{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+#vtLibrary .vtl-warn{color:var(--vtdg);font-weight:650}
+#vtLibrary .vtl-calc{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;padding:14px;background:var(--vtpn);border:1px solid var(--line);border-radius:10px}
 #vtLibrary .vtl-calc label{flex:1 1 115px;font-size:13px}
 #vtLibrary .vtl-calc input{width:100%;margin-top:5px;font-size:14px}
 #vtLibrary .vtl-cost{color:var(--forest);font-size:16px;font-weight:700;flex:2 1 180px;padding-block:7px}
@@ -409,41 +409,41 @@
 #vtLibrary .vtl-roomcard{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:17px;text-align:left;font-weight:400;overflow-wrap:anywhere}
 #vtLibrary .vtl-roomcard strong{font-size:17px}
 #vtLibrary .vtl-pages{margin:15px auto;justify-content:center}
-#vtLibrary .vtl-proof{border-left:3px solid #2e9378;max-height:290px;overflow:auto}
+#vtLibrary .vtl-proof{border-left:3px solid var(--vtpr);max-height:290px;overflow:auto}
 #vtLibrary .vtl-imggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
 #vtLibrary .vtl-imggrid .vtl-entry{margin:0}
 @media(max-width:720px){#vtLibrary .vtl-head,#vtLibrary .vtl-tools,#vtLibrary .vtl-body{padding:12px}#vtLibrary .vtl-head h2{font-size:18px}#vtLibrary .vtl-tabs button{flex:1 1 40%;padding-inline:5px}#vtLibrary .vtl-row :is(select,input){flex:1 1 44%}#vtLibrary .vtl-entry{padding:12px}#vtLibrary .vtl-tags button{font-size:12px}#vtLibrary .vtl-head p{font-size:12px}}
 #vtLibrary .vtl-statstrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:0 0 16px}
-#vtLibrary .vtl-stat{display:flex;align-items:flex-start;flex-direction:column;text-align:left;padding:10px 14px;background:white;border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 3px #143a2c06;font-weight:500;font-size:13px;color:var(--grey)}
+#vtLibrary .vtl-stat{display:flex;align-items:flex-start;flex-direction:column;text-align:left;padding:10px 14px;background:var(--vtpn);border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 3px #143a2c06;font-weight:500;font-size:13px;color:var(--grey)}
 #vtLibrary .vtl-stat strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;font-weight:700;color:var(--forest)}
-#vtLibrary .vtl-stat:last-child strong{color:#995811}
+#vtLibrary .vtl-stat:last-child strong{color:var(--vtdg)}
 #vtLibrary .vtl-overview{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start;gap:14px;margin-bottom:12px}
-#vtLibrary .vtl-panel{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;overflow-wrap:anywhere}
+#vtLibrary .vtl-panel{background:var(--vtpn);border:1px solid var(--line);border-radius:13px;padding:14px;overflow-wrap:anywhere}
 #vtLibrary .vtl-panel .vtl-summary{margin-bottom:9px}
 #vtLibrary .vtl-panel .vtl-summary button,#vtLibrary .vtl-trends button,#vtLibrary td button{font-size:13px;min-height:30px;line-height:1.35;padding:5px 8px;border-radius:7px}
 #vtLibrary .vtl-trends{margin-bottom:12px;gap:5px}
-#vtLibrary .vtl-movement{display:flex;flex-direction:column;align-items:start;gap:3px;width:100%;margin:7px 0;background:#f8fbf9;border:1px solid #e1eae4;border-radius:10px;text-align:left;padding:11px 13px;font-variant-numeric:tabular-nums}
+#vtLibrary .vtl-movement{display:flex;flex-direction:column;align-items:start;gap:3px;width:100%;margin:7px 0;background:var(--vtbg);border:1px solid var(--vtbd);border-radius:10px;text-align:left;padding:11px 13px;font-variant-numeric:tabular-nums}
 #vtLibrary .vtl-movement strong{font-size:15px}
-#vtLibrary .vtl-up:not([aria-pressed=true]){color:#ac3c29;font-weight:650}
-#vtLibrary .vtl-down:not([aria-pressed=true]){color:#1755a5;font-weight:650}
-#vtLibrary .vtl-plan:not([aria-pressed=true]){color:#915400;font-weight:650}
-#vtLibrary .vtl-timeline{border-bottom:1px solid var(--line);background:#fff;margin:0;overflow:hidden}
+#vtLibrary .vtl-up:not([aria-pressed=true]){color:var(--vtdg);font-weight:650}
+#vtLibrary .vtl-down:not([aria-pressed=true]){color:var(--vtpr);font-weight:650}
+#vtLibrary .vtl-plan:not([aria-pressed=true]){color:var(--vtdg);font-weight:650}
+#vtLibrary .vtl-timeline{border-bottom:1px solid var(--line);background:var(--vtpn);margin:0;overflow:hidden}
 #vtLibrary .vtl-body>.vtl-timeline{border-radius:8px}
 #vtLibrary .vtl-timeline>summary{display:grid;align-items:center;gap:9px;grid-template-columns:135px 34px minmax(0,1fr) auto 12px;list-style:none;color:var(--ink);padding:12px 10px;font-weight:500}
 #vtLibrary .vtl-timeline>summary::after{content:'⌄';font-weight:bold;color:var(--forest)}
 #vtLibrary .vtl-timeline[open]>summary::after{content:'⌃'}
-#vtLibrary .vtl-timeline[open]>summary,#vtLibrary .vtl-timeline>summary:hover{background:#ecf6f1}
+#vtLibrary .vtl-timeline[open]>summary,#vtLibrary .vtl-timeline>summary:hover{background:var(--wash)}
 #vtLibrary .vtl-when{font-variant-numeric:tabular-nums;color:var(--grey);font-size:12px}
 #vtLibrary .vtl-mine,#vtLibrary .vtl-other{font-size:12px;font-weight:700;border-radius:5px;text-align:center;padding:2px 0}
-#vtLibrary .vtl-mine{color:#164f8c;background:#edf4ff}
-#vtLibrary .vtl-other{color:#1a634a;background:#e4f4ed}
+#vtLibrary .vtl-mine{color:var(--vttx);background:var(--vtbg)}
+#vtLibrary .vtl-other{color:var(--vtpr);background:var(--wash)}
 #vtLibrary .vtl-excerpt{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left;font-size:14px}
 #vtLibrary .vtl-badges{display:flex;gap:4px}
 #vtLibrary .vtl-detail{padding:10px 16px 14px;overflow-wrap:anywhere}
 #vtLibrary .vtl-original{border-top:1px solid var(--line);padding-top:9px;color:var(--grey)}
 #vtLibrary .vtl-history{margin:10px 0 14px}
 #vtLibrary .vtl-event{margin-top:10px;border-left:3px solid var(--line);padding:9px 14px;line-height:1.75}
-#vtLibrary .vtl-event.vtl-target{border-left-color:var(--forest);background:#f2f8f4}
+#vtLibrary .vtl-event.vtl-target{border-left-color:var(--forest);background:var(--vtbg)}
 #vtLibrary td button+button{margin-left:3px}
 #vtLibrary .vtl-table td,#vtLibrary .vtl-table th{padding:9px}
 #vtLibrary .vtl-table td:nth-child(1),#vtLibrary .vtl-table td:nth-child(2){white-space:normal;overflow-wrap:anywhere;min-width:114px;max-width:198px}
@@ -468,34 +468,654 @@
 @media(max-width:440px){#vtLibrary .vtl-badges>:nth-child(2){display:none}#vtLibrary .vtl-head p{font-size:11px}#vtLibrary .vtl-statstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wa-msg.vtp-has{min-width:min(220px,74%);overflow:hidden}
 .wa-msg.vtp-has:not(.mine)+.wa-msg.vtp-has:not(.mine),.wa-msg.vtp-has.mine+.wa-msg.vtp-has.mine{
-  margin-top:2px;border-top:2px solid #93bcb2;border-top-left-radius:4px;border-top-right-radius:4px}
+  margin-top:2px;border-top:2px solid var(--vtbd);border-top-left-radius:4px;border-top-right-radius:4px}
 .wa-msg.vtp-has:has(+.wa-msg.vtp-has:not(.mine)):not(.mine),.wa-msg.mine.vtp-has:has(+.wa-msg.mine.vtp-has){
   margin-bottom:0;border-bottom-left-radius:4px;border-bottom-right-radius:4px}
-.wa-msg .vtp-thumb{display:grid;place-items:center;position:relative;background:#eaf1ef;color:#155348;
-  font:600 13px/1.45 "Malgun Gothic",sans-serif;border:1px solid #c1d9d4;border-radius:9px;
+.wa-msg .vtp-thumb{display:grid;place-items:center;position:relative;background:var(--wash);color:var(--vtpr);
+  font:600 13px/1.45 "Malgun Gothic",sans-serif;border:1px solid var(--vtbd);border-radius:9px;
   width:min(255px,100%);height:170px;overflow:hidden;cursor:zoom-in;padding:0;margin:0 0 6px}
 .vtp-thumb>.vtp-small{display:block;width:100%;height:100%;max-height:168px;object-fit:contain}
-.vtp-thumb>.vtp-badge{position:absolute;right:6px;bottom:6px;color:white;background:#132d34dc;
+.vtp-thumb>.vtp-badge{position:absolute;right:6px;bottom:6px;color:var(--vton);background:#132d34dc;
   font:600 12px/1.55 "Malgun Gothic",sans-serif;padding:2px 8px;border-radius:7px}
 .vtp-view{box-sizing:border-box;position:fixed;inset:0;margin:auto;max-width:97vw;max-height:95vh;width:fit-content;
-  min-width:min(385px,96vw);overflow:auto;border-radius:14px;color:#eef6f5;background:#10262c;border:1px solid #42565b;
+  min-width:min(385px,96vw);overflow:auto;border-radius:14px;color:var(--vton);background:var(--vtpr);border:1px solid var(--vtpr);
   padding:0;font:14px/1.5 "Malgun Gothic",sans-serif}
 .vtp-view::backdrop{background:#001317cf}
 .vtp-view .vtp-strip{position:sticky;top:0;left:0;z-index:1;display:flex;align-items:center;gap:8px;
-  padding:10px 13px;background:#142e35;white-space:normal;word-break:keep-all}
+  padding:10px 13px;background:var(--vtpr);white-space:normal;word-break:keep-all}
 .vtp-view .vtp-title{flex:1;font-size:13px}
 .vtp-view .vtp-download,.vtp-view .vtp-close{font:600 13px/1.5 "Malgun Gothic",sans-serif;
-  cursor:pointer;border-radius:6px;border:1px solid #9fc5bb;padding:7px 13px;text-decoration:none;
-  white-space:nowrap;color:#102e2b;background:#ddf7ec}
-.vtp-view .vtp-close{background:#29484e;color:#fff}
+  cursor:pointer;border-radius:6px;border:1px solid var(--vtbd);padding:7px 13px;text-decoration:none;
+  white-space:nowrap;color:var(--vttx);background:var(--wash)}
+.vtp-view .vtp-close{background:var(--vtpr);color:var(--vton)}
 .vtp-view .vtp-wait{margin:0;padding:45px 22px;text-align:center}
 .vtp-view .vtp-full{display:block;margin:auto;width:auto;height:auto;max-width:95vw;max-height:calc(92vh - 65px);
   object-fit:contain;cursor:zoom-in}
 .vtp-view .vtp-native{max-height:none;max-width:none;cursor:zoom-out}
 .vtp-view [hidden]{display:none!important}
-.vtp-view :focus-visible,.wa-msg .vtp-thumb:focus-visible{outline:3px solid #1db998;outline-offset:-3px}
+.vtp-view :focus-visible,.wa-msg .vtp-thumb:focus-visible{outline:3px solid var(--vtpr);outline-offset:-3px}
 @media(max-width:560px){.vtp-view .vtp-strip{padding:8px}.vtp-view .vtp-title{font-size:11px}
   .wa-msg .vtp-thumb{height:140px}.vtp-thumb>.vtp-small{max-height:138px}}
+
+#pMessenger,#vtLibrary,.vtp-view,#mainhead,body:has(#pMessenger:not([hidden])) nav,body.vt-stand,#waCheck,#vtv {
+ --canvas:var(--vtbg);--bar:var(--vtpn);--text:var(--vttx);--sub:var(--vtmu);--accent:var(--vtpr);--on:var(--vton);--danger:var(--vtdg);--line:var(--vtbd);--rule:color-mix(in srgb,var(--vtbd) 72%,var(--vtpn));--field:var(--vtbd);--wash:color-mix(in srgb,var(--vtpr) 11%,var(--vtpn));--wa-scheme:light;color-scheme:light;
+}
+:root[data-vt-scheme=dark] :is(#pMessenger,#vtLibrary,.vtp-view,#mainhead,body:has(#pMessenger:not([hidden])) nav,body.vt-stand,#waCheck,#vtv) {--wa-scheme:dark;color-scheme:dark}
+#mainhead{background:var(--bar);color:var(--text)}#mainhead span{color:var(--on)}
+#pMessenger #vtChooseColors,#vtAccount #vtChooseColors{display:inline-flex;align-items:center;gap:8px;background:var(--vtpn);border-color:var(--vtbd);color:var(--vttx);font-weight:650}
+#vtChooseColors::before{content:"";display:block;width:15px;height:15px;border-radius:50%;background:conic-gradient(#3fa799,#4587c2,#9972ca,#d66282,#f1ae56,#3fa799)}
+#vtv button[aria-pressed=true]{color:var(--vtondg)}
+.vtp-view{background:var(--vtbg);color:var(--vttx)}
+.vtp-view .vtp-strip{background:var(--vtpn);color:var(--vttx)}
+.vtp-view .vtp-download,.vtp-view .vtp-close{color:var(--vton);background:var(--vtpr)}
+.vtp-thumb>.vtp-badge{color:white}
+#vtLibrary .vtl-head{background:var(--vtpn);color:var(--vttx);border-bottom:1px solid var(--rule)}
+#vtLibrary .vtl-head p{color:var(--vtmu)}
+#vtLibrary .vtl-head button{background:var(--wash);color:var(--vtpr);border-color:var(--vtbd)}
+#vtLibrary .vtl-head button:hover{background:var(--vtpr);color:var(--vton)}
+#vtLibrary .vtl-up,#vtLibrary .vtl-warn,#vtLibrary .vtl-alert {color:var(--vtdg)}
+#vtLibrary .vtl-down{color:color-mix(in srgb,#2985cd 64%,var(--vttx))}
+#vtLibrary .vtl-plan{color:color-mix(in srgb,#9a67db 60%,var(--vttx))}
+#vtLibrary button:not(:disabled):not([aria-pressed=true]):hover{background:var(--wash);color:var(--vttx);border-color:var(--vtpr)}
+#vtColorPicker {
+  --cp-soft:color-mix(in srgb,var(--vtpr) 10%,var(--vtpn));
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(596px,96vw);
+  max-width:96vw;height:min(738px,91vh);height:min(738px,91dvh);max-height:94dvh;
+  padding:0;background:var(--vtpn);color:var(--vttx);border:1px solid var(--vtbd);
+  border-radius:18px;overflow:hidden;box-shadow:0 18px 72px #0004;color-scheme:light;
+  font:14px/1.5 "Malgun Gothic",system-ui,sans-serif;letter-spacing:-.015em;word-break:keep-all
+}
+:root[data-vt-scheme="dark"] #vtColorPicker {color-scheme:dark}
+#vtColorPicker[open] {display:flex;flex-direction:column}
+#vtColorPicker::backdrop {background:rgba(8,17,24,.34)}
+#vtColorPicker * {box-sizing:border-box;min-width:0}
+#vtColorPicker :is(button,input) {
+  font:inherit;margin:0;padding:8px 12px;border-radius:8px;border:1px solid var(--vtbd);
+  background:var(--vtpn);color:var(--vttx);min-height:36px;height:auto;appearance:auto
+}
+#vtColorPicker button {cursor:pointer;font-weight:650;line-height:1.4}
+#vtColorPicker button:hover {border-color:var(--vtpr);background:var(--cp-soft)}
+#vtColorPicker :is(input,button):focus-visible {outline:2px solid var(--vtpr);outline-offset:2px}
+#vtColorPicker :is(.vtcp-heading,.vtcp-tools,.vtcp-preview,.vtcp-actions) {
+  display:flex;align-items:center;justify-content:space-between;flex:none;gap:9px;padding-inline:20px
+}
+#vtColorPicker .vtcp-heading {padding-top:16px;padding-bottom:13px}
+#vtColorPicker .vtcp-intro h2 {margin:0;font-size:21px;line-height:1.4;letter-spacing:-.04em;color:var(--vttx)}
+#vtColorPicker .vtcp-intro p {margin:3px 0 0;color:var(--vtmu);font-size:13px}
+#vtColorPicker .vtcp-x {border:0;background:var(--vtbg);font-size:22px;padding:0;width:36px;flex:none;border-radius:50%}
+#vtColorPicker .vtcp-filters {padding:3px;display:flex;background:var(--vtbg);border:1px solid var(--vtbd);border-radius:10px}
+#vtColorPicker .vtcp-filter {border:0;color:var(--vtmu);background:transparent;padding:5px 13px;min-height:31px;font-size:13px}
+#vtColorPicker :is(.vtcp-filter,.vtcp-link)[aria-pressed=true],#vtColorPicker .vtcp-save {
+  background:var(--vtpr);color:var(--vton);border-color:var(--vtpr)
+}
+#vtColorPicker .vtcp-search {flex:1;min-height:39px;width:100%;color:var(--vttx);background:var(--vtpn)}
+#vtColorPicker .vtcp-search::placeholder {opacity:1;color:var(--vtmu)}
+#vtColorPicker .vtcp-preview {padding-block:12px 10px;font-size:13px}
+#vtColorPicker .vtcp-now {color:var(--vtpr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vtColorPicker .vtcp-count {color:var(--vtmu);flex:none}
+#vtColorPicker .vtcp-grid {
+  position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  align-content:start;gap:10px;overflow:auto;overscroll-behavior:contain;padding:8px 18px 15px;background:var(--vtbg);
+  border-block:1px solid var(--vtbd);scrollbar-color:var(--vtbd) var(--vtbg)
+}
+#vtColorPicker .vtcp-tile {
+  display:flex;flex-flow:column nowrap;align-items:stretch;text-align:left;font-size:13px;
+  line-height:1.4;border-radius:11px;padding:6px 6px 8px;overflow:hidden
+}
+#vtColorPicker .vtcp-tile[aria-pressed=true] {border-color:var(--vtpr);box-shadow:inset 0 0 0 1px var(--vtpr)}
+#vtColorPicker .vtcp-art {
+  display:flex;align-items:center;position:relative;min-height:48px;margin-bottom:5px;border-radius:6px;
+  padding:6px 8px;border:1px solid var(--cp-bd);background:var(--cp-bg)
+}
+#vtColorPicker .vtcp-sample {
+  display:flex;align-items:center;justify-content:center;background:var(--cp-pn);border:1px solid var(--cp-bd);
+  border-left:9px solid var(--cp-pr);color:var(--cp-tx);font-size:15px;font-weight:600;line-height:1;
+  border-radius:5px;width:54%;max-width:78px;height:31px
+}
+#vtColorPicker .vtcp-mark {
+  visibility:hidden;display:grid;place-items:center;position:absolute;right:7px;top:50%;transform:translateY(-50%);
+  border-radius:50%;background:var(--cp-pr);color:var(--cp-on);font-size:15px;width:23px;height:23px
+}
+#vtColorPicker [aria-pressed=true] .vtcp-mark {visibility:visible}
+#vtColorPicker .vtcp-code {font-size:11px;font-weight:600;color:var(--vtmu);padding-inline:3px}
+#vtColorPicker .vtcp-name {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-inline:3px}
+#vtColorPicker .vtcp-empty {grid-column:1/-1;margin:30px 12px;text-align:center;color:var(--vtmu)}
+#vtColorPicker .vtcp-actions {padding-block:13px;justify-content:flex-start;gap:7px;flex-wrap:wrap}
+#vtColorPicker .vtcp-actions button {padding:8px 12px;font-size:13px}
+#vtColorPicker .vtcp-actions .vtcp-cancel {margin-left:auto}
+#vtColorPicker .vtcp-actions .vtcp-save {padding-inline:21px}
+#vtColorPicker .vtcp-save:hover {box-shadow:0 0 0 2px var(--vtpn),0 0 0 3px var(--vtpr)}
+@media(max-width:520px){
+  #vtColorPicker :is(.vtcp-heading,.vtcp-tools,.vtcp-preview,.vtcp-actions) {padding-inline:12px}
+  #vtColorPicker .vtcp-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-inline:11px}
+  #vtColorPicker .vtcp-filter {padding-inline:7px}
+  #vtColorPicker .vtcp-search {padding-inline:7px;font-size:13px}
+  #vtColorPicker .vtcp-actions {gap:5px}
+  #vtColorPicker .vtcp-actions button {font-size:12px;padding-inline:7px}
+  #vtColorPicker .vtcp-actions .vtcp-save {padding-inline:13px}
+}
+@media(max-width:375px){
+  #vtColorPicker .vtcp-tools {flex-wrap:wrap;gap:5px}
+  #vtColorPicker .vtcp-filters {width:100%}
+  #vtColorPicker .vtcp-filter {flex:1}
+  #vtColorPicker .vtcp-search {flex-basis:100%}
+  #vtColorPicker .vtcp-actions button {padding-inline:6px}
+}
+
+/* Surface colors inherit the messenger's selected palette. */
+#pMessenger {
+  --wa-paper:var(--bar);
+  --wa-bg:var(--canvas);
+  --wa-ink:var(--text);
+  --wa-muted:var(--sub);
+  --wa-label:color-mix(in srgb,var(--text) 65%,var(--sub));
+  --wa-line:var(--rule,var(--line));
+  --wa-field:var(--field,var(--line));
+  --wa-green:var(--accent);
+  --wa-active-line:color-mix(in srgb,var(--accent) 28%,var(--bar));
+  --wa-mint:color-mix(in srgb,color-mix(in srgb,#4fd3ad 68%,var(--accent)) 17%,var(--bar));
+  --wa-sky:color-mix(in srgb,#44a9f5 13%,var(--bar));
+  --wa-blue:color-mix(in srgb,#2477b6 38%,var(--text));
+  --wa-warn:var(--danger);
+  --wa-lift:0 1px 2px #243c5510,0 3px 10px #243c5507;
+}
+#pMessenger:not([hidden]) {background:var(--wa-bg);color:var(--wa-ink)}
+#pMessenger :is(.wa-side,.wa-main>header,#waCheck,#waInput,#waDraft>summary,#waDown,#waEmpty) {
+  color-scheme:var(--wa-scheme,only light);
+  color:var(--wa-ink);
+}
+#pMessenger .wa-side {background:var(--wa-bg);border-color:var(--wa-line)}
+#pMessenger :is(#waAccounts,#waAi,#waRooms) {
+  background:var(--wa-paper);border:1px solid var(--wa-line);
+  border-radius:12px;box-shadow:var(--wa-lift);
+}
+#pMessenger #waAccounts[open],#pMessenger #waAi[open] {border-color:var(--wa-active-line)}
+#pMessenger .wa-side summary {color:var(--wa-green)}
+#pMessenger .wa-side label {color:var(--wa-label);font-weight:550}
+#pMessenger :is(.wa-side,.wa-main>header) :is(input:not([type=checkbox]),select) {
+  background:var(--wa-paper);border-color:var(--wa-field);color:var(--wa-ink);
+}
+#pMessenger :is(.wa-side input,#waSearch,#waInput)::placeholder {color:var(--wa-muted);opacity:1}
+#pMessenger #waRooms .wa-contact {border-color:var(--wa-line)}
+#pMessenger #waRooms .wa-contact:first-child {border-top-color:transparent}
+#pMessenger #waRooms .wa-contact:hover {background:var(--wa-bg)}
+#pMessenger #waRooms .wa-contact:has([aria-current=true]) {
+  background:var(--wa-mint);box-shadow:inset 3px 0 var(--wa-green);
+}
+#pMessenger #waRooms .wa-contact button:hover {background:transparent}
+#pMessenger .wa-contact label:has(:checked) {color:var(--wa-green);font-weight:700}
+#pMessenger .wa-main>header {background:var(--wa-paper);border-color:var(--wa-line)}
+#pMessenger :is(#waStatus,#waCounts,#waTotals,#waHint) {color:var(--wa-muted)}
+#pMessenger #waCounts {font-variant-numeric:tabular-nums}
+#pMessenger #waLastSaved {color:var(--wa-green)}
+#pMessenger .wa-toggle button {color:var(--wa-label);border-color:var(--wa-line);background:var(--wa-paper)}
+#pMessenger .wa-toggle button:hover:enabled {background:var(--wa-bg);border-color:var(--wa-field)}
+#pMessenger .wa-toggle button[aria-pressed=true],
+#pMessenger .wa-toggle button[aria-pressed=true]:hover:enabled,
+#pMessenger #waDown {background:var(--wa-green);color:var(--on);border-color:var(--wa-green)}
+#pMessenger #waLibrary {background:var(--wash);color:var(--wa-green);border-color:var(--wa-active-line)}
+#pMessenger #waLibrary:hover {background:var(--wa-mint);border-color:var(--wa-green)}
+#pMessenger #waAIStatus {background:var(--wa-sky);color:var(--wa-blue)}
+#pMessenger #waAIStatus[data-state=ready] {color:var(--wa-green);background:var(--wa-mint)}
+#pMessenger #waAIStatus:is([data-state=unknown],[data-state=login],[data-state=missing]) {
+  color:var(--wa-warn);background:color-mix(in srgb,var(--danger) 8%,var(--bar));
+}
+#pMessenger :is(.wa-side,.wa-main>header,#waCheck) :is(button,input):disabled {
+  opacity:1;background:var(--wa-bg);color:var(--wa-muted);border-color:var(--wa-line);
+}
+#pMessenger :is(.wa-side,.wa-main>header,#waCheck) :focus-visible,
+#pMessenger :is(#waInput,#waLog,#waDown,#waDraft>summary):focus-visible {
+  outline:2px solid var(--wa-blue);outline-offset:-2px;box-shadow:0 0 0 3px #2b80bd22;
+}
+
+/* Conversation and AI history share the sender color, with separate reply colors. */
+#pMessenger .wa-stage {background:var(--wa-bg)}
+#pMessenger #waLog {
+  background:var(--wa-paper);
+  box-shadow:inset 0 6px 15px -12px #35527170,inset 0 -6px 15px -12px #35527145;
+}
+#pMessenger .wa-day {
+  color:var(--wa-label);background:var(--wa-bg);border-color:var(--wa-line);
+  font-variant-numeric:tabular-nums;font-weight:650;
+}
+#pMessenger :is(#waLog,#waHistory) .wa-msg {
+  color:var(--wa-ink);background:var(--wa-paper);border-color:var(--wa-line);
+  box-shadow:var(--wa-lift);
+}
+#pMessenger :is(#waLog,#waHistory) .wa-msg.mine {
+  background:var(--wa-mint);border-color:var(--wa-active-line);color:var(--wa-ink);
+}
+#pMessenger #waHistory .wa-msg:not(.mine) {background:var(--wa-sky);border-color:var(--wa-line);color:var(--wa-ink)}
+#pMessenger #waHistory .wa-msg>small {color:var(--wa-blue);font-weight:700}
+#pMessenger #waHistory .wa-msg.mine>small {color:var(--wa-green)}
+#pMessenger #waLog .wa-translation {border-color:#254c702b}
+#pMessenger #waLog .wa-source {color:var(--wa-label)}
+#pMessenger #waLog .wa-meta {font-size:12px;font-variant-numeric:tabular-nums;color:var(--wa-muted)}
+#pMessenger #waLog .mine .wa-meta {color:var(--wa-muted)}
+#pMessenger #waLog .wa-fresh {color:var(--wa-green)}
+#pMessenger #waLog .wa-msg:has(.wa-fresh) {border-color:var(--wa-active-line);box-shadow:inset 3px 0 var(--wa-green),var(--wa-lift)}
+#pMessenger #waLog .wa-note,#pMessenger #waWarning {color:var(--wa-warn)}
+#pMessenger #waEmpty {background:var(--wa-bg)}
+#pMessenger #waDraft {background:var(--wa-paper);border-color:var(--wa-line);color:var(--wa-ink)}
+#pMessenger #waDraft>summary {background:color-mix(in srgb,var(--canvas) 55%,var(--bar));color:var(--wa-blue)}
+#pMessenger #waDraft[open]>summary {box-shadow:0 1px var(--wa-line)}
+#pMessenger .wa-write {color:var(--wa-ink);background:var(--wa-paper)}
+#pMessenger :is(.wa-write>small,#waKoGroup>small,#waJaGroup>small) {color:var(--wa-muted)}
+#pMessenger #waHistory {background:var(--wa-bg);box-shadow:inset 0 0 0 1px var(--wa-line)}
+#pMessenger #waInput {background:var(--wa-paper);border-color:var(--wa-field);color:var(--wa-ink);caret-color:var(--wa-green)}
+#pMessenger #waInput:focus {border-color:var(--wa-blue)}
+#pMessenger :is(#waJapanese,#waKorean,#waReceipt) {color:var(--wa-ink)}
+#pMessenger #waCheck {background:var(--wa-paper);border-color:var(--wa-line);box-shadow:0 18px 60px #10283e38}
+#pMessenger #waCheck::backdrop {background:#21384e66}
+#pMessenger #waCheckKo {color:var(--wa-ink);background:var(--wa-sky)}
+#pMessenger #waCheckText {color:var(--wa-ink);background:var(--wa-mint)}
+#pMessenger #waCheckNote {color:var(--wa-warn)}
+
+#pMessenger :is(.wa-side,.wa-main>header,#waRooms,#waLog,#waHistory,#waInput,#waCheck,#waImport) {
+  scrollbar-color:color-mix(in srgb,var(--sub) 45%,var(--bar)) var(--wa-bg);
+}
+#pMessenger :is(.wa-side,.wa-main>header,#waRooms,#waLog,#waHistory,#waInput,#waCheck,#waImport):hover {
+  scrollbar-color:color-mix(in srgb,var(--sub) 70%,var(--bar)) var(--wa-bg);
+}
+#pMessenger :is(#waLog,#waHistory,#waInput,#waCheck)::selection {background:color-mix(in srgb,var(--accent) 25%,var(--bar));color:var(--wa-ink)}
+
+#waDraft .wa-tone {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center;
+  gap:5px 10px; padding:2px 0; color:var(--vttx);
+  font-size:13px; line-height:1.35; min-width:0; container:vt-draft-tone / inline-size;
+}
+#waDraft .wa-tone #waTone[hidden] {display:none!important}
+#waDraft .wa-tone #waToneCaption {font-size:13px;font-weight:650;color:var(--vtmu)}
+#waDraft .wa-tone .wa-tone-picks {
+  min-width:0;display:grid;grid-template-columns:1fr 1fr 1fr 1.12fr 1.65fr;
+  gap:5px;align-items:stretch;
+}
+#waDraft .wa-tone .wa-tone-picks button[data-tone] {
+  box-sizing:border-box; min-width:0; width:100%; min-height:34px; margin:0; padding:6px 5px;
+  border:1px solid var(--vtbd);border-radius:8px;background:var(--vtpn);color:var(--vttx);
+  line-height:1.38;font-family:inherit;font-size:13px;letter-spacing:-.025em;font-weight:550;
+  text-align:center;word-break:keep-all;white-space:normal;cursor:pointer;
+}
+#waDraft .wa-tone .wa-tone-picks button[data-tone]:hover:enabled {
+  background:var(--vtbg);border-color:var(--vtpr);color:var(--vtpr)
+}
+#waDraft .wa-tone .wa-tone-picks button[data-tone][aria-pressed=true],
+#waDraft .wa-tone .wa-tone-picks button[data-tone][aria-pressed=true]:hover:enabled {
+  background:var(--vtpr);border-color:var(--vtpr);color:var(--vton);font-weight:700
+}
+#waDraft .wa-tone .wa-tone-picks button[data-tone]:focus-visible {
+  outline:2px solid var(--vtpr);outline-offset:2px
+}
+#waDraft .wa-tone .wa-tone-picks button[data-tone]:disabled {opacity:.6;cursor:default}
+@container vt-draft-tone (max-width:560px) {
+  #waDraft .wa-tone #waToneCaption,#waDraft .wa-tone .wa-tone-picks {grid-column:1/-1}
+  #waDraft .wa-tone .wa-tone-picks {grid-template-columns:repeat(6,minmax(0,1fr))}
+  #waDraft .wa-tone .wa-tone-picks button[data-tone] {grid-column:span 2}
+  #waDraft .wa-tone .wa-tone-picks button[data-tone]:nth-last-child(-n+2) {grid-column:span 3}
+}
+@supports not (container-type:inline-size) {
+  #waDraft .wa-tone .wa-tone-picks {display:flex;flex-wrap:wrap}
+  #waDraft .wa-tone .wa-tone-picks button[data-tone] {width:auto;flex:1 0 auto;padding-inline:8px}
+}
+
+/* The host grid supplies both dimensions. All breakpoints below use the pane. */
+#pMessenger > aside#vtLibrary[open] {
+  container: vtl-dock / size;
+  width:auto; height:auto; min-width:0; min-height:0;
+  max-width:none; max-height:none; place-self:stretch; margin:0;
+  border-radius:0; box-shadow:none; overflow:hidden;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+#pMessenger > #vtLibrary .vtl-head {
+  gap:7px; padding:13px 16px; max-height:35cqh; overflow:auto;
+}
+#pMessenger > #vtLibrary .vtl-head h2 {font-size:19px; line-height:1.35}
+#pMessenger > #vtLibrary .vtl-head p {line-height:1.45}
+#pMessenger > #vtLibrary .vtl-head button {white-space:nowrap; padding:6px 10px}
+#pMessenger > #vtLibrary .vtl-scroller {
+  min-height:0; min-width:0; overflow:auto; scroll-padding-block:12px;
+  overscroll-behavior:contain; scrollbar-gutter:stable;
+}
+#pMessenger > #vtLibrary .vtl-tools {padding:13px 15px}
+#pMessenger > #vtLibrary .vtl-body {padding:14px 15px 24px}
+#pMessenger > #vtLibrary :is(.vtl-body,.vtl-tools,.vtl-entry,.vtl-panel,.vtl-detail,.vtl-summary) {max-width:100%}
+#pMessenger > #vtLibrary .vtl-row {gap:6px}
+#pMessenger > #vtLibrary .vtl-row select {text-overflow:ellipsis}
+#pMessenger > #vtLibrary .vtl-tabs button {flex:1 1 auto; padding-inline:9px}
+#pMessenger > #vtLibrary .vtl-summary {gap:6px 10px; margin-bottom:10px}
+#pMessenger > #vtLibrary .vtl-summary h3 {font-size:16px; line-height:1.4}
+#pMessenger > #vtLibrary .vtl-summary button {flex-shrink:0}
+#pMessenger > #vtLibrary .vtl-statstrip {gap:7px; margin-bottom:12px}
+#pMessenger > #vtLibrary .vtl-stat {padding:9px 11px; line-height:1.4}
+#pMessenger > #vtLibrary .vtl-stat strong {font-size:21px}
+#pMessenger > #vtLibrary :is(.vtl-cards,.vtl-imggrid) {
+  grid-template-columns:repeat(auto-fit,minmax(min(248px,100%),1fr)); gap:9px;
+}
+#pMessenger > #vtLibrary .vtl-imggrid .vtp-thumb {max-width:100%; margin-inline:auto}
+#pMessenger > #vtLibrary .vtl-text {line-height:1.65}
+#pMessenger > #vtLibrary .vtl-proof {max-height:clamp(130px,42cqh,360px)}
+#pMessenger > #vtLibrary .vtl-calc {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:12px}
+#pMessenger > #vtLibrary .vtl-cost {grid-column:1/-1; padding:2px 0; line-height:1.5}
+#pMessenger > #vtLibrary .vtl-table :is(td,th) {
+  padding:8px; min-width:0; max-width:none; white-space:normal;
+  overflow-wrap:anywhere; line-height:1.5;
+}
+#pMessenger > #vtLibrary .vtl-table td button {margin:2px 2px 2px 0; white-space:nowrap}
+#pMessenger > #vtLibrary .vtl-table td .vtl-note {margin-top:3px}
+#pMessenger > #vtLibrary .vtl-pages :is(button,span) {white-space:nowrap}
+
+@container vtl-dock (min-width:900px) {
+  #pMessenger > #vtLibrary .vtl-table table {table-layout:fixed}
+  #pMessenger > #vtLibrary .vtl-table th:nth-child(1) {width:16%}
+  #pMessenger > #vtLibrary .vtl-table th:nth-child(2) {width:20%}
+  #pMessenger > #vtLibrary .vtl-table th:nth-child(3) {width:8%}
+  #pMessenger > #vtLibrary .vtl-table th:nth-child(4) {width:10%}
+  #pMessenger > #vtLibrary .vtl-table th:nth-child(5) {width:15%}
+  #pMessenger > #vtLibrary .vtl-table th:nth-child(6) {width:13%}
+}
+
+@container vtl-dock (width < 900px) {
+  #pMessenger > #vtLibrary .vtl-overview {grid-template-columns:minmax(0,1fr);gap:10px}
+  #pMessenger > #vtLibrary .vtl-statstrip {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #pMessenger > #vtLibrary .vtl-panel {padding:12px}
+  #pMessenger > #vtLibrary .vtl-tools>.vtl-row:not(.vtl-tabs,.vtl-tags) {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  #pMessenger > #vtLibrary .vtl-tools>.vtl-row:has(select[hidden]) .vtl-query {grid-column:span 2}
+  #pMessenger > #vtLibrary .vtl-timeline>summary {
+    grid-template-columns:auto 34px minmax(0,1fr) 14px;
+    align-items:center; gap:5px 7px; padding:10px;
+  }
+  #pMessenger > #vtLibrary .vtl-timeline>summary::after {grid-area:1/4/3/5}
+  #pMessenger > #vtLibrary .vtl-timeline .vtl-excerpt {grid-area:2/1/3/4}
+  #pMessenger > #vtLibrary .vtl-timeline .vtl-badges {justify-self:end; flex-wrap:wrap; justify-content:flex-end}
+  #pMessenger > #vtLibrary .vtl-badges>.vtl-tag {display:inline-block}
+
+  /* Keep the original seven-column table and its accessible headers in the DOM. */
+  #pMessenger > #vtLibrary .vtl-table {border:0; background:transparent; border-radius:0; overflow:visible}
+  #pMessenger > #vtLibrary .vtl-table table {display:block}
+  #pMessenger > #vtLibrary .vtl-table thead {
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+  }
+  #pMessenger > #vtLibrary .vtl-table tbody {display:grid; gap:10px}
+  #pMessenger > #vtLibrary .vtl-table tbody tr {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px 9px; border:1px solid var(--vtbd); border-radius:11px;
+    background:var(--vtpn); padding:12px;
+  }
+  #pMessenger > #vtLibrary .vtl-table tbody tr td {
+    display:block; min-width:0; max-width:none; padding:0; border:0;
+    white-space:normal; background:transparent; font-variant-numeric:tabular-nums;
+  }
+  #pMessenger > #vtLibrary .vtl-table tbody td:nth-child(-n+2) {grid-column:span 2;font-weight:650}
+  #pMessenger > #vtLibrary .vtl-table tbody td:nth-child(2) {font-size:15px}
+  #pMessenger > #vtLibrary .vtl-table tbody td:nth-child(n+3):nth-child(-n+6)::before {
+    display:block; margin-bottom:2px; font-size:12px; font-weight:550; color:var(--vtmu);
+  }
+  #pMessenger > #vtLibrary .vtl-table td:nth-child(3)::before {content:"이전"}
+  #pMessenger > #vtLibrary .vtl-table td:nth-child(4)::before {content:"견적 당시"}
+  #pMessenger > #vtLibrary .vtl-table td:nth-child(5)::before {content:"변동 · 엔/kg"}
+  #pMessenger > #vtLibrary .vtl-table td:nth-child(6)::before {content:"예정 · 엔/kg"}
+  #pMessenger > #vtLibrary .vtl-table tbody tr td:last-child {
+    grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;
+  }
+  #pMessenger > #vtLibrary .vtl-table tbody td button {margin:0; min-height:34px}
+}
+
+@container vtl-dock (width < 590px) {
+  #pMessenger > #vtLibrary .vtl-head {
+    display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:4px 6px;
+    padding:10px 11px;
+  }
+  #pMessenger > #vtLibrary .vtl-head>div:first-child {display:contents}
+  #pMessenger > #vtLibrary .vtl-head h2 {grid-area:1/1; font-size:17px}
+  #pMessenger > #vtLibrary .vtl-head button {grid-row:1; padding:5px 9px; font-size:13px; min-height:32px}
+  #pMessenger > #vtLibrary .vtl-head p {grid-column:1/-1; grid-row:2; margin:0; font-size:12px}
+  #pMessenger > #vtLibrary .vtl-tools {padding:10px}
+  #pMessenger > #vtLibrary .vtl-body {padding:11px 10px 20px}
+  #pMessenger > #vtLibrary .vtl-tabs {gap:5px; margin-bottom:8px}
+  #pMessenger > #vtLibrary .vtl-tabs button {font-size:13px; padding:6px 8px; min-height:34px}
+  #pMessenger > #vtLibrary .vtl-tools>.vtl-row:not(.vtl-tabs,.vtl-tags) {
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px;
+  }
+  #pMessenger > #vtLibrary .vtl-tools>.vtl-row:has(select[hidden]) .vtl-query {grid-column:1/-1; grid-row:3}
+  #pMessenger > #vtLibrary .vtl-tools>.vtl-row:has(select[hidden])>button {grid-area:2/2}
+  #pMessenger > #vtLibrary .vtl-tools :is(input,select) {width:100%; padding:6px; font-size:13px; min-height:34px}
+  #pMessenger > #vtLibrary .vtl-tags {gap:4px; margin-top:8px}
+  #pMessenger > #vtLibrary .vtl-tags button {font-size:12px; padding:4px 8px}
+  #pMessenger > #vtLibrary .vtl-statstrip {gap:6px; margin-bottom:10px}
+  #pMessenger > #vtLibrary .vtl-stat {font-size:12px; padding:7px 8px}
+  #pMessenger > #vtLibrary .vtl-stat strong {font-size:19px}
+  #pMessenger > #vtLibrary :is(.vtl-panel,.vtl-entry,.vtl-detail,.vtl-roomcard,.vtl-calc,.vtl-empty) {padding:10px}
+  #pMessenger > #vtLibrary .vtl-event {padding:8px 0 8px 10px}
+  #pMessenger > #vtLibrary .vtl-movement {padding:9px 10px}
+  #pMessenger > #vtLibrary .vtl-summary {align-items:flex-start}
+  #pMessenger > #vtLibrary .vtl-summary h3 {font-size:15px}
+  #pMessenger > #vtLibrary .vtl-text {font-size:14px}
+  #pMessenger > #vtLibrary .vtl-note {font-size:12px}
+  #pMessenger > #vtLibrary .vtl-calc {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pMessenger > #vtLibrary .vtl-calc label:last-of-type {grid-column:1/-1}
+  #pMessenger > #vtLibrary .vtl-calc input {padding:6px}
+  #pMessenger > #vtLibrary .vtl-table tbody tr {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+  #pMessenger > #vtLibrary .vtl-table tbody tr td:first-child {display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center}
+  #pMessenger > #vtLibrary .vtl-table tbody tr td:first-child .vtl-note {margin:0}
+}
+
+@container vtl-dock (width < 410px) {
+  #pMessenger > #vtLibrary .vtl-statstrip {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pMessenger > #vtLibrary .vtl-stat {flex-direction:row; justify-content:space-between; align-items:center; gap:5px}
+  #pMessenger > #vtLibrary .vtl-stat strong {font-size:17px}
+  #pMessenger > #vtLibrary .vtl-calc label {font-size:12px}
+  #pMessenger > #vtLibrary .vtl-timeline>summary {grid-template-columns:minmax(0,1fr) 36px 14px;gap:5px; padding:9px 6px}
+  #pMessenger > #vtLibrary .vtl-timeline>summary::after {grid-area:1/3/2/4}
+  #pMessenger > #vtLibrary .vtl-timeline .vtl-excerpt {grid-area:2/1/3/-1}
+  #pMessenger > #vtLibrary .vtl-timeline .vtl-badges {grid-column:1/-1; justify-self:start}
+  #pMessenger > #vtLibrary .vtl-timeline .vtl-badges:empty {display:none}
+  #pMessenger > #vtLibrary .vtl-pages {gap:4px}
+  #pMessenger > #vtLibrary .vtl-pages button {padding:5px 8px}
+}
+
+@container vtl-dock (height < 560px) {
+  #pMessenger > #vtLibrary .vtl-head {padding-block:6px; gap:3px 6px}
+  #pMessenger > #vtLibrary .vtl-head h2 {font-size:16px}
+  #pMessenger > #vtLibrary .vtl-head button {min-height:30px; padding-block:4px}
+  #pMessenger > #vtLibrary .vtl-tools {padding-block:7px}
+  #pMessenger > #vtLibrary .vtl-body {padding-block:8px 14px}
+  #pMessenger > #vtLibrary .vtl-tabs {margin-bottom:6px}
+}
+
+#pMessenger:not([hidden]){grid-template-columns:var(--ls,265px) var(--lh,10px) minmax(0,1fr) var(--rh,0px) var(--rs,0px);grid-template-rows:minmax(0,1fr);overflow:hidden}
+#pMessenger>.wa-side{grid-area:1/1;min-width:0;border:0;padding:12px 9px;scrollbar-width:thin}
+#pMessenger>.wa-side *{min-width:0;max-width:100%}
+#pMessenger[data-vt-list=false]>.wa-side{display:none}
+#pMessenger>.wa-main{grid-area:1/3;container:vt-mid / inline-size;overflow:hidden}
+#pMessenger>#vtLibrary{grid-area:1/5}
+#vtListSplit{grid-area:1/2}
+#vtRightSplit{grid-area:1/4}
+#pMessenger .vt-split{position:relative;cursor:col-resize;touch-action:none;background:linear-gradient(90deg,transparent 45%,var(--rule) 45%,var(--rule) 55%,transparent 55%);display:grid;place-items:center;outline-offset:-2px}
+#pMessenger .vt-split:after{content:"";width:4px;height:48px;border-radius:8px;background:color-mix(in srgb,var(--vtpr) 45%,var(--vtbd))}
+#pMessenger .vt-split:is(:hover,:focus-visible,:active){background:var(--wash)}
+#pMessenger .vt-split:is(:hover,:focus-visible,:active):after{background:var(--vtpr);height:64px}
+#pMessenger.vt-drag,#pMessenger.vt-drag *{cursor:col-resize!important;user-select:none}
+#pMessenger .wa-main>header{padding:10px 13px;gap:6px;scrollbar-width:thin;overscroll-behavior:contain;max-height:32dvh}
+#pMessenger .wa-main>header .wa-title{min-width:min(180px,100%);flex:1 1 160px}
+#pMessenger .wa-main>header .wa-title small{font-size:12px;overflow-wrap:anywhere}
+#pMessenger .wa-main>header :is(button,input,select),#pMessenger .wa-main>header .wa-toggle button{padding:6px 9px;font-size:13px;min-height:33px;max-width:100%}
+#pMessenger .wa-main>header .wa-toggle{display:flex;gap:3px;padding:2px;background:var(--canvas);border-radius:10px}
+#pMessenger .wa-main>header .wa-toggle button:not([aria-pressed=true]){border-color:transparent;background:transparent}
+#pMessenger .wa-main>header #waSearch{flex:1 1 138px;min-width:90px}
+#pMessenger #waProgress {gap:3px 8px}
+#pMessenger #waProgress small{font-size:12px}
+#pMessenger #waDraft>summary{padding:9px 13px}
+#pMessenger #waDraft[open]{max-height:min(54dvh,710px)}
+#pMessenger #waDraft .wa-write{padding:8px 13px;gap:6px;grid-template-columns:minmax(0,1fr)}
+#pMessenger #waDraft .wa-write>small:empty,#pMessenger #waHistory:empty{display:none}
+#pMessenger #waHistory{max-height:13dvh;padding:6px 9px}
+#pMessenger #waDraft #waInput{padding:10px 12px;line-height:1.48;min-height:62px;max-height:22dvh;resize:vertical;background:var(--vtbg);font-size:15px}
+#pMessenger #waDraft .wa-actions{gap:5px}
+#pMessenger #waDraft .wa-actions button,#pMessenger #vtvToggle{padding:7px 10px;font-size:13px}
+#pMessenger #waDraft #waTranslate{background:var(--vtpr);color:var(--vton);border-color:var(--vtpr);font-weight:700}
+#pMessenger #waDraft #waChat{background:var(--wash);color:var(--vtpr);border-color:var(--vtbd)}
+#pMessenger #waKorean,#pMessenger #waJapanese{padding:9px 11px;border-radius:8px;line-height:1.6;overflow-wrap:anywhere}
+#pMessenger #waKorean{background:var(--vtbg)}#pMessenger #waJapanese{background:var(--wash)}
+#pMessenger #waDraft #vtvToggle{justify-self:start}
+#pMessenger .wa-main:has(#waDraft[open]) header{max-height:22dvh}
+@container vt-mid (max-width:740px){
+ #pMessenger .wa-main>header{padding:7px 8px;gap:5px}
+ #pMessenger .wa-main>header .wa-title{flex:1 1 100%}
+ #pMessenger .wa-main>header :is(button,input,select),#pMessenger .wa-main>header .wa-toggle button{font-size:12px;padding:5px 7px;min-height:30px}
+ #pMessenger .wa-main>header .wa-toggle{flex:1 1 220px}
+ #pMessenger #waLog{padding:10px}
+ #pMessenger #waDraft .wa-write{padding:7px 9px}
+ #pMessenger #waDraft .wa-actions button{font-size:12px;padding:6px 7px}
+ #pMessenger .wa-main>header #waProgress small{font-size:11px}
+ #pMessenger .wa-main>header #waProgress{flex:1 1 100%;max-height:54px;overflow:auto}
+}
+@media(max-width:739px){
+ #pMessenger:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #pMessenger>.wa-side{grid-area:1/1;max-height:26dvh}
+ #pMessenger>.wa-main{grid-area:2/1}
+ #pMessenger[data-vt-only=true]>.wa-main{display:none}
+ #pMessenger>#vtLibrary{grid-area:1/1/3/2}
+ #pMessenger #waDraft[open]{max-height:44dvh}
+ #pMessenger:not([hidden]):has(#waDraft[open])>.wa-side{max-height:14dvh}
+ #pMessenger:not([hidden]):has(#waDraft[open]) .wa-main>header{max-height:16dvh}
+}
+@media(max-height:680px){
+ #pMessenger .wa-main:has(#waDraft[open]) header{max-height:16dvh}
+ #pMessenger #waDraft[open] .wa-write{gap:4px}
+ #pMessenger #waDraft>summary{padding:7px 10px}
+}
+#pMessenger .wa-main>header .wa-title{flex:1 1 150px;min-width:130px}
+#pMessenger .wa-main>header #waRoom{font-size:15px}
+#pMessenger .wa-main>header #waStatus{font-size:11px;line-height:1.36}
+#pMessenger .wa-main>header #vtLayoutReset{font-size:12px;color:var(--vtmu)}
+#pMessenger .wa-main>header .wa-toggle{min-width:0}
+#pMessenger .wa-main #waDown{color:var(--vton);font-weight:bold}
+#pMessenger .wa-main #waDraft>summary{z-index:3}
+#pMessenger #vtLibrary .vtl-filter-toggle{display:block;padding:4px 8px;min-height:28px;font-size:12px;border:0;color:var(--vtmu);text-align:left;background:var(--vtbg);width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#pMessenger #vtLibrary .vtl-filter-toggle:after{content:'⌄';float:right}
+#pMessenger #vtLibrary .vtl-filter-toggle[aria-expanded=true]:after{content:'⌃'}
+#pMessenger #vtLibrary .vtl-filter-toggle[aria-expanded=false]+.vtl-row{display:none}
+#pMessenger #vtLibrary .vtl-filter-toggle[aria-expanded=true]+.vtl-row{margin-top:6px}
+#pMessenger #vtLibrary .vtl-tabs{margin-bottom:5px}
+#pMessenger #vtLibrary .vtl-tools{padding-block:8px}
+#pMessenger #vtLibrary .vtl-head{padding-block:8px}
+#pMessenger #vtLibrary .vtl-head p{font-size:12px}
+#pMessenger #vtLibrary .vtl-note{overflow-wrap:anywhere}
+#pMessenger #vtLibrary .vtl-tabs button[aria-pressed=true],#pMessenger #vtLibrary .vtl-trends button[aria-pressed=true]{background:var(--vtpr);color:var(--vton)}
+#pMessenger #vtLibrary .vtl-body .vtl-up{color:var(--vtdg)}
+#pMessenger #vtLibrary .vtl-body .vtl-down{color:color-mix(in srgb,#2985cd 56%,var(--vttx))}
+#pMessenger #vtLibrary .vtl-plan{color:color-mix(in srgb,#9962d5 54%,var(--vttx))}
+#pMessenger #vtLibrary button.vtl-movement{background:var(--vtbg);color:var(--vttx)}
+#pMessenger #vtLibrary :is(select,input){color:var(--vttx);background:var(--vtpn)}
+#pMessenger #vtLibrary ::placeholder{color:var(--vtmu);opacity:1}
+@container vt-mid (max-width:600px){
+ #pMessenger .wa-main>header #vtLayoutReset{order:6}
+ #pMessenger .wa-main>header #waLibrary{order:0}
+ #pMessenger .wa-main>header #waRoom{font-size:14px}
+ #pMessenger .wa-main>header .wa-title{flex:1 1 115px;min-width:85px}
+ #pMessenger .wa-main>header .wa-toggle{flex:1 1 200px}
+}
+@media(max-height:840px){
+ #pMessenger #waDraft .wa-write {gap:4px}
+ #pMessenger #waDraft #waInput{min-height:54px;padding:5px 9px}
+ #pMessenger #waTransfer{padding:6px 10px}
+ #pMessenger #waTransfer #waTransferHelp{font-size:11px}
+ #pMessenger #waDraft #waHistory{max-height:80px}
+ #pMessenger #waDraft>summary{padding:7px 10px}
+ #pMessenger #waDraft .wa-tone{padding:0}
+ #pMessenger #waDraft .wa-tone button{min-height:29px;font-size:12px;padding-block:3px}
+}
+#pMessenger #waLog{overflow-anchor:none}
+#pMessenger #waReportArea:has(:nth-child(2)[hidden]){margin-right:auto}
+#pMessenger #waReportArea :is(#waReportNote,#waPhotoNote):empty{display:none}
+@container vt-mid (max-width:600px){
+ #pMessenger .wa-main>header #vtLayoutReset{order:0;margin-left:auto}
+ #pMessenger .wa-main>header .wa-title{flex:1 1 87px}
+ #pMessenger .wa-main>header #vtLayoutReset{font-size:11px;padding:4px}
+ #pMessenger .wa-main>header #waProgress{flex:1 1 254px}
+}
+@container vt-mid (max-width:415px){
+ #pMessenger .wa-main>header #vtLayoutReset{order:5}
+ #pMessenger .wa-main>header #waProgress{flex:1 1 204px}
+}
+#pMessenger #vtLibrary .vt-cost-head .vtl-row button[aria-pressed=false]{color:var(--vtdg);background:var(--vtpn)}
+#pMessenger #vtLibrary .vt-cost-head .vtl-row button[aria-pressed=true]{background:var(--vtpr);color:var(--vton)}
+#waDraft #waTransfer {
+  position:sticky;bottom:0;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;
+  padding:9px 16px;background:var(--vtpn);color:var(--vttx);border-top:1px solid var(--vtbd);
+  box-shadow:0 -6px 12px #00000008;min-width:0;font-size:13px;line-height:1.45;word-break:keep-all
+}
+#waTransfer [hidden],#waPrepareCheck [hidden] {display:none!important}
+#waTransfer #waTransferActions,#waPrepareCheck #waPrepareActions {display:flex;align-items:stretch;gap:7px;flex-wrap:wrap}
+#waTransfer #waTransferActions {flex:none}
+#pMessenger #waTransfer button,#pMessenger #waPrepareCheck button {
+  box-sizing:border-box;cursor:pointer;min-width:0;min-height:38px;padding:8px 13px;
+  background:var(--vtpn);color:var(--vttx);border:1px solid var(--vtbd);border-radius:9px;
+  font-size:14px;line-height:1.4;font-weight:650;white-space:normal;word-break:keep-all
+}
+#pMessenger #waTransfer #waSend,#pMessenger #waTransfer #waPrepare,#pMessenger #waPrepareCheck #waPrepareOpen {
+  color:var(--vton);background:var(--vtpr);border-color:var(--vtpr)
+}
+#pMessenger #waTransferActions button:enabled:hover,#pMessenger #waPrepareActions button:enabled:hover {
+  outline:1px solid var(--vtpr);outline-offset:1px
+}
+#pMessenger #waTransferActions button:disabled,#pMessenger #waPrepareActions button:disabled {
+  opacity:.67;cursor:default
+}
+#pMessenger #waTransferHelp {color:var(--vtmu);font-size:13px;flex:1 1 195px}
+#waTransfer #waReceipt,#waTransfer #waWebLink {flex-basis:100%;margin:0;color:var(--vttx);line-height:1.4;overflow-wrap:anywhere}
+#waTransfer #waWebLink {text-underline-offset:3px;color:var(--vtpr);font-weight:650}
+#waTransfer :is(#waTransferHelp,#waReceipt):empty,#waPrepareCheck :is(#waPrepareNote,#waPrepareStatus):empty {display:none}
+#pMessenger #waPrepareCheck {
+  box-sizing:border-box;width:min(530px,94vw);max-height:89dvh;overflow:auto;margin:auto;padding:20px;
+  border:1px solid var(--vtbd);border-radius:16px;background:var(--vtpn);color:var(--vttx);
+  overscroll-behavior:contain;line-height:1.55;overflow-wrap:anywhere;word-break:keep-all
+}
+#pMessenger #waPrepareCheck[open] {display:grid;gap:12px}
+#waPrepareCheck::backdrop {background:#041b226b}
+#waPrepareCheck #waPrepareTitle {font-size:18px}
+#waPrepareCheck #waPrepareTarget {display:block;color:var(--vtpr);font-size:16px;unicode-bidi:plaintext}
+#waPrepareCheck #waPrepareKo,#waPrepareCheck #waPrepareJa {
+  margin-top:4px;background:var(--vtbg);color:var(--vttx);padding:11px 13px;border-radius:10px;
+  border:1px solid var(--vtbd);white-space:pre-wrap;unicode-bidi:plaintext
+}
+#waPrepareCheck #waPrepareStatus,#waPrepareCheck #waPrepareNote {color:var(--vtdg);font-weight:650;white-space:pre-wrap}
+#waPrepareCheck #waPrepareHow {margin:0;font-size:14px}
+#waPrepareCheck #waPrepareActions {justify-content:flex-end}
+@media(max-width:640px){
+  #waDraft #waTransfer {padding:7px 10px;gap:4px}
+  #pMessenger #waTransferHelp {font-size:12px;flex:1 1 100%}
+  #waTransfer #waTransferActions {width:100%;flex-wrap:nowrap}
+  #pMessenger #waTransfer button,#pMessenger #waPrepareCheck button {font-size:13px;padding:7px 8px}
+  #pMessenger #waTransfer #waSend,#pMessenger #waTransfer #waPrepare {flex:1}
+  #pMessenger #waPrepareCheck {padding:14px}
+  #waPrepareCheck #waPrepareActions {flex-wrap:nowrap}
+  #pMessenger #waPrepareCheck #waPrepareOpen {flex:1}
+}
+
+#vtLibrary :is(.vt-cost-head,.vt-cost-chosen){display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:12px;background:var(--vtpn);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px}
+#vtLibrary .vt-cost-head>.vtl-row{justify-content:space-between}
+#vtLibrary .vt-cost-head>.vtl-row b,#vtLibrary .vt-cost-cards strong,#vtLibrary .vt-cost-line b{font-variant-numeric:tabular-nums;color:var(--vtpr)}
+#vtLibrary .vt-cost-head .vtl-row button{min-height:28px;padding:4px 9px;font-size:12px}
+#vtLibrary .vt-cost-head details[open]{max-height:34dvh;overflow:auto}
+#vtLibrary summary{cursor:pointer}
+#vtLibrary .vt-cost-past{font-size:12px;border-top:1px solid var(--rule);margin-top:5px;padding:6px 1px}
+#vtLibrary .vt-cost-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:5px}
+#vtLibrary .vt-cost-cards>div{padding:7px;background:var(--wash);border-radius:9px;overflow-wrap:anywhere}
+#vtLibrary .vt-cost-cards strong{display:block;font-size:clamp(14px,3cqw,18px)}
+#vtLibrary .vt-cost-cards small,#vtLibrary .vt-cost-head .vtl-note{font-size:12px}
+#vtLibrary .vt-cost-line{margin-top:5px;font-size:13px;white-space:normal;line-height:1.5;text-align:left}
+#vtLibrary .vt-cost-line small{display:block;white-space:normal;font-size:11px}
+#vtLibrary .vtl-table td:nth-child(4){min-width:138px}
+#vtLibrary .vt-cost-select{width:100%;flex:1 1 180px;text-overflow:ellipsis}
+#vtLibrary .vt-cost-manual{margin:6px 0 12px}
+#vtLibrary .vt-cost-manual summary{color:var(--vtmu);font-size:13px}
+#vtLibrary .vt-cost-chosen :is(.vtl-note,.vtl-warn,.vtl-plan){font-size:13px}
+
 </style>
 </head>
 <body>
@@ -528,7 +1148,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 169</span>
+    <span id="shellVer" title="작업실 화면 버전">판 170</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -554,7 +1174,7 @@
     <iframe id="pImport" role="tabpanel" aria-labelledby="sImport" title="수입현황" hidden allow="clipboard-write"></iframe>
     <iframe id="pWhsales" role="tabpanel" aria-labelledby="sWhsales" title="창고매출" hidden allow="clipboard-write"></iframe>
     <section id="pMessenger" role="tabpanel" tabindex="-1" aria-labelledby="tMessenger" hidden>
-      <aside class="wa-side">
+      <aside class="wa-side" id="vtSide">
         <div class="wa-toggle" role="group" aria-label="메신저 선택">
           <button id="waApp" type="button" aria-pressed="true">WhatsApp</button>
           <button id="waLine" type="button" aria-pressed="false">LINE</button>
@@ -638,9 +1258,10 @@
         </details>
         <div id="waRooms" aria-label="대화 목록"></div>
       </aside>
-      <div class="wa-main">
+      <div hidden tabindex="0" role="separator" aria-label="대화 목록 너비" aria-controls="vtSide" aria-orientation="vertical" title="드래그 또는 방향키로 너비 조절 · 두 번 클릭하면 기본 너비" class="vt-split" id="vtListSplit"></div><div hidden tabindex="0" role="separator" aria-label="자료실 너비" aria-controls="vtLibrary" aria-orientation="vertical" title="드래그 또는 방향키로 너비 조절 · 두 번 클릭하면 기본 너비" class="vt-split" id="vtRightSplit"></div><div class="wa-main">
         <header>
-          <div class="wa-title"><strong id="waRoom">왓츠앱</strong><small id="waStatus" role="status"></small></div>
+          <button id="vtListShow" type="button" aria-controls="vtSide">대화 목록</button><div class="wa-title"><strong id="waRoom">왓츠앱</strong><small id="waStatus" role="status"></small></div>
+          <button id="vtLayoutReset" title="목록과 자료실 너비를 기본값으로 복원" type="button">배치 초기화</button><button id="vtChooseColors" type="button" aria-haspopup="dialog" title="메신저 색감 선택">색감</button>
           <button id="waLibrary" type="button">자동 자료실</button>
           <div class="wa-toggle" role="group" aria-label="대화 전체 표시 언어">
             <button id="waOriginal" type="button" aria-pressed="false">원본</button>
@@ -669,36 +1290,62 @@
         <details id="waDraft" hidden>
           <summary>AI 대화 · 답장 작성</summary>
           <div class="wa-write">
-            <small>선택한 AI에게 질문하거나 문장을 다듬어 달라고 하세요. 직전 교정문을 일본어로 바꾸려면 ‘일’을 입력하고 AI 대화를 누르세요.</small>
+            
             <div id="waHistory" aria-label="이 방의 AI 대화" role="log"></div>
-            <label class="wa-tone">답장 말투
-              <select id="waTone" autocomplete="off">
+            <div class="wa-tone">
+              <span id="waToneCaption">답장 말투</span>
+              <select id="waTone" hidden aria-hidden="true" tabindex="-1" autocomplete="off">
                 <option value="standard">기본 비즈니스</option>
                 <option value="friendly">친근하게</option>
                 <option value="formal">격식 있게</option>
                 <option value="negotiate">협상·조건 조율</option>
                 <option value="firm">정중하고 단호하게</option>
               </select>
-            </label>
-            <textarea id="waInput" rows="3" maxlength="2000" autocomplete="off" spellcheck="false" placeholder="질문이나 답장 초안을 입력하세요. 최대 2,000자" aria-label="AI 질문 또는 한국어 답장 초안"></textarea>
+              <div class="wa-tone-picks" role="group" aria-labelledby="waToneCaption">
+                <button type="button" id="waToneStandard" data-tone="standard" aria-pressed="true">비즈니스</button>
+                <button type="button" id="waToneFriendly" data-tone="friendly" aria-pressed="false">친근하게</button>
+                <button type="button" id="waToneFormal" data-tone="formal" aria-pressed="false">격식 있게</button>
+                <button type="button" id="waToneNegotiate" data-tone="negotiate" aria-pressed="false">협상·조율</button>
+                <button type="button" id="waToneFirm" data-tone="firm" aria-pressed="false">정중하고 단호하게</button>
+              </div>
+            </div>
+            <textarea id="waInput" rows="2" maxlength="2000" autocomplete="off" spellcheck="false" placeholder="질문이나 답장 초안을 입력하세요. 최대 2,000자" aria-label="AI 질문 또는 한국어 답장 초안"></textarea>
             <div class="wa-actions">
               <button id="waChat" type="button">AI 대화</button>
               <button id="waTranslate" type="button">교정하고 일본어로 번역</button>
-              <button id="waToJa" type="button" title="직전 교정문을 일본어로 번역">일본어로</button>
+              <button id="waToJa" type="button" title="직전 교정문을 일본어로 번역">직전 교정문 번역</button>
             </div>
             <small id="waDraftState" role="status"></small>
             <div id="waOutput" hidden>
               <div id="waKoGroup"><small>교정한 한국어</small><div id="waKorean"></div></div>
               <div id="waJaGroup"><small>일본어</small><div id="waJapanese" lang="ja"></div></div>
               <div id="waWarning" class="wa-note"></div>
-              <div class="wa-actions">
-                <button id="waCopy" type="button" hidden>일본어 복사</button>
-                <button id="waSend" type="button" hidden>일본어 보내기</button>
-              </div>
-              <div id="waReceipt" role="status"></div>
             </div>
           </div>
+          <div id="waTransfer" role="group" aria-label="일본어 답장">
+            <div id="waTransferActions">
+              <button id="waCopy" type="button" disabled>일본어 복사</button>
+              <button id="waSend" type="button" disabled aria-describedby="waTransferHelp" aria-haspopup="dialog">일본어 전송</button>
+              <button id="waPrepare" type="button" hidden disabled aria-describedby="waTransferHelp" aria-haspopup="dialog">WhatsApp 전송 준비</button>
+            </div>
+            <small id="waTransferHelp" role="status"></small>
+            <div id="waReceipt" role="status"></div>
+            <a id="waWebLink" hidden href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">새 창이 열리지 않으면 WhatsApp 웹 열기</a>
+          </div>
         </details>
+        <dialog id="waPrepareCheck" aria-labelledby="waPrepareTitle">
+          <strong id="waPrepareTitle">WhatsApp 전송 준비</strong>
+          <div><small>받는 대화방</small><strong id="waPrepareTarget" dir="auto"></strong></div>
+          <div><small>한국어 뜻</small><div id="waPrepareKo" lang="ko"></div></div>
+          <div><small>복사할 일본어</small><div id="waPrepareJa" lang="ja"></div></div>
+          <div id="waPrepareNote" role="note"></div>
+          <p id="waPrepareHow">일본어만 복사하고 WhatsApp 웹을 엽니다. 자동으로 발송되지 않습니다. 받는 방과 상대를 확인하고 직접 붙여넣어 보내세요.</p>
+          <div id="waPrepareStatus" role="status"></div>
+          <div id="waPrepareActions">
+            <button id="waPrepareCancel" type="button" autofocus>취소</button>
+            <button id="waPrepareOpen" type="button">일본어 복사 후 WhatsApp 열기</button>
+          </div>
+        </dialog>
         <dialog id="waCheck" aria-labelledby="waCheckTitle">
           <strong id="waCheckTitle">실제 발송 확인</strong>
           <p id="waTarget"></p>
@@ -1172,6 +1819,14 @@
     window.addEventListener('pageshow',prVisible);
     (() => {
   'use strict';
+window.vtReportSkin=html=>{
+    const root=getComputedStyle(document.documentElement);
+    const c=['bg','pn','pr','on','tx','mu','bd','dg'].map(k=>root.getPropertyValue('--vt'+k).trim());
+    if(!c.every(v=>/^#[0-9a-f]{3,8}$/i.test(v)||v==='white'))return html;
+    const [bg,pn,pr,on,tx,mu,bd,dg]=c;
+    const css='@media screen{html,body,main,nav{background:'+bg+';color:'+tx+'}article,section,.guide,.body,.row,button,input,select{background:'+pn+';color:'+tx+';border-color:'+bd+'}header,header p,.summary,button[aria-pressed=true]{background:'+pr+';color:'+on+'}.meta,.sub,time,small{color:'+mu+'}.note,.warn{color:'+dg+'}a,h2,h3{color:'+pr+'}}';
+    return html.replace('</head>','<style>'+css+'</style></head>');
+  };
 const priceHistory = (quotes) => {
   // Only compare the original product name, original port, and exact room key.
   // Translation, list position, and proposed future rates never identify a prior quote.
@@ -1276,28 +1931,30 @@ const priceHistory = (quotes) => {
   function close(){if(cleanup)cleanup()}
   function open(context){
     close();
-    const dialog=E('dialog');dialog.id='vtLibrary';dialog.setAttribute('aria-label','자동 자료실');
+    const dialog=E('aside');dialog.setAttribute('open','');dialog.id='vtLibrary';dialog.setAttribute('aria-label','자동 자료실');
     const head=E('div','vtl-head'),intro=E('div'),sync=E('p','','체크한 대화의 자료를 불러오는 중입니다.');
     intro.append(E('h2','','자동 자료실'),sync);
-    head.append(intro,action('닫기',close));
+    const wide=action('넓게 보기',()=>window.vtDesk.wide());wide.id='vtLibWide';head.append(intro,wide,action('접기',()=>window.vtDesk.hide()));
     const pane=E('div','vtl-scroller'),tools=E('div','vtl-tools'),tabs=E('div','vtl-row vtl-tabs'),filters=E('div','vtl-row'),chips=E('div','vtl-row vtl-tags'),body=E('div','vtl-body');
     const service=select('메신저','',[['','모든 메신저'],['wa','WhatsApp'],['line','LINE']]);
     const scope=select('거래처','vtl-room',[['','모든 체크 방']]);
     const day=select('기간','',[['','모든 날짜']]);
     const role=select('보낸 사람','',[['','받은 글·보낸 글'],['other','받은 글'],['mine','보낸 글']]);
     const search=E('input','vtl-query');search.type='search';search.maxLength=140;search.autocomplete='off';search.placeholder='원문·번역·거래처 검색';search.setAttribute('aria-label',search.placeholder);
-    let mode='overview',kind='all',offset=0,serial=0,stop=false,ctrl=null,timer=null,delay=null,cache=null,rev='',calc=['','',''],chosen='',showSource='',init=true;
+    let mode=context.mode||'overview',kind=mode==='images'?'images':'all',offset=0,serial=0,stop=false,ctrl=null,timer=null,delay=null,cache=null,rev='',calc=['','',''],chosen='',showSource='',init=true;
     let wanted=context.id?context.channel+':'+context.id:'';
-    function reset(){wanted='';trend='all';detailId='';scope.value=service.value=day.value=role.value=search.value='';kind=mode==='images'?'images':'all';reload()}
+    function reset(){checkCosts=false;wanted='';trend='all';detailId='';scope.value=service.value=day.value=role.value=search.value='';kind=mode==='images'?'images':'all';reload()}
     filters.append(service,scope,day,role,search,action('초기화',reset));
-    tools.append(tabs,filters,chips);pane.append(tools,body);dialog.append(head,pane);document.body.append(dialog);
+    const filterToggle=action('검색·필터',()=>{filterToggle.setAttribute('aria-expanded',String(filterToggle.getAttribute('aria-expanded')!=='true'))},'vtl-filter-toggle');
+    filterToggle.setAttribute('aria-expanded','false');
+    tools.append(tabs,filterToggle,filters,chips);pane.append(tools,body);dialog.append(head,pane);document.getElementById('pMessenger').append(dialog);
     cleanup=()=>{
       cleanup=null;stop=true;serial++;clearTimeout(delay);clearInterval(timer);ctrl?.abort();cache=null;series=[];wholeProof={};expanded.clear();
-      if(dialog.open)dialog.close();dialog.remove();window.vtPhotos?.prune?.();
+      clearInterval(costTimer);costCtrl?.abort();costs=null;choices.clear();dialog.remove();window.vtPhotos?.prune?.();
     };
     dialog.oncancel=e=>{e.preventDefault();close()};
-    function reload(){offset=0;rev='';chosen=showSource='';expanded.clear();clearTimeout(delay);delay=null;load(false)}
-    function changePanel(p){if(p!=='prices'){trend='all';detailId=''}mode=p;kind=p==='images'?'images':'all';role.value='';if(mode==='people'){service.value=scope.value=day.value=search.value='';wanted=''}reload()}
+    function reload(){window.vtDesk?.setMode(mode);offset=0;rev='';chosen=showSource='';expanded.clear();clearTimeout(delay);delay=null;load(false)}
+    function changePanel(p){if(p!=='prices'){checkCosts=false;trend='all';detailId=''}mode=p;kind=p==='images'?'images':'all';role.value='';if(mode==='people'){service.value=scope.value=day.value=search.value='';wanted=''}reload()}
     const tabButtons=Object.entries(panels).map(([k,v])=>{const button=action(v,()=>changePanel(k));tabs.append(button);return [k,button]});
     for(const s of [scope,service,day,role])s.onchange=()=>{
       trend='all';detailId='';
@@ -1370,7 +2027,7 @@ const priceHistory = (quotes) => {
         const b=action('',fn,'vtl-stat');
         b.append(E('span','',name),E('strong','',n(value)));stats.append(b);
       }
-      body.append(stats);
+      body.append(stats);costHead(byKey,qs);
       const changes=E('section','vtl-panel'),recent=E('section','vtl-panel'),a=E('div','vtl-summary'),b=E('div','vtl-summary');
       a.append(E('h3','','단가 변동 · 엔/kg'),action('전체 단가표',()=>selectPrice('all')));
       changes.append(a,trends(qs));
@@ -1381,7 +2038,7 @@ const priceHistory = (quotes) => {
         if(q.delta!=null)line.append(E('span','vtl-'+q.trend,lineChange(q)));
         if(q.future!=null)line.append(E('span','vtl-plan',planChange(q)));
         if(q.conflict)line.append(E('span','vtl-warn','비교 기준 확인 필요'));
-        changes.append(line);
+        line.append(costText(q,byKey));changes.append(line);
       }
       if(!events.length)changes.append(E('p','vtl-empty',qs.length?'비교할 이전가 또는 예정가가 없습니다.':'조회한 자료에서 FOB 단가를 찾지 못했습니다.'));
       if(events.length>5)changes.append(action('변동 내역 더 보기',()=>selectPrice('all')));
@@ -1475,20 +2132,161 @@ const priceHistory = (quotes) => {
       body.append(E('div','vtl-summary','번역을 체크한 방만 표시합니다. 방을 누르면 해당 거래처의 자료를 볼 수 있습니다.'),wrap);
       if(!data.rooms.length)body.append(E('div','vtl-empty','번역을 체크한 대화방이 없습니다.'));
     }
+    // Keep estimates separate from the amounts actually paid on registered imports.
+    let checkCosts=false;
+    let costs=null,costBusy=false,costError='',costCtrl=null,costTimer=0,costStamp=0;
+    const choices=new Map();
+    const routes={TMK:'도마코마이',ISHIKARI:'이시카리',MOJ:'모지',HKT:'하카타',TYO:'도쿄',OSA:'오사카'};
+    const portName=r=>routes[String(r.pol).toUpperCase()]||r.pol||'항구 미등록';
+    const portAlias={'苫小牧':'도마코마이','石狩':'이시카리','博多':'하카타','東京':'도쿄','大阪':'오사카','門司':'모지'};
+    const nameKey=x=>String(x||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+    function mat(q){
+      const text=nameKey(q.label);
+      if(/北海道一般|一般北海道/.test(text))return 'hokkaido';
+      if(/北海道ハードオフ|ハードオフ北海道/.test(text))return 'hardoff-hokkaido';
+      if(/東北一般/.test(text))return 'gen-tohoku';
+      if(/ハードオフ博多/.test(text))return 'hardoff-hakata';
+      if(/沖縄ハードオフ/.test(text))return 'hardoff-okinawa';
+      if(/四国.*一般/.test(text))return 'shikoku';
+      if(/セカンドストリート/.test(text))return /関東/.test(text)?'2nd-kanto':/関西/.test(text)?'2nd-kansai':/中部/.test(text)?'2nd-chubu':'';
+      return '';
+    }
+    const eligible=x=>x.complete===true&&x.remit>0&&x.kg>0&&Number.isFinite(x.fees)&&x.fees>=0;
+    const won=x=>Number.isFinite(x)?n(Math.round(x))+'원':'—';
+    const shortRow=r=>[r.invoiceDate||'날짜 미상',r.supplier||'',portName(r)+' → '+(r.pod||'?'),n(r.kg)+'kg',r.qty?n(r.qty)+(r.received?'베일':r.unit||'개'):''].join(' · ');
+    const basisKey=q=>JSON.stringify([q.key,q.label,q.port]);
+    const rateChoice=()=>{
+      if(!costs)return null;
+      const {base,date,send,sendDate,today}=costs;
+      const all=[{v:send,day:sendDate,label:'송금'},{v:base,day:date,label:'매매기준'}].filter(x=>x.v>0&&x.day&&x.day<=today);
+      return all.sort((a,b)=>b.day.localeCompare(a.day))[0]||null;
+    };
+    function estimate(quote,kg,fx,fees,qty){
+      if(![quote,kg,fx].every(x=>Number.isFinite(x)&&x>0)||!Number.isFinite(fees)||fees<0)return null;
+      const goods=Math.round(quote*kg*fx/100),duty=Math.round(goods*.08),vat=Math.round((goods+goods*.08)*.1);
+      const total=goods+duty+vat+fees;
+      return Number.isSafeInteger(total)?{goods,duty,vat,fees,total,perKg:Math.round(total/kg),perUnit:qty>0?Math.round(total/qty):null}:null;
+    }
+    function forecastCost(q,byKey){
+      const rows=(costs?.records||[]).filter(eligible),hint=byKey.get(q.key)?.supplierHint;
+      const route=portAlias[q.port]||q.place,material=mat(q),pick=choices.get(basisKey(q));
+      let ref=rows.find(r=>r.id===pick),why='직접 선택',check=!!q.conflict;
+      if(!ref){
+        const candidates=rows.filter(r=>hint&&r.supplier===hint&&r.unit==='베일');
+        const near=candidates.filter(r=>portName(r)===route),same=near.filter(r=>material&&material===r.materialId);
+        const latest=(a,b)=>String(b.invoiceDate||'').localeCompare(String(a.invoiceDate||''));
+        ref=(same.length?same:near).sort(latest)[0];
+        if(ref){
+          why=same.length?'같은 업체·항구·원료의 최근 건':'같은 업체·항구의 최근 건';
+          if(!same.length||/[ABＡＢ](?:$|[^A-Za-z])/.test(q.label)){why+=' · 등급/품목 확인';check=true}
+        }else{
+          ref=candidates.sort((a,b)=>b.fees/b.kg-a.fees/a.kg||latest(a,b))[0];
+          why=ref?'다른 항구 · 같은 업체의 kg당 부대비 최고 건':'비교할 수입 건 선택';
+          check=true;
+        }
+      }
+      const fx=rateChoice(),calc=amount=>ref&&fx?estimate(amount,ref.kg,fx.v,ref.fees,ref.qty):null;
+      return {ref,why,check,fx,now:calc(q.current),future:calc(q.future),previous:calc(q.prev)};
+    }
+    function costText(v,byKey){
+      const x=forecastCost(v,byKey);
+      const line=E('div','vt-cost-line');
+      if(!costs){line.textContent=costBusy?'원가 조회 중':'원가 조회 대기';return line}
+      if(!x.now){line.textContent=x.ref?'환율 확인 필요':'기준 건 선택 필요';return line}
+      line.append(E('b','',(x.check?'참고 ':'예상 ')+won(x.now.perKg)+'/kg'));
+      if(x.future)line.append(E('div','vtl-plan','예정가 기준 '+won(x.future.perKg)+'/kg'));
+      if(x.check)line.append(E('small','vtl-warn',x.why));
+      return line;
+    }
+    function costHead(byKey,qs){
+      const panel=E('section','vt-cost-head'),row=E('div','vtl-row'),f=rateChoice();
+      const hdr=E('b','',f?('100엔 = '+n(f.v)+'원 · '+f.label):costBusy?'환율·수입 원가 확인 중…':'환율 확인 필요');
+      const refresh=action('새로고침',()=>getCost(true));refresh.disabled=costBusy;
+      row.append(hdr,refresh);panel.append(row);
+      if(costs){
+        const alt=f?.label==='송금'&&costs.base?' · 매매기준 '+n(costs.base)+'원 ('+costs.date+')':'';
+        if(f)panel.append(E('div',f.day===costs.today?'vtl-note':'vtl-warn',(f.day===costs.today?'오늘 ':'최근 고시 · 오늘 시세 없음 ')+f.day+(f.day===costs.date&&costs.time?' '+costs.time:'')+' · 하나은행 / 네이버'+alt));
+        if(costs.sendDate&&costs.sendDate!==f?.day)panel.append(E('div','vtl-note','송금 '+n(costs.send)+'원 · '+costs.sendDate+' 고시'));
+        const regs=costs.records,ok=regs.filter(eligible),count=qs.filter(q=>{const x=forecastCost(q,byKey);return x.check||!x.now}).length;
+        if(count||checkCosts){
+          const btn=action(checkCosts?'모든 원가 보기':'확인 필요 '+n(count)+'건 보기',()=>{checkCosts=!checkCosts;if(mode!=='prices'){trend='all';changePanel('prices')}else paint(cache)});
+          btn.setAttribute('aria-pressed',String(checkCosts));row.append(btn)
+        }
+        const details=E('details','vt-cost-records');
+        details.append(E('summary','','수입현황 '+n(regs.length)+'건 · 확정 '+n(ok.length)+'건'));
+        details.append(E('div','vtl-note','부가세 포함 · 원본 장부는 바뀌지 않습니다. 실제 입고 수량이 있으면 서류 수량보다 우선합니다.'));
+        for(const r of [...regs].reverse()){
+          const el=E('div','vt-cost-past'),base=r.complete?r.spent:r.estSpent;
+          el.append(E('div','',shortRow(r)),E('b','',r.complete?'실제 '+won(base)+' · '+won(base/r.kg)+'/kg'+(r.qty?' · '+won(base/r.qty)+'/'+(r.received?'베일':r.unit):''):'미정산 · 현재 지출 '+won(r.spent)+' · 비교 제외'));
+          details.append(el)
+        }
+        panel.append(details,E('div','vtl-note',(costs.sync==='live'?'수입현황 확인 ':costs.sync==='offline'?'동기화 실패 · PC 저장본 ':'PC 저장본 ')+(costs.asOf||'없음')+(costs.sync==='saved'?' · 웹 메신저에서 자료 갱신':'')));
+      }
+      if(costError)panel.append(E('p','vtl-warn',costError));
+      body.append(panel);
+    }
+    function costDetail(host,q,byKey,redraw){
+      host.replaceChildren();
+      const x=forecastCost(q,byKey),r=x.ref,c=x.now;
+      host.append(E('b','',q.title+' · '+q.place+'  '+n(q.current)+'엔/kg'));
+      const selectRef=select('비교할 수입 건','vt-cost-select',[['','자동 선택'],...(costs?.records||[]).filter(eligible).reverse().map(v=>[v.id,shortRow(v)])]);
+      selectRef.value=choices.get(basisKey(q))||'';selectRef.onchange=()=>{choices.set(basisKey(q),selectRef.value);redraw()};
+      const refLine=E('label','vtl-row','비교 기준');refLine.append(selectRef);
+      if(c){
+        const each=r.received?'베일':r.unit||'개';
+        const cards=E('div','vt-cost-cards');
+        for(const [title,value] of [['예상 원가 / kg',c.perKg],['1'+each+'당',c.perUnit],['전체 예상',c.total]]){
+          const item=E('div');item.append(E('small','',title),E('strong','',won(value)));cards.append(item)
+        }
+        host.append(cards);
+        if(x.previous)host.append(E('div','vtl-note','직전 단가 기준 '+won(x.previous.perKg)+'/kg → '+won(c.perKg)+'/kg ('+signed(c.perKg-x.previous.perKg,0)+'원)'));
+        if(x.future)host.append(E('div','vtl-plan','예정 '+n(q.future)+'엔 적용 시 '+won(x.future.perKg)+'/kg · 총 '+won(x.future.total)));
+        const sum=E('details');
+        sum.append(E('summary','','계산 근거 · 부가세 포함'),E('div','vtl-note','물품대 '+won(c.goods)+' + 예상 관세 '+won(c.duty)+' + 예상 수입 부가세 '+won(c.vat)+' + 등록 부대비 '+won(c.fees)),
+          E('div','vtl-note','수입관리 추정식으로 물품대의 8%와 관세 포함액의 10%를 각각 계산합니다. 기존 지출에서 송금액·관세·수입 부가세를 뺀 부대비를 같은 중량에 적용합니다.'),
+          E('div','vtl-note','등록 당시 실제 원가 '+won(r.spent)+' · '+won(r.spent/r.kg)+'/kg · '+(r.received?'실입고 수량':'서류 수량')+' 기준'));
+        host.append(sum)
+      }
+      if(q.conflict)host.append(E('div','vtl-warn','원문과 직전 가격 대조 필요'));
+      if(costs)host.append(E('div',x.check?'vtl-warn':'vtl-note',x.why+(r?' · '+shortRow(r):'')),refLine);
+      if(!c)host.append(E('div','vtl-note',costBusy?'등록 원가 확인 중…':'기준 건과 적용 환율을 확인하세요. 아래에서 직접 계산할 수도 있습니다.'));
+    }
+    function costCSV(q,byKey){
+      const x=forecastCost(q,byKey);
+      return [x.fx?.day,x.fx?.v,x.fx?.label,x.ref?shortRow(x.ref):'',x.why,x.ref?.fees,x.now?.perKg,x.now?.perUnit,x.now?.total,x.future?.perKg,x.check?'확인 필요':''];
+    }
+    async function getCost(force=false){
+      if(stop||!context.active()||costBusy||!cache?.costsAvailable)return;
+      const controller=costCtrl=new AbortController();costBusy=true;
+      try{
+        const response=await context.request('costs',{force},controller,42000);
+        if(stop||!response||!Array.isArray(response.records)||!context.active())return;
+        costs=response;costError='';costStamp=Date.now()
+      }catch{costError='수입 원가 조회 실패 · 연결을 확인하고 새로고침하세요.'}
+      finally{
+        costBusy=false;costCtrl=null;
+        if(!stop&&context.active()&&cache&&!ctrl&&!delay&&['prices','overview'].includes(mode)){
+          const top=pane.scrollTop;
+          if(!body.contains(document.activeElement)||force){paint(cache);pane.scrollTop=top}
+          else body.addEventListener('focusout',()=>{if(!stop&&cache&&context.active()&&['prices','overview'].includes(mode))setTimeout(()=>{if(!stop&&cache&&!body.contains(document.activeElement))paint(cache)},0)},{once:true});
+        }
+      }
+    }
+
     function csv(items,byKey){
-      const lines=[['견적일','시각','거래처','품목','원문 품목','FOB 항구','비교 기준','직전 견적일','직전 엔/kg','비교가 엔/kg','견적 당시 엔/kg','변동','차액 엔/kg','변동률(%)','예정 엔/kg','예정 차액 엔/kg','예정 변동률(%)','대조 필요','원문 사진 없음 표시']];
-      for(const q of items)lines.push([q.day,q.time,roomName(byKey.get(q.key)),q.title,q.label,q.place,sourceOf(q),q.prevQuote?.day,q.prevQuote?.current,q.prev,q.current,trendName[q.trend],q.delta,q.pct==null?null:Number(q.pct.toFixed(2)),q.future,q.planDelta,q.planPct==null?null:Number(q.planPct.toFixed(2)),q.conflict?'원문 확인':'',q.noPhoto?'사진 없음':'']);
+      const lines=[['견적일','시각','거래처','품목','원문 품목','FOB 항구','비교 기준','직전 견적일','직전 엔/kg','비교가 엔/kg','견적 당시 엔/kg','변동','차액 엔/kg','변동률(%)','예정 엔/kg','예정 차액 엔/kg','예정 변동률(%)','대조 필요','원문 사진 없음 표시','환율 기준일','100엔당 원','환율 종류','수입 기준 건','비교 방식','부대비 원','예상 원/kg','예상 원/단위','예상 원가 합계','예정가 적용 원/kg','원가 확인']];
+      for(const q of items)lines.push([q.day,q.time,roomName(byKey.get(q.key)),q.title,q.label,q.place,sourceOf(q),q.prevQuote?.day,q.prevQuote?.current,q.prev,q.current,trendName[q.trend],q.delta,q.pct==null?null:Number(q.pct.toFixed(2)),q.future,q.planDelta,q.planPct==null?null:Number(q.planPct.toFixed(2)),q.conflict?'원문 확인':'',q.noPhoto?'사진 없음':'',...costCSV(q,byKey)]);
       const field=value=>{let s=String(value??'').replace(/[\r\n\t]/g,' ');if(typeof value!=='number'&&/^\s*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
       const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(row=>row.map(field).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
       const a=E('a');a.href=url;a.download='FOB_단가표_'+new Date().toLocaleDateString('sv-SE')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);
     }
     function prices(data,byKey){
-      const qs=data.quotes.filter(v=>bucket(v,trend)),bar=E('div','vtl-summary');
-      body.append(trends(data.quotes));
+      const filtered=data.quotes.filter(v=>bucket(v,trend)),qs=checkCosts&&costs?filtered.filter(q=>{const x=forecastCost(q,byKey);return x.check||!x.now}):filtered,bar=E('div','vtl-summary');
+      costHead(byKey,filtered);body.append(trends(data.quotes));
       bar.append(E('h3','','받은 견적 '+n(qs.length)+'건 · 엔/kg'),E('span','vtl-note','같은 방·품목 원문·FOB 항구만 비교합니다. 예정가는 별도입니다.'));
       if(qs.length)bar.append(action('단가표 CSV 저장',e=>{if(e.isTrusted)csv(qs,byKey)}));
       body.append(bar);
-      if(!qs.length&&data.quotes.length){body.append(E('div','vtl-empty','이 분류에 해당하는 견적이 없습니다. 전체 견적을 선택해 보세요.'));return}
+      if(!qs.length&&data.quotes.length){body.append(E('div','vtl-empty',checkCosts?'확인이 필요한 견적이 없습니다. 모든 원가 보기를 눌러 주세요.':'이 분류에 해당하는 견적이 없습니다. 전체 견적을 선택해 보세요.'));return}
       if(!qs.length){body.append(E('div','vtl-empty','품목과 FOB 항구, 엔/kg 단가가 분명한 수신 견적이 없습니다. 다른 가격 협의는 통합 내역의 단가·금액에서 확인하세요.'));return}
       const historyHost=E('div','vtl-historyhost');body.append(historyHost);
       const showHistory=v=>{detailId=identity(v);historyHost.replaceChildren(historyPanel(data,v,byKey))};
@@ -1505,8 +2303,11 @@ const priceHistory = (quotes) => {
         const l=E('label','',v),input=E('input');input.type='number';input.min='0';input.step='any';input.placeholder=i===2?'0':'직접 입력';input.value=calc[i];input.oninput=()=>{calc[i]=input.value;run()};l.append(input);calculator.append(l)
       });
       calculator.append(summary);run();
-      const indicate=()=>{selected.textContent='원가 계산 · '+q.title+' / '+q.place+' / '+n(q.current)+'엔/kg';run()};
-      indicate();body.append(selected,calculator,E('p','vtl-note','견적 당시 단가로 계산합니다. 직접 입력한 추가비 외의 세금과 비용은 포함되지 않습니다.'));
+      const manual=E('details','vt-cost-manual');
+      manual.append(E('summary','','직접 계산 · 물품대와 추가비'),calculator,E('p','vtl-note','직접 넣은 추가비만 반영합니다. 자동 원가와 원본 장부는 바뀌지 않습니다.'));
+      selected.className='vt-cost-chosen';
+      const indicate=()=>{costDetail(selected,q,byKey,()=>{const top=pane.scrollTop;paint(data);pane.scrollTop=top});run()};
+      indicate();body.append(selected,manual);
       const wrap=E('div','vtl-table'),table=E('table'),tr=E('tr');
       for(const s of ['견적일 · 거래처','품목 / FOB 항구','이전','견적 당시','변동 · 엔/kg','예정 · 엔/kg','확인'])tr.append(E('th','',s));
       const top=E('thead');top.append(tr);table.append(top);
@@ -1523,7 +2324,7 @@ const priceHistory = (quotes) => {
         const row=E('tr'),d=E('td','',v.day||'날짜 미상'),p=E('td','',v.title),a=E('td'),tools=E('td');
         d.append(E('div','vtl-note',roomName(byKey.get(v.key))));
         p.append(E('div','vtl-note',v.place+(v.noPhoto?' · 원문에 사진 없음 표시':'')));
-        a.append(E('strong','',n(v.current)));
+        a.append(E('strong','',n(v.current)+'엔'),costText(v,byKey));
         const change=E('td','vtl-'+v.trend, v.delta==null?'—':trendName[v.trend]+' '+diff(v.delta,v.pct));
         change.append(E('div','vtl-note',sourceOf(v)));
         if(v.conflict)change.append(E('div','vtl-warn','비교 확인'));
@@ -1539,12 +2340,13 @@ const priceHistory = (quotes) => {
     function paint(data){
       const byKey=new Map(data.rooms.map(x=>[x.key,x]));
       if(scope.value&&!byKey.has(scope.value)){scope.value='';day.value='';reload();return}
-      if(init){init=false;if(wanted&&byKey.has(wanted)&&byKey.get(wanted).count>0){
+      if(init){init=false;if(wanted&&byKey.has(wanted)&&mode!=="people"){
         options(scope,[['','모든 체크 방'],[wanted,roomName(byKey.get(wanted))]]);scope.value=wanted;wanted='';reload();return
       }}
       options(scope,[['','모든 체크 방'],...data.rooms.filter(r=>!service.value||service.value===r.channel).map(r=>[r.key,roomName(r)])]);
       options(day,[['','모든 날짜'],...[...new Set(data.days.map(x=>x.slice(0,7)))].map(x=>[x,x+' 전체']),...data.days.map(x=>[x,x])]);
-      role.hidden=mode!=='messages';filters.hidden=mode==='people';chips.hidden=mode!=='messages';
+      role.hidden=mode!=='messages';filterToggle.hidden=filters.hidden=mode==='people';
+      filterToggle.textContent=(scope.value&&byKey.has(scope.value)?byKey.get(scope.value).name:service.value?label(service.value):'체크한 모든 방')+(day.value?' · '+day.value:'')+(search.value?' · 검색 중':'')+'  ·  검색·필터';chips.hidden=mode!=='messages';
       sync.textContent='체크한 방 '+data.rooms.length+'개 · '+(data.persisted?'이 PC에 암호화 저장':'저장 상태 확인 필요')+' · '+data.at+' 정리';
       for(const [key,b] of tabButtons){b.setAttribute('aria-pressed',String(key===mode));b.textContent=panels[key]+(key==='prices'?' '+n(data.nquotes):key==='images'?' '+n(data.counts.images):'')}
       chips.replaceChildren();
@@ -1586,12 +2388,21 @@ const priceHistory = (quotes) => {
           });
           data.quotes=shown;
         }else{series=[];wholeProof={}}
-        cache=data;rev=data.rev;paint(data);
+        cache=data;rev=data.rev;
+        if(summary&&!costs){
+          if(!data.costsAvailable)costError='원가를 보려면 PC 도우미를 새 버전으로 다시 열어 주세요.';
+          else if(!costBusy)getCost();
+        }
+        paint(data);
       }catch(e){
         if(!stop&&stamp===serial){rev='';sync.textContent='PC 도우미 연결을 다시 확인합니다.';body.replaceChildren(E('p','vtl-empty','자동 자료실은 PC 도우미 1.3부터 사용 가능합니다.'));window.vtPhotos?.prune?.()}
       }finally{if(stamp===serial)ctrl=null}
     }
-    dialog.showModal();load(false);timer=setInterval(()=>load(true),3500);
+    if(wanted&&mode!=='people'){
+      options(scope,[[wanted,'현재 대화방']]);scope.value=wanted;init=false;
+    }
+    load(false);timer=setInterval(()=>load(true),3500);
+    costTimer=setInterval(()=>{if(['prices','overview'].includes(mode)&&Date.now()-costStamp>600000)getCost()},60000);
   }
   window.vtLibrary={open,close};
 })();
@@ -1761,6 +2572,91 @@ const priceHistory = (quotes) => {
     } else queueMicrotask(() => enqueue(button));
   }
   window.vtPhotos = {attach,clear};
+})();
+    (() => {
+ const $=id=>document.getElementById(id),box=$('pMessenger'),list=$('vtListSplit'),right=$('vtRightSplit'),leftBtn=$('vtListShow'),libBtn=$('waLibrary');
+ const key='vtMessengerDesk.v1',clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+ let pref={};try{pref=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ if(typeof pref!=='object'||Array.isArray(pref))pref={};
+ const persist=()=>{try{localStorage.setItem(key,JSON.stringify(pref))}catch{}};
+ let context=null,scopeKey='',wide=false,mobileOpen=false,mode='overview',forcedList=false,forcedLibrary=false;
+ const room=()=>context.channel+':'+context.id;
+ const requested=()=>forcedLibrary||(box.clientWidth<740?mobileOpen:pref.show!==false);
+ function draw(){
+  const w=box.clientWidth;if(!w)return;
+  const small=w<740,show=requested()&&!!$('vtLibrary'),compact=w<985;
+  const leftOn=!small&&(forcedList||(pref.list!==false&&!compact)||(!show&&pref.list!==false));
+  const side=leftOn&&(!show||w>=935),only=show&&small;
+  const minL=228,minR=293,minMain=354;
+  const maxL=w-minMain-10-(show?minR+10:0);
+  const L=side?clamp(Math.round(w*(pref.left||Math.min(.218,325/w))),minL,maxL):0;
+  const maxR=w-(side?L+10:0)-minMain-10;
+  const R=show&&!only?clamp(Math.round(w*(wide?0.93:pref.right||.39)),minR,maxR):0;
+  box.dataset.vtList=String(small?!only&&pref.mobileList!==false:side);box.dataset.vtOnly=String(only);box.dataset.vtRight=String(show);
+  box.style.setProperty('--ls',L+'px');box.style.setProperty('--rs',R+'px');
+  box.style.setProperty('--lh',side?'10px':'0px');box.style.setProperty('--rh',R?'10px':'0px');
+  list.hidden=!side;right.hidden=!R;
+  for(const [bar,val,min,max] of [[list,L,minL,Math.max(minL,w-minMain-10-(show?R+10:0))],[right,R,minR,maxR]]){
+    for(const [k,v] of Object.entries({min,max,now:val}))bar.setAttribute('aria-value'+k,String(v));
+    bar.setAttribute('aria-valuetext',val+' 픽셀');
+  }
+  const visible=box.dataset.vtList==='true';
+  leftBtn.setAttribute('aria-expanded',String(visible));leftBtn.textContent=visible?'목록 접기':'대화 목록';
+  libBtn.setAttribute('aria-expanded',String(show));libBtn.textContent=show?'자료실 접기':'자동 자료실';
+  const expand=$('vtLibWide');if(expand){expand.hidden=small;expand.textContent=wide?'원래 너비':'넓게 보기';expand.setAttribute('aria-pressed',String(wide))}
+ }
+ function refresh(){
+  if(!context||!context.active()){draw();return}
+  if(!requested()) {if($('vtLibrary'))window.vtLibrary.close();scopeKey=''}
+  else if(window.vtLibrary&&(!$('vtLibrary')||room()!==scopeKey)){
+    scopeKey=room();window.vtLibrary.open({...context,mode})
+  }
+  draw()
+ }
+ function hide(){if(box.clientWidth<740)mobileOpen=false;else pref.show=false;forcedLibrary=wide=false;persist();refresh()}
+ function open(){if(box.clientWidth<740)mobileOpen=true;else pref.show=true;forcedList=false;persist();refresh()}
+ function listToggle(){
+  const next=box.dataset.vtList!=='true';
+  if(box.clientWidth<740)pref.mobileList=next;
+  else{
+   pref.list=next;forcedList=next;
+   if(next&&box.clientWidth<935){pref.show=false;forcedLibrary=false}
+  }
+  persist();refresh()
+ }
+ function reset(){pref={};wide=forcedList=forcedLibrary=mobileOpen=false;persist();refresh()}
+ leftBtn.onclick=listToggle;$('vtLayoutReset').onclick=reset;
+ function change(bar,px){
+   const val=clamp(px,+bar.getAttribute('aria-valuemin'),+bar.getAttribute('aria-valuemax'));
+   if(bar===list)pref.left=val/box.clientWidth;
+   else {wide=false;pref.right=val/box.clientWidth}
+   draw()
+ }
+ for(const bar of [list,right]){
+   let dragging=null;
+   bar.onpointerdown=e=>{
+     if(e.button!==0||!e.isPrimary)return;
+     e.preventDefault();bar.focus();bar.setPointerCapture(e.pointerId);
+     dragging={x:e.clientX,n:+bar.getAttribute('aria-valuenow'),id:e.pointerId};box.classList.add('vt-drag');
+   };
+   bar.onpointermove=e=>{if(dragging&&dragging.id===e.pointerId)change(bar,dragging.n+(bar===list?1:-1)*(e.clientX-dragging.x))};
+   bar.onlostpointercapture=()=>{dragging=null;box.classList.remove('vt-drag');persist()};
+   bar.onkeydown=e=>{
+     if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+     e.preventDefault();const step=(e.shiftKey?48:16)*(bar===list?1:-1);
+     change(bar,e.key==='Home'?0:e.key==='End'?box.clientWidth:+bar.getAttribute('aria-valuenow')+(e.key==='ArrowLeft'?-step:step));persist();
+   };
+   bar.ondblclick=()=>{if(bar===list)delete pref.left;else{delete pref.right;wide=false}persist();draw()};
+ }
+ window.vtDesk={
+  attach(c){context=c;refresh()},
+  cancel(){context=null;scopeKey='';window.vtLibrary?.close();draw()},
+  toggle(c){context=c;if($('vtLibrary'))hide();else open()},
+  launch(c){context=c;forcedLibrary=true;refresh()},
+  hide,wide(){wide=!wide;draw()},setMode(value){mode=value},
+  showList(){if(box.clientWidth<740)pref.mobileList=true;else{pref.list=true;forcedList=true;if(box.clientWidth<935){pref.show=false;forcedLibrary=false}}refresh()}
+ };
+ new ResizeObserver(refresh).observe(box);draw();
 })();
     var waPanel = (function () {
       'use strict';
@@ -1937,7 +2833,7 @@ const priceHistory = (quotes) => {
       function openSettings(){
         wantSettings=true;
         if(!active()||!pass('owner'))return;
-        wantSettings=false;accountBox.open=true;watchConnections();
+        window.vtDesk?.showList();wantSettings=false;accountBox.open=true;watchConnections();
         byId('waAccountTitle').focus?.();
         byId('waAccountTitle').scrollIntoView?.({block:'nearest'});
       }
@@ -1968,7 +2864,7 @@ const priceHistory = (quotes) => {
           const data=await request('report',{id},c,100000);
           if(c!==preparing||!sameReport())return;
           if(typeof data?.html!=='string'||!data.html.trim())throw Error('report');
-          reportURL=URL.createObjectURL(new Blob([data.html],{type:'text/html;charset=utf-8'}));
+          reportURL=URL.createObjectURL(new Blob([window.vtReportSkin?window.vtReportSkin(data.html):data.html],{type:'text/html;charset=utf-8'}));
           reportFile.href=reportURL;reportFile.hidden=false;
           reportNote.textContent='저장할 준비가 됐습니다.';
         }catch(e){
@@ -1985,12 +2881,98 @@ const priceHistory = (quotes) => {
         copy=byId('waCopy'), send=byId('waSend'), checkSend=byId('waCheck'),
         confirmSend=byId('waConfirm'), receipt=byId('waReceipt');
       let turns=[], corrected='', offer=null, sending=false, providerName='';
+      const prepare=byId('waPrepare'), prepareCheck=byId('waPrepareCheck'),
+        prepareOpen=byId('waPrepareOpen'), transferHelp=byId('waTransferHelp'),
+        webLink=byId('waWebLink'), prepareStatus=byId('waPrepareStatus');
+      let transferText=null, checkingTransfer=null, pendingTransfer=null;
+      function validTranslation(d){
+        return !!d && d===transferText && allowed() && !writing && !sending && !output.hidden &&
+          d.t===ticket && d.id===id && d.channel===channel && d.name===current()?.name &&
+          d.input===input.value && d.tone===tone.value &&
+          d.ja===byId('waJapanese').textContent && d.ko===byId('waKorean').textContent &&
+          d.note===byId('waWarning').textContent && !byId('waJaGroup').hidden &&
+          /[\u3041-\u3096\u30a1-\u30fa\u3400-\u9fff\uff66-\uff9d]/.test(d.ja) &&
+          !/[가-힣\u1100-\u11ff\u3130-\u318f\x00-\x08\x0b\x0c\x0e-\x1f\u202a-\u202e\u2066-\u2069]/.test(d.ja);
+      }
+      function canPrepare(d){
+        return channel==='wa' && validTranslation(d) && !!d.ko && !byId('waKoGroup').hidden;
+      }
+      function syncTransfer(){
+        const wa=channel==='wa', ok=validTranslation(transferText);
+        copy.hidden=false;
+        copy.disabled=!ok||!!pendingTransfer;
+        prepare.hidden=!wa;
+        send.hidden=wa;
+        prepare.disabled=!canPrepare(transferText)||!!pendingTransfer;
+        send.disabled=wa||!canSend();
+        let help='';
+        if(sending)help='전송 결과를 확인하고 있습니다.';
+        else if(writing)help='답장을 작성하고 있습니다.';
+        else if(pendingTransfer)help='일본어를 복사하고 있습니다.';
+        else if(!transferText)help='한국어와 일본어 답장이 준비되면 사용할 수 있습니다.';
+        else if(!ok)help='일본어 문장을 확인하고 다시 번역해 주세요.';
+        else if(!transferText.ko)help='한국어 뜻이 필요합니다. 다시 번역해 주세요.';
+        else if(wa)help='WhatsApp에서 받는 방을 확인한 뒤 직접 붙여넣어 보내세요.';
+        else if(send.disabled)help=receipt.textContent?'':'전송 승인이 없습니다. LINE 연결과 받는 방을 확인한 뒤 다시 번역해 주세요.';
+        else help='받는 대화방과 보낼 문장을 확인한 뒤 전송합니다.';
+        transferHelp.textContent=help;
+      }
+      function dismissTransfer(){
+        checkingTransfer=pendingTransfer=null;
+        if(prepareCheck.open)prepareCheck.close();
+        for(const part of ['Target','Ko','Ja','Note','Status'])byId('waPrepare'+part).textContent='';
+        prepareOpen.disabled=true;
+      }
+      function checkTransfer(d){
+        return prepareCheck.open && checkingTransfer===d && canPrepare(d) &&
+          byId('waPrepareTarget').textContent===d.name && byId('waPrepareKo').textContent===d.ko &&
+          byId('waPrepareJa').textContent===d.ja && byId('waPrepareNote').textContent===d.note;
+      }
+      prepare.onclick=event=>{
+        const d=transferText;
+        if(!event?.isTrusted||prepare.disabled||!canPrepare(d)||checkSend.open||prepareCheck.open)return;
+        checkingTransfer=d;
+        byId('waPrepareTarget').textContent=d.name;
+        byId('waPrepareKo').textContent=d.ko;
+        byId('waPrepareJa').textContent=d.ja;
+        byId('waPrepareNote').textContent=d.note;
+        prepareOpen.disabled=false;
+        prepareCheck.showModal();
+      };
+      byId('waPrepareCancel').onclick=()=>{dismissTransfer();syncTransfer();};
+      prepareCheck.oncancel=e=>{e.preventDefault();dismissTransfer();syncTransfer();};
+      prepareOpen.onclick=async event=>{
+        const d=checkingTransfer;
+        if(!event?.isTrusted||!d||prepareOpen.disabled||pendingTransfer||!checkTransfer(d))return;
+        const attempt=pendingTransfer={};
+        prepareOpen.disabled=true;
+        webLink.hidden=true;
+        prepareStatus.textContent='일본어를 복사하고 있습니다.';
+        syncTransfer();
+        try {
+          await navigator.clipboard.writeText(d.ja);
+        } catch {
+          if(pendingTransfer===attempt){
+            pendingTransfer=null;
+            prepareStatus.textContent='복사 권한을 확인해 주세요. WhatsApp은 열지 않았습니다.';
+            prepareOpen.disabled=false;
+            syncTransfer();
+          }
+          return;
+        }
+        if(pendingTransfer!==attempt)return;
+        if(!checkTransfer(d)){dismissTransfer();syncTransfer();return;}
+        dismissTransfer();
+        receipt.textContent='일본어를 복사했습니다. WhatsApp에서 받는 방을 확인한 뒤 직접 붙여넣어 보내세요.';
+        webLink.hidden=false;
+        syncTransfer();
+        try{window.open('https://web.whatsapp.com/','_blank','noopener,noreferrer');}catch{}
+      };
       function buttons(){
-        input.readOnly=tone.disabled=sending;
+        input.readOnly=tone.disabled=sending;syncTone();
         chat.disabled=translate.disabled=!!writing||sending||!input.value.trim();
         toJa.disabled=!!writing||sending||!corrected;
-        copy.disabled=sending;
-        send.disabled=sending||!offer;
+        syncTransfer();
       }
       function dismiss(){
         if(checkSend.open)checkSend.close();
@@ -2231,13 +3213,38 @@ const priceHistory = (quotes) => {
         ticket++;
         if(writing)writing.abort();
         writing=null; output.hidden=true; draftState.textContent='';
-        dismiss();offer=null;copy.hidden=send.hidden=true;receipt.textContent='';
+        dismiss();dismissTransfer();transferText=offer=null;webLink.hidden=true;receipt.textContent='';
         byId('waKorean').textContent=byId('waJapanese').textContent=byId('waWarning').textContent='';
         if(whole){draft.open=false;draft.hidden=true;input.value='';turns=[];corrected='';drawHistory();}
         buttons();
       }
       const both=byId('waBoth'), dayFilter=byId('waDay'), tone=byId('waTone'),
         progress=byId('waProgress'), counts=byId('waCounts'), unseenButton=byId('waUnseen');
+      // Session-only presentation choice. Never cache a draft or send ticket here.
+      const roomTones=new Map();
+      const toneChoices=new Map([
+        ['standard',byId('waToneStandard')],
+        ['friendly',byId('waToneFriendly')],
+        ['formal',byId('waToneFormal')],
+        ['negotiate',byId('waToneNegotiate')],
+        ['firm',byId('waToneFirm')]
+      ]);
+      const toneKey=()=>channel+':'+id;
+      function syncTone(){
+        if(!toneChoices.has(tone.value))tone.value='standard';
+        for(const [code,control] of toneChoices){
+          control.setAttribute('aria-pressed',String(code===tone.value));
+          control.disabled=!!sending;
+        }
+      }
+      for(const [code,control] of toneChoices){
+        control.onclick=()=>{
+          if(sending||!allowed()||code===tone.value)return;
+          tone.value=code;
+          tone.onchange();
+        };
+      }
+      syncTone();
       let unseen=new Set(),undatedCount=0;
       const lastSaved=byId('waLastSaved'),undated=byId('waUndated');
       function dateButton(){
@@ -2262,15 +3269,16 @@ const priceHistory = (quotes) => {
           return clockMinutes(a)-clockMinutes(b)||(a.timestamp||0)-(b.timestamp||0);
         });
       }
+      let launchRight=false;
+      const deskContext=()=>({channel,id:allowed()?id:'',request,active});
       byId('waLibrary').onclick=()=>{
         if(!active()||!pass('owner'))return;
-        if(!window.vtLibrary?.open){status.textContent='자동 자료실을 불러오지 못했습니다. 새로고침해 주세요.';return;}
-        window.vtLibrary.open({channel,id,request,active});
+        window.vtDesk?.toggle(deskContext());
       };
       function clearReading(){
         window.vtPhotos?.clear();
         unseen.clear();unseenButton.hidden=true;unseenButton.textContent='';
-        counts.textContent='';lastSaved.textContent='';undatedCount=0;dateButton();progress.hidden=true;tone.value='standard';
+        counts.textContent='';lastSaved.textContent='';undatedCount=0;dateButton();progress.hidden=true;tone.value='standard';syncTone();
         dayFilter.replaceChildren(option('','모든 날짜'));dayFilter.value='';
       }
       function updateRows(next,same){
@@ -2324,6 +3332,7 @@ const priceHistory = (quotes) => {
         unseen.clear();unseenButton.hidden=true;unseenButton.textContent='';drawLog(true);
       };
       function clearChat(){
+        window.vtDesk?.cancel();
         clearReading();
         clearReport();
         clearDraft(true); rows=[]; ready=false; source='ko'; rev='';
@@ -2339,7 +3348,7 @@ const priceHistory = (quotes) => {
         byId('waNames').replaceChildren();
       }
       function stop(){
-        window.vtLibrary?.close();
+        window.vtDesk?.cancel();
         stopConnections();accountBox.open=false;wantSettings=false;
         resetAI();
         generation++; clearInterval(interval); interval=0;
@@ -2393,8 +3402,20 @@ const priceHistory = (quotes) => {
         if(!count)nodes.append(node('small','',find.value?'일치하는 대화가 없습니다.':'대화 목록을 기다리고 있습니다.'));
         list.replaceChildren(nodes); list.scrollLeft=left; list.scrollTop=top;
       }
+      let followLog=true, logBox='';
+      const logGeometry=()=>[log.clientWidth,log.clientHeight,log.scrollHeight].join('/');
+      const recordScroll=()=>{
+        const changed=logBox!==logGeometry();
+        logBox=logGeometry();
+        if(changed&&followLog&&ready&&active()){jump();return}
+        followLog=!ready||atEnd();down.hidden=followLog;
+      };
+      if(typeof ResizeObserver==='function')new ResizeObserver(()=>{
+        if(!active()||!ready)return;
+        logBox=logGeometry();if(followLog)jump();else down.hidden=atEnd();
+      }).observe(log);
       function atEnd(){return log.scrollHeight-log.scrollTop-log.clientHeight<60;}
-      function jump(){log.scrollTop=log.scrollHeight; down.hidden=true;}
+      function jump(){logBox=logGeometry();followLog=true;log.scrollTop=log.scrollHeight; down.hidden=true;}
       function drawLog(reset){
         const follow=reset||atEnd(), top=log.scrollTop, nodes=document.createDocumentFragment();
         const anchor=follow?null:Array.from(log.querySelectorAll('.wa-msg')).find(n=>n.offsetTop+n.offsetHeight>top);
@@ -2426,7 +3447,7 @@ const priceHistory = (quotes) => {
         });
         info(count?'':search.value||dayFilter.value?'검색 결과가 없습니다.':'대화 내용을 기다리고 있습니다.');
         log.append(nodes);
-        if(follow)jump();else {log.scrollTop=nextAnchor?nextAnchor.offsetTop-mark:top;down.hidden=atEnd();}
+        if(follow){jump();if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{if(active()&&ready&&followLog)jump()})}else {log.scrollTop=nextAnchor?nextAnchor.offsetTop-mark:top;down.hidden=atEnd();}
       }
       function apply(j){
         if(j.provider)tagAI(j.provider,j.model);
@@ -2442,7 +3463,11 @@ const priceHistory = (quotes) => {
         const listChanged=reset || JSON.stringify(rooms)!==JSON.stringify(j.rooms);
         id=next; rooms=j.rooms; rev=j.rev;
         const same=!reset&&current()?.enabled&&was?.enabled&&was.name===current().name;
-        if(!same){clearReading();clearReport();clearDraft(true);search.value='';}
+        if(!same){
+          clearReading();clearReport();clearDraft(true);search.value='';
+          if(current()?.enabled)tone.value=roomTones.get(toneKey())||'standard';
+          syncTone();
+        }
         ready=true; room.textContent=current()?.name||channelName();
         if(listChanged)drawList();
         updateRows(current()?.enabled ? j.rows : [],same);
@@ -2454,7 +3479,10 @@ const priceHistory = (quotes) => {
           buttons();
         }
         resume=null;
+        syncTransfer();
         drawLog(reset);
+        if(launchRight){window.vtDesk?.launch(deskContext());launchRight=false}
+        else window.vtDesk?.attach(deskContext());
       }
       async function poll(){
         if(!active()||busy||selecting)return;
@@ -2489,7 +3517,24 @@ const priceHistory = (quotes) => {
         }finally {if(busy===c)busy=null;}
       }
       input.oninput=()=>{if(!sending)clearDraft(false);};
-      tone.onchange=()=>{if(!sending)clearDraft(false);};
+      tone.onchange=()=>{
+        if(sending){
+          tone.value=roomTones.get(toneKey())||'standard';
+          syncTone();
+          return;
+        }
+        syncTone();
+        if(allowed()){
+          roomTones.set(toneKey(),tone.value);
+          // Only reuse a currently visible correction. A previous, cleared answer
+          // or another room's text must never silently replace the operator's input.
+          if(!input.value.trim() && !output.hidden && corrected && corrected.length<=2000 &&
+             !byId('waKoGroup').hidden && byId('waKorean').textContent===corrected){
+            input.value=corrected;
+          }
+        }
+        clearDraft(false);
+      };
       async function ask(mode){
         if(!allowed()||writing||sending)return;
         const entered=input.value.trim(), repeat=mode==='previous'||entered==='일';
@@ -2516,17 +3561,17 @@ const priceHistory = (quotes) => {
           byId('waKoGroup').hidden=!ko;byId('waJaGroup').hidden=!ja;
           byId('waKorean').textContent=ko;byId('waJapanese').textContent=ja;
           byId('waWarning').textContent=note;
-          output.hidden=!(ko||ja||note);copy.hidden=!ja;
-          if(ja&&ko&&str(j.sendKey))offer={id:target,channel,name:current().name,key:j.sendKey,text:ja,ko,note,t};
-          send.hidden=!offer;
-          draftState.textContent=ja?'상대와 번역된 내용, 금액을 확인하세요.':ko?'직전 교정문은 ‘일본어로’ 버튼으로 번역하세요.':'';
+          output.hidden=!(ko||ja||note);
+          transferText=ja?{id:target,channel,name:current().name,t,ja,ko,note,input:input.value,tone:tone.value}:null;
+          if(channel==='line'&&ja&&ko&&str(j.sendKey))offer={id:target,channel,name:current().name,key:j.sendKey,text:ja,ko,note,t};
+          draftState.textContent=ja?'상대와 번역된 내용, 금액을 확인하세요.':ko?'직전 교정문은 ‘직전 교정문 번역’ 버튼으로 번역하세요.':'';
           draft.scrollTop=draft.scrollHeight;
         }catch(e){if(t===ticket)draftState.textContent='AI 응답을 받지 못했습니다. 연결과 입력 내용을 확인하세요.';}
         finally{if(t===ticket){writing=null;buttons();}}
       }
       translate.onclick=()=>ask('draft');chat.onclick=()=>ask('chat');toJa.onclick=()=>ask('previous');
       function canSend(){
-        return allowed()&&!writing&&!sending&&!output.hidden&&!!offer&&offer.t===ticket&&
+        return channel==='line'&&validTranslation(transferText)&&!!offer&&offer.t===ticket&&
           offer.id===id&&offer.channel===channel&&offer.name===current().name&&
           !!offer.ko&&offer.ko===byId('waKorean').textContent&&
           !!offer.text&&offer.text===byId('waJapanese').textContent;
@@ -2544,7 +3589,7 @@ const priceHistory = (quotes) => {
       confirmSend.onclick=async event=>{
         if(!event?.isTrusted||!checkSend.open||!canSend()||byId('waCheckKo').textContent!==offer.ko||byId('waCheckText').textContent!==offer.text)return;
         const item=offer;
-        offer=null;sending=true;confirmSend.disabled=true;send.hidden=true;dismiss();buttons();
+        offer=null;sending=true;confirmSend.disabled=true;dismiss();buttons();
         receipt.textContent='메신저에 발송을 요청하고 있습니다…';
         const unknown='발송 여부를 확인할 수 없습니다. 중복 발송을 피하려면 메신저에서 대화를 먼저 확인하세요.';
         try{
@@ -2557,13 +3602,14 @@ const priceHistory = (quotes) => {
         }catch(e){if(item.t===ticket)receipt.textContent=unknown;}
         finally{sending=false;buttons();}
       };
-      byId('waCopy').onclick=async ()=>{
-        if(output.hidden||copy.hidden||sending||!allowed())return;
-        const t=ticket, note=byId('waWarning').textContent;
+      byId('waCopy').onclick=async event=>{
+        const d=transferText;
+        if(!event?.isTrusted||copy.disabled||prepareCheck.open||checkSend.open||!validTranslation(d))return;
+        const t=ticket, note=d.note;
         if(note&&!window.confirm(note+'\n\n내용을 확인하셨나요? 일본어 문장만 복사합니다.'))return;
-        if(t!==ticket||!allowed())return;
+        if(!validTranslation(d))return;
         try{
-          await navigator.clipboard.writeText(byId('waJapanese').textContent);
+          await navigator.clipboard.writeText(d.ja);
           if(t===ticket)draftState.textContent='복사했습니다. 메신저에서 확인 후 보내세요.';
         }catch(e){if(t===ticket)draftState.textContent='일본어 문장을 선택해 직접 복사해 주세요.';}
       };
@@ -2588,7 +3634,7 @@ const priceHistory = (quotes) => {
       }
       byId('waApp').onclick=()=>switchApp('wa');
       byId('waLine').onclick=()=>switchApp('line');
-      log.onscroll=()=>{down.hidden=!ready || atEnd();};
+      log.onscroll=recordScroll;
       down.onclick=jump;
       function start(){
         if(!active())return;
@@ -2614,7 +3660,7 @@ const priceHistory = (quotes) => {
         }
       });
       window.addEventListener('pagehide',stop);window.addEventListener('pageshow',start);
-      return {start,stop,openSettings,expired:()=>expired,reset(){
+      return {start,stop,openSettings,launchLibrary(){launchRight=true;if(ready){launchRight=false;window.vtDesk?.launch(deskContext())}},expired:()=>expired,reset(){
         const requested=wantSettings && CUR==='messenger';
         stop();expired=false;wantSettings=requested;
       }};
@@ -2958,5 +4004,197 @@ const priceHistory = (quotes) => {
     show(Object.prototype.hasOwnProperty.call(tabs, start) ? start : 'schedule');   // 12/11 판 154 사장님: 작업실 들어가면 첫 화면이 스케줄
   })();
   </script>
+
+<script>
+(()=>{
+const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · 처음 시안)","group":"기본","family":"","bg":"#f6f9f8","pn":"#ffffff","tx":"#182521","mu":"#51675f","pr":"#2b785e","on":"#ffffff","bd":"#bfcfca","dg":"#b32231","ondg":"#ffffff","control":"","dark":false},{"id":"studio-l01","no":"L01","name":"솔잎","group":"라이트","family":"그린","bg":"#edf3f0","pn":"#fdfefe","tx":"#1f2225","mu":"#5d6062","pr":"#12644f","on":"#ffffff","bd":"#d3d4d5","dg":"#a32030","ondg":"#ffffff","control":"#87898b","dark":false},{"id":"studio-l02","no":"L02","name":"비취","group":"라이트","family":"그린","bg":"#eef7f2","pn":"#fdfefe","tx":"#1f2225","mu":"#5d6062","pr":"#087b5b","on":"#ffffff","bd":"#d3d4d5","dg":"#a32030","ondg":"#ffffff","control":"#87898b","dark":false},{"id":"studio-l03","no":"L03","name":"포레스트","group":"라이트","family":"그린","bg":"#eff2eb","pn":"#fefefd","tx":"#1f2225","mu":"#5d6061","pr":"#284f3a","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l04","no":"L04","name":"세이지","group":"라이트","family":"그린","bg":"#f3f4ef","pn":"#fefefe","tx":"#1f2225","mu":"#5d6062","pr":"#466a54","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l05","no":"L05","name":"유칼립투스","group":"라이트","family":"그린","bg":"#edf4f3","pn":"#fdfefe","tx":"#1f2225","mu":"#5d6062","pr":"#386c68","on":"#ffffff","bd":"#d3d4d5","dg":"#a32030","ondg":"#ffffff","control":"#87898b","dark":false},{"id":"studio-l06","no":"L06","name":"라군","group":"라이트","family":"청록","bg":"#eaf3f3","pn":"#fdfefe","tx":"#1e2225","mu":"#5c6062","pr":"#00686b","on":"#ffffff","bd":"#d3d4d5","dg":"#a32030","ondg":"#ffffff","control":"#87898b","dark":false},{"id":"studio-l07","no":"L07","name":"딥페트롤","group":"라이트","family":"청록","bg":"#edf1f5","pn":"#fdfefe","tx":"#1f2226","mu":"#5d6062","pr":"#184958","on":"#ffffff","bd":"#d3d4d5","dg":"#a32030","ondg":"#ffffff","control":"#87898c","dark":false},{"id":"studio-l08","no":"L08","name":"청자","group":"라이트","family":"청록","bg":"#f1f5f3","pn":"#fefefe","tx":"#1f2225","mu":"#5d6062","pr":"#377875","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l09","no":"L09","name":"바다유리","group":"라이트","family":"청록","bg":"#ebf5f7","pn":"#fdfefe","tx":"#1e2226","mu":"#5c6062","pr":"#007889","on":"#ffffff","bd":"#d3d4d5","dg":"#a32030","ondg":"#ffffff","control":"#87898c","dark":false},{"id":"studio-l10","no":"L10","name":"청동","group":"라이트","family":"청록","bg":"#f2f2ed","pn":"#fefefd","tx":"#1f2225","mu":"#5d6061","pr":"#285956","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l11","no":"L11","name":"잉크블루","group":"라이트","family":"블루","bg":"#eef2f7","pn":"#fdfefe","tx":"#1f2226","mu":"#5d6062","pr":"#244976","on":"#ffffff","bd":"#d3d4d5","dg":"#a32030","ondg":"#ffffff","control":"#87898c","dark":false},{"id":"studio-l12","no":"L12","name":"코발트","group":"라이트","family":"블루","bg":"#f1f4fb","pn":"#fefeff","tx":"#1f2226","mu":"#5d6063","pr":"#2557b7","on":"#ffffff","bd":"#d4d4d6","dg":"#a32030","ondg":"#ffffff","control":"#88898c","dark":false},{"id":"studio-l13","no":"L13","name":"청사진","group":"라이트","family":"블루","bg":"#ecf4fa","pn":"#fdfeff","tx":"#1e2226","mu":"#5c6063","pr":"#0a699e","on":"#ffffff","bd":"#d3d4d6","dg":"#a32030","ondg":"#ffffff","control":"#87898c","dark":false},{"id":"studio-l14","no":"L14","name":"워시드데님","group":"라이트","family":"블루","bg":"#f1f3f5","pn":"#fefefe","tx":"#1f2226","mu":"#5d6062","pr":"#466884","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898c","dark":false},{"id":"studio-l15","no":"L15","name":"미드나이트","group":"라이트","family":"블루","bg":"#eceef3","pn":"#fdfdfe","tx":"#1e2125","mu":"#5c5f62","pr":"#222f4d","on":"#ffffff","bd":"#d3d3d5","dg":"#a32030","ondg":"#ffffff","control":"#87888b","dark":false},{"id":"studio-l16","no":"L16","name":"로열인디고","group":"라이트","family":"인디고","bg":"#f2f1fa","pn":"#fefeff","tx":"#1f2226","mu":"#5d6063","pr":"#4747ab","on":"#ffffff","bd":"#d4d4d6","dg":"#a32030","ondg":"#ffffff","control":"#88898c","dark":false},{"id":"studio-l17","no":"L17","name":"블루베리","group":"라이트","family":"인디고","bg":"#efeef7","pn":"#fefdfe","tx":"#1f2126","mu":"#5d5f62","pr":"#3b3d72","on":"#ffffff","bd":"#d4d3d5","dg":"#a32030","ondg":"#ffffff","control":"#88888c","dark":false},{"id":"studio-l18","no":"L18","name":"라일락","group":"라이트","family":"인디고","bg":"#f5f1fa","pn":"#fefeff","tx":"#1f2226","mu":"#5d6063","pr":"#695896","on":"#ffffff","bd":"#d4d4d6","dg":"#a32030","ondg":"#ffffff","control":"#88898c","dark":false},{"id":"studio-l19","no":"L19","name":"아이리스","group":"라이트","family":"인디고","bg":"#efeef9","pn":"#fefdfe","tx":"#1f2126","mu":"#5d5f62","pr":"#6453be","on":"#ffffff","bd":"#d4d3d5","dg":"#a32030","ondg":"#ffffff","control":"#88888c","dark":false},{"id":"studio-l20","no":"L20","name":"수국","group":"라이트","family":"인디고","bg":"#f0f2f7","pn":"#fefefe","tx":"#1f2226","mu":"#5d6062","pr":"#555f93","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898c","dark":false},{"id":"studio-l21","no":"L21","name":"블랙베리","group":"라이트","family":"자주","bg":"#f6eff5","pn":"#fefefe","tx":"#202126","mu":"#5e5f62","pr":"#653361","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898c","dark":false},{"id":"studio-l22","no":"L22","name":"플럼","group":"라이트","family":"자주","bg":"#f5f1f8","pn":"#fefefe","tx":"#1f2226","mu":"#5d6062","pr":"#794681","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898c","dark":false},{"id":"studio-l23","no":"L23","name":"오디","group":"라이트","family":"자주","bg":"#f8f0f3","pn":"#fefefe","tx":"#202225","mu":"#5e6062","pr":"#8b3c6a","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l24","no":"L24","name":"모브","group":"라이트","family":"자주","bg":"#f4f0f2","pn":"#fefefe","tx":"#1f2225","mu":"#5d6062","pr":"#805b78","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l25","no":"L25","name":"빈티지핑크","group":"라이트","family":"자주","bg":"#f7f3f6","pn":"#fefefe","tx":"#202226","mu":"#5e6062","pr":"#ac1168","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898c","dark":false},{"id":"studio-l26","no":"L26","name":"와인","group":"라이트","family":"로즈","bg":"#f7f0f0","pn":"#fefefe","tx":"#202225","mu":"#5e6062","pr":"#792d43","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l27","no":"L27","name":"로즈우드","group":"라이트","family":"로즈","bg":"#f8f2f0","pn":"#fefefe","tx":"#202225","mu":"#5e6062","pr":"#8c4752","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l28","no":"L28","name":"말린장미","group":"라이트","family":"로즈","bg":"#f6f1f1","pn":"#fefefe","tx":"#202225","mu":"#5e6062","pr":"#9a5668","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l29","no":"L29","name":"석류","group":"라이트","family":"로즈","bg":"#fbf1f3","pn":"#fffefe","tx":"#202225","mu":"#5e6062","pr":"#9e294a","on":"#ffffff","bd":"#d5d4d5","dg":"#a32030","ondg":"#ffffff","control":"#89898b","dark":false},{"id":"studio-l30","no":"L30","name":"적벽돌","group":"라이트","family":"로즈","bg":"#f8f2ed","pn":"#fefefd","tx":"#202225","mu":"#5e6061","pr":"#903f32","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l31","no":"L31","name":"테라코타","group":"라이트","family":"흙빛","bg":"#f9f3ed","pn":"#fefefd","tx":"#202225","mu":"#5e6061","pr":"#9a4828","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l32","no":"L32","name":"구리","group":"라이트","family":"흙빛","bg":"#f9f2e9","pn":"#fefefd","tx":"#202224","mu":"#5e6061","pr":"#904f20","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898a","dark":false},{"id":"studio-l33","no":"L33","name":"시나몬","group":"라이트","family":"흙빛","bg":"#f5f0e9","pn":"#fefefd","tx":"#1f2224","mu":"#5d6061","pr":"#765039","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898a","dark":false},{"id":"studio-l34","no":"L34","name":"코코아","group":"라이트","family":"흙빛","bg":"#f3efeb","pn":"#fefefd","tx":"#1f2125","mu":"#5d5f61","pr":"#593e35","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l35","no":"L35","name":"에스프레소","group":"라이트","family":"흙빛","bg":"#f6f3ef","pn":"#fefefe","tx":"#202225","mu":"#5e6062","pr":"#432d26","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l36","no":"L36","name":"오커","group":"라이트","family":"골드","bg":"#faf5e8","pn":"#fffefd","tx":"#202224","mu":"#5e6061","pr":"#7c570d","on":"#ffffff","bd":"#d5d4d4","dg":"#a32030","ondg":"#ffffff","control":"#89898a","dark":false},{"id":"studio-l37","no":"L37","name":"호박","group":"라이트","family":"골드","bg":"#faf5ef","pn":"#fffefe","tx":"#202225","mu":"#5e6062","pr":"#875002","on":"#ffffff","bd":"#d5d4d5","dg":"#a32030","ondg":"#ffffff","control":"#89898b","dark":false},{"id":"studio-l38","no":"L38","name":"브라스","group":"라이트","family":"골드","bg":"#f5f2e9","pn":"#fefefd","tx":"#1f2224","mu":"#5d6061","pr":"#6c5b26","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898a","dark":false},{"id":"studio-l39","no":"L39","name":"모래","group":"라이트","family":"골드","bg":"#f6f3ee","pn":"#fefefd","tx":"#202225","mu":"#5e6061","pr":"#74624e","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l40","no":"L40","name":"아마포","group":"라이트","family":"골드","bg":"#f4f3ec","pn":"#fefefd","tx":"#1f2225","mu":"#5d6061","pr":"#575243","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l41","no":"L41","name":"올리브","group":"라이트","family":"올리브","bg":"#f2f4e8","pn":"#fefefd","tx":"#1f2224","mu":"#5d6061","pr":"#5e661e","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898a","dark":false},{"id":"studio-l42","no":"L42","name":"이끼","group":"라이트","family":"올리브","bg":"#f0f4eb","pn":"#fefefd","tx":"#1f2225","mu":"#5d6061","pr":"#52663f","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l43","no":"L43","name":"피스타치오","group":"라이트","family":"올리브","bg":"#f4f7ee","pn":"#fefefd","tx":"#1f2225","mu":"#5d6061","pr":"#417435","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l44","no":"L44","name":"대나무","group":"라이트","family":"올리브","bg":"#edf3ee","pn":"#fdfefd","tx":"#1f2225","mu":"#5d6061","pr":"#266535","on":"#ffffff","bd":"#d3d4d4","dg":"#a32030","ondg":"#ffffff","control":"#87898b","dark":false},{"id":"studio-l45","no":"L45","name":"카키","group":"라이트","family":"올리브","bg":"#f1f1e9","pn":"#fefefd","tx":"#1f2224","mu":"#5d6061","pr":"#555c40","on":"#ffffff","bd":"#d4d4d4","dg":"#a32030","ondg":"#ffffff","control":"#88898a","dark":false},{"id":"studio-l46","no":"L46","name":"그래파이트","group":"라이트","family":"무채색","bg":"#f1f2f3","pn":"#fefefe","tx":"#1f2225","mu":"#5d6062","pr":"#34383d","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l47","no":"L47","name":"차콜","group":"라이트","family":"무채색","bg":"#f5f5f5","pn":"#fefefe","tx":"#1f2226","mu":"#5d6062","pr":"#202124","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898c","dark":false},{"id":"studio-l48","no":"L48","name":"슬레이트","group":"라이트","family":"무채색","bg":"#eff2f4","pn":"#fefefe","tx":"#1f2226","mu":"#5d6062","pr":"#445668","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898c","dark":false},{"id":"studio-l49","no":"L49","name":"스톤","group":"라이트","family":"무채색","bg":"#f3f2f0","pn":"#fefefe","tx":"#1f2225","mu":"#5d6062","pr":"#54514e","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898b","dark":false},{"id":"studio-l50","no":"L50","name":"실버","group":"라이트","family":"무채색","bg":"#f4f6f6","pn":"#fefefe","tx":"#1f2226","mu":"#5d6062","pr":"#59646a","on":"#ffffff","bd":"#d4d4d5","dg":"#a32030","ondg":"#ffffff","control":"#88898c","dark":false},{"id":"studio-d01","no":"D01","name":"솔잎","group":"다크","family":"그린","bg":"#11211e","pn":"#1f2e2c","tx":"#f1f2f2","mu":"#b6bbbb","pr":"#80d6b4","on":"#111619","bd":"#4d5958","dg":"#ffafb6","ondg":"#111619","control":"#8e9695","dark":true},{"id":"studio-d02","no":"D02","name":"비취","group":"다크","family":"그린","bg":"#0c201b","pn":"#1d302b","tx":"#f0f2f1","mu":"#b5bcba","pr":"#60deb2","on":"#111619","bd":"#4b5b57","dg":"#ffafb6","ondg":"#111619","control":"#8d9794","dark":true},{"id":"studio-d03","no":"D03","name":"포레스트","group":"다크","family":"그린","bg":"#1b221d","pn":"#262d28","tx":"#f1f2f1","mu":"#b8bbb9","pr":"#9dcba8","on":"#111619","bd":"#535854","dg":"#ffafb6","ondg":"#111619","control":"#929593","dark":true},{"id":"studio-d04","no":"D04","name":"세이지","group":"다크","family":"그린","bg":"#222a26","pn":"#2f3733","tx":"#f2f2f2","mu":"#bbbebd","pr":"#b0d6bd","on":"#111619","bd":"#5a605d","dg":"#ffafb6","ondg":"#111619","control":"#969a98","dark":true},{"id":"studio-d05","no":"D05","name":"유칼립투스","group":"다크","family":"그린","bg":"#142628","pn":"#243537","tx":"#f1f2f2","mu":"#b8bdbe","pr":"#96c9c0","on":"#111619","bd":"#515f60","dg":"#ffafb6","ondg":"#111619","control":"#91999a","dark":true},{"id":"studio-d06","no":"D06","name":"라군","group":"다크","family":"청록","bg":"#0b2025","pn":"#172b30","tx":"#f0f2f2","mu":"#b3babc","pr":"#5fd5d4","on":"#111619","bd":"#47575b","dg":"#ffafb6","ondg":"#111619","control":"#8a9497","dark":true},{"id":"studio-d07","no":"D07","name":"딥페트롤","group":"다크","family":"청록","bg":"#101f2a","pn":"#1e2c37","tx":"#f1f2f2","mu":"#b6bbbe","pr":"#89bacb","on":"#111619","bd":"#4c5860","dg":"#ffafb6","ondg":"#111619","control":"#8e959a","dark":true},{"id":"studio-d08","no":"D08","name":"청자","group":"다크","family":"청록","bg":"#1d2828","pn":"#2d3737","tx":"#f1f2f2","mu":"#babebe","pr":"#8edcd0","on":"#111619","bd":"#586060","dg":"#ffafb6","ondg":"#111619","control":"#959a9a","dark":true},{"id":"studio-d09","no":"D09","name":"바다유리","group":"다크","family":"청록","bg":"#14252c","pn":"#203037","tx":"#f1f2f2","mu":"#b6bcbe","pr":"#70d2e4","on":"#111619","bd":"#4e5b60","dg":"#ffafb6","ondg":"#111619","control":"#8f979a","dark":true},{"id":"studio-d10","no":"D10","name":"청동","group":"다크","family":"청록","bg":"#1d2524","pn":"#2b3231","tx":"#f1f2f2","mu":"#babcbc","pr":"#9bbdb3","on":"#111619","bd":"#575c5b","dg":"#ffafb6","ondg":"#111619","control":"#949897","dark":true},{"id":"studio-d11","no":"D11","name":"잉크블루","group":"다크","family":"블루","bg":"#121c2e","pn":"#232c3d","tx":"#f1f1f2","mu":"#b7babf","pr":"#92b9f0","on":"#111619","bd":"#505765","dg":"#ffafb6","ondg":"#111619","control":"#90949d","dark":true},{"id":"studio-d12","no":"D12","name":"코발트","group":"다크","family":"블루","bg":"#12182a","pn":"#1e2435","tx":"#f1f1f2","mu":"#b6b8bd","pr":"#84adff","on":"#111619","bd":"#4c515f","dg":"#ffafb6","ondg":"#111619","control":"#8e9199","dark":true},{"id":"studio-d13","no":"D13","name":"청사진","group":"다크","family":"블루","bg":"#091d2a","pn":"#182b37","tx":"#f0f1f2","mu":"#b4babe","pr":"#68c4ff","on":"#111619","bd":"#485760","dg":"#ffafb6","ondg":"#111619","control":"#8a949a","dark":true},{"id":"studio-d14","no":"D14","name":"워시드데님","group":"다크","family":"블루","bg":"#1d2630","pn":"#2d353e","tx":"#f1f2f3","mu":"#babdc0","pr":"#9cc2df","on":"#111619","bd":"#585f66","dg":"#ffafb6","ondg":"#111619","control":"#95999e","dark":true},{"id":"studio-d15","no":"D15","name":"미드나이트","group":"다크","family":"블루","bg":"#0f1220","pn":"#1b1e2b","tx":"#f1f1f2","mu":"#b5b6ba","pr":"#bac8f5","on":"#111619","bd":"#4a4c57","dg":"#ffafb6","ondg":"#111619","control":"#8c8e94","dark":true},{"id":"studio-d16","no":"D16","name":"로열인디고","group":"다크","family":"인디고","bg":"#171832","pn":"#25263e","tx":"#f1f1f3","mu":"#b8b8c0","pr":"#9da3ff","on":"#111619","bd":"#525366","dg":"#ffafb6","ondg":"#111619","control":"#91929e","dark":true},{"id":"studio-d17","no":"D17","name":"블루베리","group":"다크","family":"인디고","bg":"#232138","pn":"#323146","tx":"#f2f2f3","mu":"#bcbcc3","pr":"#bbb6eb","on":"#111619","bd":"#5c5b6c","dg":"#ffafb6","ondg":"#111619","control":"#9897a2","dark":true},{"id":"studio-d18","no":"D18","name":"라일락","group":"다크","family":"인디고","bg":"#251e32","pn":"#30293c","tx":"#f2f2f3","mu":"#bcbac0","pr":"#c8b5ff","on":"#111619","bd":"#5b5564","dg":"#ffafb6","ondg":"#111619","control":"#97949d","dark":true},{"id":"studio-d19","no":"D19","name":"아이리스","group":"다크","family":"인디고","bg":"#1b172d","pn":"#29253a","tx":"#f1f1f2","mu":"#b9b8be","pr":"#b6acff","on":"#111619","bd":"#555262","dg":"#ffafb6","ondg":"#111619","control":"#93919c","dark":true},{"id":"studio-d20","no":"D20","name":"수국","group":"다크","family":"인디고","bg":"#1a1c28","pn":"#2a2c37","tx":"#f1f1f2","mu":"#b9babe","pr":"#a4b5dd","on":"#111619","bd":"#565760","dg":"#ffafb6","ondg":"#111619","control":"#93949a","dark":true},{"id":"studio-d21","no":"D21","name":"블랙베리","group":"다크","family":"자주","bg":"#261b27","pn":"#312632","tx":"#f2f1f2","mu":"#bcb8bc","pr":"#e5a6da","on":"#111619","bd":"#5b535c","dg":"#ffafb6","ondg":"#111619","control":"#979298","dark":true},{"id":"studio-d22","no":"D22","name":"플럼","group":"다크","family":"자주","bg":"#251a30","pn":"#32283c","tx":"#f2f1f3","mu":"#bcb9c0","pr":"#c991e5","on":"#111619","bd":"#5c5464","dg":"#ffafb6","ondg":"#111619","control":"#98939d","dark":true},{"id":"studio-d23","no":"D23","name":"오디","group":"다크","family":"자주","bg":"#301b26","pn":"#3e2b35","tx":"#f3f1f2","mu":"#c0babd","pr":"#f0afca","on":"#111619","bd":"#66575f","dg":"#ffafb6","ondg":"#111619","control":"#9e9499","dark":true},{"id":"studio-d24","no":"D24","name":"모브","group":"다크","family":"자주","bg":"#292229","pn":"#342d34","tx":"#f2f2f2","mu":"#bdbbbd","pr":"#d1adc8","on":"#111619","bd":"#5e585e","dg":"#ffafb6","ondg":"#111619","control":"#999599","dark":true},{"id":"studio-d25","no":"D25","name":"빈티지핑크","group":"다크","family":"자주","bg":"#261621","pn":"#33242e","tx":"#f2f1f2","mu":"#bdb8bb","pr":"#ff8dc3","on":"#111619","bd":"#5d5159","dg":"#ffafb6","ondg":"#111619","control":"#989196","dark":true},{"id":"studio-d26","no":"D26","name":"와인","group":"다크","family":"로즈","bg":"#29191d","pn":"#38292d","tx":"#f2f1f1","mu":"#beb9ba","pr":"#e792a4","on":"#111619","bd":"#615558","dg":"#ffafb6","ondg":"#111619","control":"#9b9395","dark":true},{"id":"studio-d27","no":"D27","name":"로즈우드","group":"다크","family":"로즈","bg":"#2d2021","pn":"#382b2c","tx":"#f2f2f2","mu":"#bebabb","pr":"#eeb4b9","on":"#111619","bd":"#615758","dg":"#ffafb6","ondg":"#111619","control":"#9b9495","dark":true},{"id":"studio-d28","no":"D28","name":"말린장미","group":"다크","family":"로즈","bg":"#251c20","pn":"#322a2d","tx":"#f2f1f2","mu":"#bcb9bb","pr":"#e5a0b4","on":"#111619","bd":"#5c5658","dg":"#ffafb6","ondg":"#111619","control":"#989395","dark":true},{"id":"studio-d29","no":"D29","name":"석류","group":"다크","family":"로즈","bg":"#29141b","pn":"#38242b","tx":"#f2f1f1","mu":"#beb8ba","pr":"#ff829f","on":"#111619","bd":"#615157","dg":"#ffafb6","ondg":"#111619","control":"#9b9194","dark":true},{"id":"studio-d30","no":"D30","name":"적벽돌","group":"다크","family":"로즈","bg":"#291d19","pn":"#342824","tx":"#f2f1f1","mu":"#bdb9b8","pr":"#f49781","on":"#111619","bd":"#5e5451","dg":"#ffafb6","ondg":"#111619","control":"#999391","dark":true},{"id":"studio-d31","no":"D31","name":"테라코타","group":"다크","family":"흙빛","bg":"#281d16","pn":"#352b24","tx":"#f2f1f1","mu":"#bdbab8","pr":"#f9aa82","on":"#111619","bd":"#5f5751","dg":"#ffafb6","ondg":"#111619","control":"#999491","dark":true},{"id":"studio-d32","no":"D32","name":"구리","group":"다크","family":"흙빛","bg":"#251d18","pn":"#342d28","tx":"#f2f1f1","mu":"#bdbab9","pr":"#f8b56d","on":"#111619","bd":"#5e5854","dg":"#ffafb6","ondg":"#111619","control":"#999593","dark":true},{"id":"studio-d33","no":"D33","name":"시나몬","group":"다크","family":"흙빛","bg":"#28211e","pn":"#332c29","tx":"#f2f2f2","mu":"#bdbbba","pr":"#d6aa8f","on":"#111619","bd":"#5d5855","dg":"#ffafb6","ondg":"#111619","control":"#989594","dark":true},{"id":"studio-d34","no":"D34","name":"코코아","group":"다크","family":"흙빛","bg":"#201c1b","pn":"#2d2a29","tx":"#f2f1f1","mu":"#bbb9b9","pr":"#d2b1a8","on":"#111619","bd":"#585655","dg":"#ffafb6","ondg":"#111619","control":"#959393","dark":true},{"id":"studio-d35","no":"D35","name":"에스프레소","group":"다크","family":"흙빛","bg":"#1d1916","pn":"#2d2926","tx":"#f1f1f1","mu":"#bab9b8","pr":"#bd9888","on":"#111619","bd":"#585553","dg":"#ffafb6","ondg":"#111619","control":"#959392","dark":true},{"id":"studio-d36","no":"D36","name":"오커","group":"다크","family":"골드","bg":"#282216","pn":"#332d22","tx":"#f2f2f1","mu":"#bdbbb7","pr":"#e9bd59","on":"#111619","bd":"#5d5850","dg":"#ffafb6","ondg":"#111619","control":"#989590","dark":true},{"id":"studio-d37","no":"D37","name":"호박","group":"다크","family":"골드","bg":"#221d15","pn":"#2f2b23","tx":"#f2f1f1","mu":"#bbbab7","pr":"#ffac49","on":"#111619","bd":"#5a5750","dg":"#ffafb6","ondg":"#111619","control":"#969490","dark":true},{"id":"studio-d38","no":"D38","name":"브라스","group":"다크","family":"골드","bg":"#28251d","pn":"#37342d","tx":"#f2f2f1","mu":"#bebdba","pr":"#d5c180","on":"#111619","bd":"#605e58","dg":"#ffafb6","ondg":"#111619","control":"#9a9995","dark":true},{"id":"studio-d39","no":"D39","name":"모래","group":"다크","family":"골드","bg":"#27231f","pn":"#322e2a","tx":"#f2f2f2","mu":"#bcbbba","pr":"#d7c4ab","on":"#111619","bd":"#5c5956","dg":"#ffafb6","ondg":"#111619","control":"#989694","dark":true},{"id":"studio-d40","no":"D40","name":"아마포","group":"다크","family":"골드","bg":"#1e1f1b","pn":"#2c2c29","tx":"#f2f2f1","mu":"#bbbbb9","pr":"#c2bda8","on":"#111619","bd":"#585855","dg":"#ffafb6","ondg":"#111619","control":"#959593","dark":true},{"id":"studio-d41","no":"D41","name":"올리브","group":"다크","family":"올리브","bg":"#212414","pn":"#313324","tx":"#f2f2f1","mu":"#bcbdb8","pr":"#c6d26f","on":"#111619","bd":"#5b5d51","dg":"#ffafb6","ondg":"#111619","control":"#979891","dark":true},{"id":"studio-d42","no":"D42","name":"이끼","group":"다크","family":"올리브","bg":"#1e251b","pn":"#293026","tx":"#f2f2f1","mu":"#babcb8","pr":"#b2cf91","on":"#111619","bd":"#555b53","dg":"#ffafb6","ondg":"#111619","control":"#949792","dark":true},{"id":"studio-d43","no":"D43","name":"피스타치오","group":"다크","family":"올리브","bg":"#152415","pn":"#233123","tx":"#f1f2f1","mu":"#b7bcb7","pr":"#a4e38a","on":"#111619","bd":"#505b50","dg":"#ffafb6","ondg":"#111619","control":"#909790","dark":true},{"id":"studio-d44","no":"D44","name":"대나무","group":"다크","family":"올리브","bg":"#112117","pn":"#223127","tx":"#f1f2f1","mu":"#b7bcb8","pr":"#77d686","on":"#111619","bd":"#505b53","dg":"#ffafb6","ondg":"#111619","control":"#909792","dark":true},{"id":"studio-d45","no":"D45","name":"카키","group":"다크","family":"올리브","bg":"#252720","pn":"#30322b","tx":"#f2f2f2","mu":"#bcbcba","pr":"#b7c29e","on":"#111619","bd":"#5b5c57","dg":"#ffafb6","ondg":"#111619","control":"#979894","dark":true},{"id":"studio-d46","no":"D46","name":"그래파이트","group":"다크","family":"무채색","bg":"#181a1d","pn":"#26282b","tx":"#f1f1f1","mu":"#b8b9ba","pr":"#d7dbe0","on":"#111619","bd":"#535457","dg":"#ffafb6","ondg":"#111619","control":"#929394","dark":true},{"id":"studio-d47","no":"D47","name":"차콜","group":"다크","family":"무채색","bg":"#111214","pn":"#222324","tx":"#f1f1f1","mu":"#b7b7b8","pr":"#f1f1f2","on":"#111619","bd":"#505051","dg":"#ffafb6","ondg":"#111619","control":"#909091","dark":true},{"id":"studio-d48","no":"D48","name":"슬레이트","group":"다크","family":"무채색","bg":"#18212a","pn":"#242c35","tx":"#f1f2f2","mu":"#b8bbbd","pr":"#afc4d3","on":"#111619","bd":"#51585f","dg":"#ffafb6","ondg":"#111619","control":"#919599","dark":true},{"id":"studio-d49","no":"D49","name":"스톤","group":"다크","family":"무채색","bg":"#201f1d","pn":"#2d2c2b","tx":"#f2f2f1","mu":"#bbbbba","pr":"#d5cfc8","on":"#111619","bd":"#585857","dg":"#ffafb6","ondg":"#111619","control":"#959594","dark":true},{"id":"studio-d50","no":"D50","name":"실버","group":"다크","family":"무채색","bg":"#212526","pn":"#313435","tx":"#f2f2f2","mu":"#bcbdbd","pr":"#bcc6c9","on":"#111619","bd":"#5b5e5f","dg":"#ffafb6","ondg":"#111619","control":"#979999","dark":true},{"id":"studio-l51","no":"L51","name":"딥포레스트 · 낮","group":"라이트","family":"","bg":"#f0f3f1","pn":"#ffffff","tx":"#162628","mu":"#5e696b","pr":"#145943","on":"#ffffff","bd":"#cbd0cf","dg":"#ac2234","ondg":"#ffffff","control":"#768080","dark":false},{"id":"studio-l52","no":"L52","name":"유칼립투스 · 낮","group":"라이트","family":"","bg":"#f2f4f2","pn":"#ffffff","tx":"#1c2a2d","mu":"#626c6e","pr":"#38705e","on":"#ffffff","bd":"#ced2d1","dg":"#ac2234","ondg":"#ffffff","control":"#7a8384","dark":false},{"id":"studio-l53","no":"L53","name":"흑청옥 · 낮","group":"라이트","family":"","bg":"#eff3f2","pn":"#ffffff","tx":"#12262b","mu":"#5b696d","pr":"#005856","on":"#ffffff","bd":"#c9d0d0","dg":"#ac2234","ondg":"#ffffff","control":"#738083","dark":false},{"id":"studio-l54","no":"L54","name":"소나무 · 낮","group":"라이트","family":"","bg":"#f2f3f1","pn":"#ffffff","tx":"#1c2626","mu":"#626969","pr":"#375937","on":"#ffffff","bd":"#ced0ce","dg":"#ac2234","ondg":"#ffffff","control":"#7a807f","dark":false},{"id":"studio-l55","no":"L55","name":"월계수 · 낮","group":"라이트","family":"","bg":"#f3f4f0","pn":"#ffffff","tx":"#202825","mu":"#656b69","pr":"#506630","on":"#ffffff","bd":"#cfd1cd","dg":"#ac2234","ondg":"#ffffff","control":"#7d827e","dark":false},{"id":"studio-l56","no":"L56","name":"흑올리브 · 낮","group":"라이트","family":"","bg":"#f3f3f0","pn":"#ffffff","tx":"#222723","mu":"#676a67","pr":"#5a5c29","on":"#ffffff","bd":"#cfd0cd","dg":"#ac2234","ondg":"#ffffff","control":"#7e817d","dark":false},{"id":"studio-l57","no":"L57","name":"수초 · 낮","group":"라이트","family":"","bg":"#f2f4f2","pn":"#ffffff","tx":"#1c282c","mu":"#626b6d","pr":"#38665c","on":"#ffffff","bd":"#ced1d0","dg":"#ac2234","ondg":"#ffffff","control":"#7a8283","dark":false},{"id":"studio-l58","no":"L58","name":"빙하호 · 낮","group":"라이트","family":"","bg":"#f0f4f3","pn":"#ffffff","tx":"#152931","mu":"#5e6b71","pr":"#116778","on":"#ffffff","bd":"#cbd1d2","dg":"#ac2234","ondg":"#ffffff","control":"#758286","dark":false},{"id":"studio-l59","no":"L59","name":"페트롤 · 낮","group":"라이트","family":"","bg":"#f0f2f2","pn":"#ffffff","tx":"#16232c","mu":"#5e676d","pr":"#144957","on":"#ffffff","bd":"#cbcfd0","dg":"#ac2234","ondg":"#ffffff","control":"#767e83","dark":false},{"id":"studio-l60","no":"L60","name":"딥시 · 낮","group":"라이트","family":"","bg":"#f0f3f3","pn":"#ffffff","tx":"#15252e","mu":"#5e696f","pr":"#0f5367","on":"#ffffff","bd":"#cbd0d2","dg":"#ac2234","ondg":"#ffffff","control":"#758085","dark":false},{"id":"studio-l61","no":"L61","name":"도자기 · 낮","group":"라이트","family":"","bg":"#f1f3f3","pn":"#ffffff","tx":"#192531","mu":"#606971","pr":"#285274","on":"#ffffff","bd":"#ccd0d2","dg":"#ac2234","ondg":"#ffffff","control":"#788086","dark":false},{"id":"studio-l62","no":"L62","name":"사파이어 · 낮","group":"라이트","family":"","bg":"#f0f2f5","pn":"#ffffff","tx":"#162337","mu":"#5e6775","pr":"#184695","on":"#ffffff","bd":"#cbcfd5","dg":"#ac2234","ondg":"#ffffff","control":"#767e8b","dark":false},{"id":"studio-l63","no":"L63","name":"코발트 · 낮","group":"라이트","family":"","bg":"#f1f3f6","pn":"#ffffff","tx":"#1a253c","mu":"#616978","pr":"#2d52b3","on":"#ffffff","bd":"#ccd0d6","dg":"#ac2234","ondg":"#ffffff","control":"#79808e","dark":false},{"id":"studio-l64","no":"L64","name":"청금석 · 낮","group":"라이트","family":"","bg":"#f1f2f3","pn":"#ffffff","tx":"#182032","mu":"#606572","pr":"#213579","on":"#ffffff","bd":"#ccced2","dg":"#ac2234","ondg":"#ffffff","control":"#777c87","dark":false},{"id":"studio-l65","no":"L65","name":"먹남색 · 낮","group":"라이트","family":"","bg":"#f1f2f2","pn":"#ffffff","tx":"#19202a","mu":"#60656c","pr":"#263650","on":"#ffffff","bd":"#ccced0","dg":"#ac2234","ondg":"#ffffff","control":"#787c82","dark":false},{"id":"studio-l66","no":"L66","name":"항구 · 낮","group":"라이트","family":"","bg":"#f1f3f3","pn":"#ffffff","tx":"#1b242f","mu":"#62686f","pr":"#334e69","on":"#ffffff","bd":"#cdd0d2","dg":"#ac2234","ondg":"#ffffff","control":"#797f85","dark":false},{"id":"studio-l67","no":"L67","name":"플럼블루 · 낮","group":"라이트","family":"","bg":"#f2f2f4","pn":"#ffffff","tx":"#1e2234","mu":"#646773","pr":"#454384","on":"#ffffff","bd":"#cecfd3","dg":"#ac2234","ondg":"#ffffff","control":"#7b7e88","dark":false},{"id":"studio-l68","no":"L68","name":"미드나잇 · 낮","group":"라이트","family":"","bg":"#f2f1f2","pn":"#ffffff","tx":"#1c1f2a","mu":"#62646c","pr":"#363151","on":"#ffffff","bd":"#cecdd0","dg":"#ac2234","ondg":"#ffffff","control":"#7a7b82","dark":false},{"id":"studio-l69","no":"L69","name":"블루베리 · 낮","group":"라이트","family":"","bg":"#f3f2f5","pn":"#ffffff","tx":"#212036","mu":"#666574","pr":"#553593","on":"#ffffff","bd":"#cfced5","dg":"#ac2234","ondg":"#ffffff","control":"#7d7c8a","dark":false},{"id":"studio-l70","no":"L70","name":"아이리스 · 낮","group":"라이트","family":"","bg":"#f3f2f6","pn":"#ffffff","tx":"#22233a","mu":"#676777","pr":"#5949a8","on":"#ffffff","bd":"#cfcfd6","dg":"#ac2234","ondg":"#ffffff","control":"#7e7e8d","dark":false},{"id":"studio-l71","no":"L71","name":"바이올렛 · 낮","group":"라이트","family":"","bg":"#f4f2f5","pn":"#ffffff","tx":"#282036","mu":"#6b6574","pr":"#783991","on":"#ffffff","bd":"#d1ced5","dg":"#ac2234","ondg":"#ffffff","control":"#827c8a","dark":false},{"id":"studio-l72","no":"L72","name":"오디 · 낮","group":"라이트","family":"","bg":"#f4f1f2","pn":"#ffffff","tx":"#24202c","mu":"#68656d","pr":"#643458","on":"#ffffff","bd":"#d1cdd0","dg":"#ac2234","ondg":"#ffffff","control":"#807c83","dark":false},{"id":"studio-l73","no":"L73","name":"라즈베리 · 낮","group":"라이트","family":"","bg":"#f5f1f2","pn":"#ffffff","tx":"#2a1d2b","mu":"#6c636d","pr":"#842553","on":"#ffffff","bd":"#d2cdd0","dg":"#ac2234","ondg":"#ffffff","control":"#837a83","dark":false},{"id":"studio-l74","no":"L74","name":"진달래 · 낮","group":"라이트","family":"","bg":"#f6f1f2","pn":"#ffffff","tx":"#2f1c2c","mu":"#6f626d","pr":"#a01e5c","on":"#ffffff","bd":"#d4cdd0","dg":"#ac2234","ondg":"#ffffff","control":"#877a83","dark":false},{"id":"studio-l75","no":"L75","name":"로즈우드 · 낮","group":"라이트","family":"","bg":"#f5f2f2","pn":"#ffffff","tx":"#2a222c","mu":"#6c676d","pr":"#834057","on":"#ffffff","bd":"#d2cfd0","dg":"#ac2234","ondg":"#ffffff","control":"#837e83","dark":false},{"id":"studio-l76","no":"L76","name":"자두 · 낮","group":"라이트","family":"","bg":"#f4f1f1","pn":"#ffffff","tx":"#251c28","mu":"#69626b","pr":"#692241","on":"#ffffff","bd":"#d1cdcf","dg":"#ac2234","ondg":"#ffffff","control":"#807a80","dark":false},{"id":"studio-l77","no":"L77","name":"석류 · 낮","group":"라이트","family":"","bg":"#f5f1f1","pn":"#ffffff","tx":"#2c1e26","mu":"#6d6469","pr":"#902d39","on":"#ffffff","bd":"#d3cdce","dg":"#ac2234","ondg":"#ffffff","control":"#847b7f","dark":false},{"id":"studio-l78","no":"L78","name":"와인 · 낮","group":"라이트","family":"","bg":"#f4f1f0","pn":"#ffffff","tx":"#251c25","mu":"#696269","pr":"#681e30","on":"#ffffff","bd":"#d1cdcd","dg":"#ac2234","ondg":"#ffffff","control":"#807a7e","dark":false},{"id":"studio-l79","no":"L79","name":"테라코타 · 낮","group":"라이트","family":"","bg":"#f6f2f0","pn":"#ffffff","tx":"#2d2125","mu":"#6e6669","pr":"#943e31","on":"#ffffff","bd":"#d4cecd","dg":"#ac2234","ondg":"#ffffff","control":"#857d7e","dark":false},{"id":"studio-l80","no":"L80","name":"벽돌 · 낮","group":"라이트","family":"","bg":"#f5f1f0","pn":"#ffffff","tx":"#2a1f22","mu":"#6c6467","pr":"#873322","on":"#ffffff","bd":"#d2cdcd","dg":"#ac2234","ondg":"#ffffff","control":"#837b7d","dark":false},{"id":"studio-l81","no":"L81","name":"피칸 · 낮","group":"라이트","family":"","bg":"#f4f2f0","pn":"#ffffff","tx":"#272224","mu":"#6a6768","pr":"#76402d","on":"#ffffff","bd":"#d1cfcd","dg":"#ac2234","ondg":"#ffffff","control":"#817e7e","dark":false},{"id":"studio-l82","no":"L82","name":"꼬냑 · 낮","group":"라이트","family":"","bg":"#f5f2ef","pn":"#ffffff","tx":"#2a2321","mu":"#6c6766","pr":"#84491a","on":"#ffffff","bd":"#d2cfcc","dg":"#ac2234","ondg":"#ffffff","control":"#837e7c","dark":false},{"id":"studio-l83","no":"L83","name":"토파즈 · 낮","group":"라이트","family":"","bg":"#f5f3ef","pn":"#ffffff","tx":"#2a2520","mu":"#6c6965","pr":"#855417","on":"#ffffff","bd":"#d2d0cc","dg":"#ac2234","ondg":"#ffffff","control":"#83807b","dark":false},{"id":"studio-l84","no":"L84","name":"캐러멜 · 낮","group":"라이트","family":"","bg":"#f4f2ef","pn":"#ffffff","tx":"#26221e","mu":"#696764","pr":"#6f410c","on":"#ffffff","bd":"#d1cfcb","dg":"#ac2234","ondg":"#ffffff","control":"#817e7a","dark":false},{"id":"studio-l85","no":"L85","name":"카키골드 · 낮","group":"라이트","family":"","bg":"#f4f3ef","pn":"#ffffff","tx":"#262620","mu":"#696965","pr":"#6d5719","on":"#ffffff","bd":"#d1d0cc","dg":"#ac2234","ondg":"#ffffff","control":"#81807b","dark":false},{"id":"studio-l86","no":"L86","name":"황동 · 낮","group":"라이트","family":"","bg":"#f4f3f0","pn":"#ffffff","tx":"#242524","mu":"#686968","pr":"#65542f","on":"#ffffff","bd":"#d1d0cd","dg":"#ac2234","ondg":"#ffffff","control":"#80807e","dark":false},{"id":"studio-l87","no":"L87","name":"월넛 · 낮","group":"라이트","family":"","bg":"#f3f2f0","pn":"#ffffff","tx":"#222224","mu":"#676768","pr":"#57402b","on":"#ffffff","bd":"#cfcfcd","dg":"#ac2234","ondg":"#ffffff","control":"#7e7e7e","dark":false},{"id":"studio-l88","no":"L88","name":"커피 · 낮","group":"라이트","family":"","bg":"#f3f2f0","pn":"#ffffff","tx":"#222025","mu":"#676569","pr":"#593932","on":"#ffffff","bd":"#cfcecd","dg":"#ac2234","ondg":"#ffffff","control":"#7e7c7e","dark":false},{"id":"studio-l89","no":"L89","name":"카카오 · 낮","group":"라이트","family":"","bg":"#f2f1f0","pn":"#ffffff","tx":"#1f1f25","mu":"#646469","pr":"#493333","on":"#ffffff","bd":"#cecdcd","dg":"#ac2234","ondg":"#ffffff","control":"#7c7b7e","dark":false},{"id":"studio-l90","no":"L90","name":"무화과 · 낮","group":"라이트","family":"","bg":"#f4f2f2","pn":"#ffffff","tx":"#26232c","mu":"#69676d","pr":"#6d4858","on":"#ffffff","bd":"#d1cfd0","dg":"#ac2234","ondg":"#ffffff","control":"#817e83","dark":false},{"id":"studio-l91","no":"L91","name":"로즈스톤 · 낮","group":"라이트","family":"","bg":"#f4f3f2","pn":"#ffffff","tx":"#27252d","mu":"#6a696e","pr":"#735460","on":"#ffffff","bd":"#d1d0d1","dg":"#ac2234","ondg":"#ffffff","control":"#818084","dark":false},{"id":"studio-l92","no":"L92","name":"안개보라 · 낮","group":"라이트","family":"","bg":"#f4f3f3","pn":"#ffffff","tx":"#242631","mu":"#686971","pr":"#645876","on":"#ffffff","bd":"#d1d0d2","dg":"#ac2234","ondg":"#ffffff","control":"#808086","dark":false},{"id":"studio-l93","no":"L93","name":"푸른회색 · 낮","group":"라이트","family":"","bg":"#f2f3f3","pn":"#ffffff","tx":"#1e2730","mu":"#646a70","pr":"#435e71","on":"#ffffff","bd":"#ced0d2","dg":"#ac2234","ondg":"#ffffff","control":"#7b8186","dark":false},{"id":"studio-l94","no":"L94","name":"티타늄 · 낮","group":"라이트","family":"","bg":"#f2f3f3","pn":"#ffffff","tx":"#20262e","mu":"#65696f","pr":"#4b5764","on":"#ffffff","bd":"#ced0d2","dg":"#ac2234","ondg":"#ffffff","control":"#7c8085","dark":false},{"id":"studio-l95","no":"L95","name":"목탄 · 낮","group":"라이트","family":"","bg":"#f2f2f1","pn":"#ffffff","tx":"#1c2127","mu":"#62666a","pr":"#393b40","on":"#ffffff","bd":"#cececf","dg":"#ac2234","ondg":"#ffffff","control":"#7a7d80","dark":false},{"id":"studio-l96","no":"L96","name":"잉크 · 낮","group":"라이트","family":"","bg":"#f1f1f1","pn":"#ffffff","tx":"#181e25","mu":"#606469","pr":"#212c34","on":"#ffffff","bd":"#cccdce","dg":"#ac2234","ondg":"#ffffff","control":"#777b7f","dark":false},{"id":"studio-l97","no":"L97","name":"슬레이트 · 낮","group":"라이트","family":"","bg":"#f2f3f2","pn":"#ffffff","tx":"#1c2429","mu":"#62686b","pr":"#364e4b","on":"#ffffff","bd":"#ced0d0","dg":"#ac2234","ondg":"#ffffff","control":"#7a7f81","dark":false},{"id":"studio-l98","no":"L98","name":"솔잎회색 · 낮","group":"라이트","family":"","bg":"#f2f3f2","pn":"#ffffff","tx":"#20272a","mu":"#656a6c","pr":"#4b5b4d","on":"#ffffff","bd":"#ced0d0","dg":"#ac2234","ondg":"#ffffff","control":"#7c8182","dark":false},{"id":"studio-l99","no":"L99","name":"현무암 · 낮","group":"라이트","family":"","bg":"#f2f2f1","pn":"#ffffff","tx":"#1c2125","mu":"#626669","pr":"#383b35","on":"#ffffff","bd":"#cecece","dg":"#ac2234","ondg":"#ffffff","control":"#7a7d7f","dark":false},{"id":"studio-l100","no":"L100","name":"백금 · 낮","group":"라이트","family":"","bg":"#f2f2f1","pn":"#ffffff","tx":"#1f2327","mu":"#64676a","pr":"#494640","on":"#ffffff","bd":"#cecfcf","dg":"#ac2234","ondg":"#ffffff","control":"#7c7e80","dark":false},{"id":"studio-d51","no":"D51","name":"딥포레스트 · 밤","group":"다크","family":"","bg":"#0f1a1c","pn":"#172726","tx":"#eef7f3","mu":"#b6c1be","pr":"#89d9ae","on":"#12151b","bd":"#4b5656","dg":"#ffadb6","ondg":"#12151b","control":"#8c9694","dark":true},{"id":"studio-d52","no":"D52","name":"유칼립투스 · 밤","group":"다크","family":"","bg":"#131d1f","pn":"#1c292a","tx":"#eff6f5","mu":"#b8c1c0","pr":"#98d2bc","on":"#12151b","bd":"#4e5859","dg":"#ffadb6","ondg":"#12151b","control":"#8e9797","dark":true},{"id":"studio-d53","no":"D53","name":"흑청옥 · 밤","group":"다크","family":"","bg":"#0c1a1e","pn":"#12272a","tx":"#eaf6f6","mu":"#b2c0c1","pr":"#68d4c8","on":"#12151b","bd":"#485558","dg":"#ffadb6","ondg":"#12151b","control":"#889597","dark":true},{"id":"studio-d54","no":"D54","name":"소나무 · 밤","group":"다크","family":"","bg":"#131a1a","pn":"#1d2622","tx":"#f1f5f1","mu":"#babfbb","pr":"#abc997","on":"#12151b","bd":"#4f5554","dg":"#ffadb6","ondg":"#12151b","control":"#8f9592","dark":true},{"id":"studio-d55","no":"D55","name":"월계수 · 밤","group":"다크","family":"","bg":"#171c19","pn":"#232921","tx":"#f4f7f1","mu":"#bec1bb","pr":"#c3da95","on":"#12151b","bd":"#535753","dg":"#ffadb6","ondg":"#12151b","control":"#939792","dark":true},{"id":"studio-d56","no":"D56","name":"흑올리브 · 밤","group":"다크","family":"","bg":"#181b18","pn":"#252720","tx":"#f6f6f0","mu":"#c0c0ba","pr":"#dbd18a","on":"#12151b","bd":"#545652","dg":"#ffadb6","ondg":"#12151b","control":"#949691","dark":true},{"id":"studio-d57","no":"D57","name":"수초 · 밤","group":"다크","family":"","bg":"#131c1f","pn":"#1b282a","tx":"#eef5f5","mu":"#b7c0c0","pr":"#89cbc0","on":"#12151b","bd":"#4e5759","dg":"#ffadb6","ondg":"#12151b","control":"#8e9697","dark":true},{"id":"studio-d58","no":"D58","name":"빙하호 · 밤","group":"다크","family":"","bg":"#0e1c23","pn":"#152930","tx":"#ecf6f9","mu":"#b4c1c5","pr":"#7ad4e3","on":"#12151b","bd":"#4a575d","dg":"#ffadb6","ondg":"#12151b","control":"#8a969b","dark":true},{"id":"studio-d59","no":"D59","name":"페트롤 · 밤","group":"다크","family":"","bg":"#0f181e","pn":"#17242a","tx":"#edf4f7","mu":"#b5bec2","pr":"#82c2d1","on":"#12151b","bd":"#4b5359","dg":"#ffadb6","ondg":"#12151b","control":"#8b9398","dark":true},{"id":"studio-d60","no":"D60","name":"딥시 · 밤","group":"다크","family":"","bg":"#0e1a21","pn":"#13262e","tx":"#e8f5f8","mu":"#b1bfc3","pr":"#52cbda","on":"#12151b","bd":"#49555b","dg":"#ffadb6","ondg":"#12151b","control":"#889599","dark":true},{"id":"studio-d61","no":"D61","name":"도자기 · 밤","group":"다크","family":"","bg":"#111922","pn":"#192531","tx":"#eef5fb","mu":"#b7bfc6","pr":"#8ac5fa","on":"#12151b","bd":"#4d545d","dg":"#ffadb6","ondg":"#12151b","control":"#8d949c","dark":true},{"id":"studio-d62","no":"D62","name":"사파이어 · 밤","group":"다크","family":"","bg":"#0f1827","pn":"#182336","tx":"#eef4fb","mu":"#b6bec8","pr":"#8db9ff","on":"#12151b","bd":"#4b5360","dg":"#ffadb6","ondg":"#12151b","control":"#8c939e","dark":true},{"id":"studio-d63","no":"D63","name":"코발트 · 밤","group":"다크","family":"","bg":"#12192a","pn":"#1c2438","tx":"#f0f4fb","mu":"#b9bec8","pr":"#a2baff","on":"#12151b","bd":"#4e5462","dg":"#ffadb6","ondg":"#12151b","control":"#8e949f","dark":true},{"id":"studio-d64","no":"D64","name":"청금석 · 밤","group":"다크","family":"","bg":"#101623","pn":"#1a2031","tx":"#f0f2fa","mu":"#b8bbc6","pr":"#9ea5f6","on":"#12151b","bd":"#4c515d","dg":"#ffadb6","ondg":"#12151b","control":"#8d919b","dark":true},{"id":"studio-d65","no":"D65","name":"먹남색 · 밤","group":"다크","family":"","bg":"#11161e","pn":"#1a212b","tx":"#f0f4f8","mu":"#b8bdc3","pr":"#9bbeda","on":"#12151b","bd":"#4d5259","dg":"#ffadb6","ondg":"#12151b","control":"#8e9298","dark":true},{"id":"studio-d66","no":"D66","name":"항구 · 밤","group":"다크","family":"","bg":"#131921","pn":"#1e252f","tx":"#f2f6fa","mu":"#bbc0c5","pr":"#b6cfec","on":"#12151b","bd":"#4f555c","dg":"#ffadb6","ondg":"#12151b","control":"#90959b","dark":true},{"id":"studio-d67","no":"D67","name":"플럼블루 · 밤","group":"다크","family":"","bg":"#151824","pn":"#1f2132","tx":"#f1f1fa","mu":"#babbc6","pr":"#a5a2ef","on":"#12151b","bd":"#50535e","dg":"#ffadb6","ondg":"#12151b","control":"#90929c","dark":true},{"id":"studio-d68","no":"D68","name":"미드나잇 · 밤","group":"다크","family":"","bg":"#13151e","pn":"#1f202d","tx":"#f3f3fb","mu":"#bcbcc5","pr":"#bdb2ff","on":"#12151b","bd":"#4f515a","dg":"#ffadb6","ondg":"#12151b","control":"#90919a","dark":true},{"id":"studio-d69","no":"D69","name":"블루베리 · 밤","group":"다크","family":"","bg":"#171626","pn":"#221f34","tx":"#f3f1fa","mu":"#bdbac7","pr":"#bf9cef","on":"#12151b","bd":"#52515f","dg":"#ffadb6","ondg":"#12151b","control":"#92919d","dark":true},{"id":"studio-d70","no":"D70","name":"아이리스 · 밤","group":"다크","family":"","bg":"#181829","pn":"#232237","tx":"#f3f2fb","mu":"#bdbcc8","pr":"#b9a5fa","on":"#12151b","bd":"#535362","dg":"#ffadb6","ondg":"#12151b","control":"#93929f","dark":true},{"id":"studio-d71","no":"D71","name":"바이올렛 · 밤","group":"다크","family":"","bg":"#1c1626","pn":"#292134","tx":"#f6f3fb","mu":"#c1bcc7","pr":"#dbb3fa","on":"#12151b","bd":"#575260","dg":"#ffadb6","ondg":"#12151b","control":"#96929d","dark":true},{"id":"studio-d72","no":"D72","name":"오디 · 밤","group":"다크","family":"","bg":"#19161f","pn":"#27202c","tx":"#f7f2f8","mu":"#c1bbc3","pr":"#e3aeda","on":"#12151b","bd":"#55515a","dg":"#ffadb6","ondg":"#12151b","control":"#959199","dark":true},{"id":"studio-d73","no":"D73","name":"라즈베리 · 밤","group":"다크","family":"","bg":"#1d141e","pn":"#2c1d2a","tx":"#f9f0f6","mu":"#c4b9c1","pr":"#f898c8","on":"#12151b","bd":"#584f58","dg":"#ffadb6","ondg":"#12151b","control":"#988f97","dark":true},{"id":"studio-d74","no":"D74","name":"진달래 · 밤","group":"다크","family":"","bg":"#21131f","pn":"#301c2a","tx":"#faf1f5","mu":"#c5bac0","pr":"#ff9cbc","on":"#12151b","bd":"#5c4f59","dg":"#ffadb6","ondg":"#12151b","control":"#9b8f97","dark":true},{"id":"studio-d75","no":"D75","name":"로즈우드 · 밤","group":"다크","family":"","bg":"#1d171e","pn":"#2b2229","tx":"#f8f3f5","mu":"#c3bdc0","pr":"#ebb5c3","on":"#12151b","bd":"#585258","dg":"#ffadb6","ondg":"#12151b","control":"#989296","dark":true},{"id":"studio-d76","no":"D76","name":"자두 · 밤","group":"다크","family":"","bg":"#1a131c","pn":"#271c26","tx":"#f6f0f3","mu":"#c0b9be","pr":"#de91ad","on":"#12151b","bd":"#554f56","dg":"#ffadb6","ondg":"#12151b","control":"#958f94","dark":true},{"id":"studio-d77","no":"D77","name":"석류 · 밤","group":"다크","family":"","bg":"#1f151b","pn":"#2e1d24","tx":"#f9eff1","mu":"#c4b8bc","pr":"#f98b98","on":"#12151b","bd":"#5a5055","dg":"#ffadb6","ondg":"#12151b","control":"#998f93","dark":true},{"id":"studio-d78","no":"D78","name":"와인 · 밤","group":"다크","family":"","bg":"#1a1319","pn":"#281c22","tx":"#f8f1f2","mu":"#c2babc","pr":"#ee9d9c","on":"#12151b","bd":"#564f54","dg":"#ffadb6","ondg":"#12151b","control":"#968f93","dark":true},{"id":"studio-d79","no":"D79","name":"테라코타 · 밤","group":"다크","family":"","bg":"#1f171a","pn":"#2e2122","tx":"#f9f2f0","mu":"#c4bcba","pr":"#fcab92","on":"#12151b","bd":"#5a5254","dg":"#ffadb6","ondg":"#12151b","control":"#999292","dark":true},{"id":"studio-d80","no":"D80","name":"벽돌 · 밤","group":"다크","family":"","bg":"#1e1518","pn":"#2c1d1e","tx":"#f7efed","mu":"#c2b8b7","pr":"#e99072","on":"#12151b","bd":"#595052","dg":"#ffadb6","ondg":"#12151b","control":"#988f8f","dark":true},{"id":"studio-d81","no":"D81","name":"피칸 · 밤","group":"다크","family":"","bg":"#1c1719","pn":"#2a2121","tx":"#f7f2f0","mu":"#c2bcba","pr":"#e4ad8f","on":"#12151b","bd":"#575253","dg":"#ffadb6","ondg":"#12151b","control":"#979291","dark":true},{"id":"studio-d82","no":"D82","name":"꼬냑 · 밤","group":"다크","family":"","bg":"#1d1817","pn":"#2b221c","tx":"#f7f2ec","mu":"#c2bcb6","pr":"#e6a563","on":"#12151b","bd":"#585351","dg":"#ffadb6","ondg":"#12151b","control":"#97928e","dark":true},{"id":"studio-d83","no":"D83","name":"토파즈 · 밤","group":"다크","family":"","bg":"#1d1a16","pn":"#2c261c","tx":"#f9f5ed","mu":"#c4bfb7","pr":"#f6c573","on":"#12151b","bd":"#585550","dg":"#ffadb6","ondg":"#12151b","control":"#98958e","dark":true},{"id":"studio-d84","no":"D84","name":"캐러멜 · 밤","group":"다크","family":"","bg":"#1b1715","pn":"#2b241e","tx":"#faf6f1","mu":"#c4bfba","pr":"#ffd593","on":"#12151b","bd":"#575350","dg":"#ffadb6","ondg":"#12151b","control":"#989490","dark":true},{"id":"studio-d85","no":"D85","name":"카키골드 · 밤","group":"다크","family":"","bg":"#1a1a16","pn":"#27261d","tx":"#f6f5ef","mu":"#c0bfb8","pr":"#dfc484","on":"#12151b","bd":"#555551","dg":"#ffadb6","ondg":"#12151b","control":"#959590","dark":true},{"id":"studio-d86","no":"D86","name":"황동 · 밤","group":"다크","family":"","bg":"#191a19","pn":"#262521","tx":"#f5f3f0","mu":"#bfbdba","pr":"#d3b58a","on":"#12151b","bd":"#545553","dg":"#ffadb6","ondg":"#12151b","control":"#949491","dark":true},{"id":"studio-d87","no":"D87","name":"월넛 · 밤","group":"다크","family":"","bg":"#171719","pn":"#252223","tx":"#f7f4f2","mu":"#c0bdbc","pr":"#e1bfa6","on":"#12151b","bd":"#535354","dg":"#ffadb6","ondg":"#12151b","control":"#949393","dark":true},{"id":"studio-d88","no":"D88","name":"커피 · 밤","group":"다크","family":"","bg":"#18161a","pn":"#252023","tx":"#f6f2f2","mu":"#c0bbbc","pr":"#dbaf9d","on":"#12151b","bd":"#545154","dg":"#ffadb6","ondg":"#12151b","control":"#949193","dark":true},{"id":"studio-d89","no":"D89","name":"카카오 · 밤","group":"다크","family":"","bg":"#16151a","pn":"#221f23","tx":"#f4f2f1","mu":"#bdbbbb","pr":"#c8a79b","on":"#12151b","bd":"#525154","dg":"#ffadb6","ondg":"#12151b","control":"#929192","dark":true},{"id":"studio-d90","no":"D90","name":"무화과 · 밤","group":"다크","family":"","bg":"#1a181f","pn":"#28232a","tx":"#f7f4f6","mu":"#c1bec1","pr":"#e2bcc6","on":"#12151b","bd":"#565359","dg":"#ffadb6","ondg":"#12151b","control":"#969397","dark":true},{"id":"studio-d91","no":"D91","name":"로즈스톤 · 밤","group":"다크","family":"","bg":"#1b1a20","pn":"#27242b","tx":"#f5f2f5","mu":"#bfbcc0","pr":"#cdaabd","on":"#12151b","bd":"#56545a","dg":"#ffadb6","ondg":"#12151b","control":"#959397","dark":true},{"id":"studio-d92","no":"D92","name":"안개보라 · 밤","group":"다크","family":"","bg":"#191a22","pn":"#25252f","tx":"#f5f4f8","mu":"#bfbec4","pr":"#d0beda","on":"#12151b","bd":"#54555c","dg":"#ffadb6","ondg":"#12151b","control":"#94949a","dark":true},{"id":"studio-d93","no":"D93","name":"푸른회색 · 밤","group":"다크","family":"","bg":"#151b22","pn":"#1f262e","tx":"#f1f5f7","mu":"#babfc3","pr":"#abc4d4","on":"#12151b","bd":"#50565c","dg":"#ffadb6","ondg":"#12151b","control":"#909599","dark":true},{"id":"studio-d94","no":"D94","name":"티타늄 · 밤","group":"다크","family":"","bg":"#161a20","pn":"#22262c","tx":"#f4f5f7","mu":"#bdbfc2","pr":"#c4c9d1","on":"#12151b","bd":"#52555a","dg":"#ffadb6","ondg":"#12151b","control":"#929598","dark":true},{"id":"studio-d95","no":"D95","name":"목탄 · 밤","group":"다크","family":"","bg":"#14161b","pn":"#212328","tx":"#f5f6f8","mu":"#bebfc2","pr":"#d3d5db","on":"#12151b","bd":"#515257","dg":"#ffadb6","ondg":"#12151b","control":"#929397","dark":true},{"id":"studio-d96","no":"D96","name":"잉크 · 밤","group":"다크","family":"","bg":"#10151a","pn":"#1b2126","tx":"#f2f5f7","mu":"#babec1","pr":"#afc8cf","on":"#12151b","bd":"#4d5156","dg":"#ffadb6","ondg":"#12151b","control":"#8f9296","dark":true},{"id":"studio-d97","no":"D97","name":"슬레이트 · 밤","group":"다크","family":"","bg":"#13191d","pn":"#1f2629","tx":"#f4f6f7","mu":"#bdc0c1","pr":"#c2d6d0","on":"#12151b","bd":"#505558","dg":"#ffadb6","ondg":"#12151b","control":"#919597","dark":true},{"id":"studio-d98","no":"D98","name":"솔잎회색 · 밤","group":"다크","family":"","bg":"#161b1d","pn":"#212728","tx":"#f2f6f4","mu":"#bcc0bf","pr":"#b6d1b8","on":"#12151b","bd":"#515657","dg":"#ffadb6","ondg":"#12151b","control":"#919695","dark":true},{"id":"studio-d99","no":"D99","name":"현무암 · 밤","group":"다크","family":"","bg":"#13161a","pn":"#202325","tx":"#f5f6f4","mu":"#bebfbe","pr":"#d5d6b8","on":"#12151b","bd":"#505255","dg":"#ffadb6","ondg":"#12151b","control":"#929394","dark":true},{"id":"studio-d100","no":"D100","name":"백금 · 밤","group":"다크","family":"","bg":"#16181b","pn":"#242528","tx":"#f7f7f7","mu":"#c0c0c1","pr":"#e1ddd4","on":"#12151b","bd":"#535456","dg":"#ffadb6","ondg":"#12151b","control":"#949596","dark":true}];
+// The build places the 201 workroom colors in vtPalette immediately before this script.
+;(() => {
+  'use strict';
+  const root = document.documentElement;
+  const key = 'vtMessengerColor.v1', follow = 'workroom';
+  const aliases = {bg:'canvas',pn:'bar',tx:'text',mu:'sub',pr:'accent',on:'on',bd:'line',dg:'danger',ondg:'on-danger'};
+  const fields = Object.keys(aliases);
+  const colors = vtPalette.filter(t=>t && typeof t.id==='string' && typeof t.no==='string' &&
+    fields.every(k=>typeof t[k]==='string' && /^#[0-9a-f]{6}$/i.test(t[k])));
+  const palette = new Map(colors.map(t=>[t.id,t]));
+  const base = colors.find(t=>t.no==='G01') || colors[0];
+  if (!base) return;
+  const isWeb = () => !!(document.getElementById('pSchedule') && document.getElementById('tabList'));
+  const valid = id => palette.has(id) || (id===follow && isWeb());
+  const choose = id => valid(id) ? id : base.id;
+  const describe = id => id===follow ? '작업실 색감 따르기' : palette.get(id).no+' · '+palette.get(id).name;
+  const read = () => { try { return choose(localStorage.getItem(key)); } catch { return base.id; } };
+  let saved=read(), shown=saved, dialog=null, refresh=null, tracking=null;
+
+  function paint(id) {
+    shown=choose(id);
+    const sync=shown===follow;
+    const t=sync ? base : palette.get(shown);
+    const dark=sync ? root.hasAttribute('data-dark') : !!t.dark;
+    for (const field of fields) {
+      const fallback=field==='ondg' ? 'var(--on,'+base.ondg+')' : base[field];
+      const value=sync ? 'var(--'+aliases[field]+','+fallback+')' : t[field];
+      root.style.setProperty('--vt'+field,value);
+    }
+    root.dataset.vtScheme=dark?'dark':'light';
+    if (!sync && tracking) { tracking.disconnect(); tracking=null; }
+    if (sync && !tracking && typeof MutationObserver==='function') {
+      tracking=new MutationObserver(()=>{
+        if (shown===follow) root.dataset.vtScheme=root.hasAttribute('data-dark')?'dark':'light';
+      });
+      tracking.observe(root,{attributes:true,attributeFilter:['data-dark']});
+    }
+  }
+
+  // apply() repaints the current selection without writing. An explicit id commits it.
+  function apply(id) {
+    if (typeof id==='object' && id) id=id.id;
+    if (valid(id)) {
+      saved=id;
+      try { localStorage.setItem(key,saved); } catch {}
+    }
+    paint(saved);
+    if (refresh) refresh();
+    return saved;
+  }
+
+  const make=(tag,cls,label)=>{
+    const item=document.createElement(tag);
+    if (cls) item.className='vtcp-'+cls;
+    if (label) item.textContent=label;
+    return item;
+  };
+  const button=(cls,label,action)=>{
+    const item=make('button',cls,label);
+    item.type='button';
+    item.addEventListener('click',action);
+    return item;
+  };
+  const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+  function open() {
+    if (dialog?.open) return;
+    const modal=dialog=make('dialog');
+    modal.id='vtColorPicker';
+    modal.setAttribute('aria-labelledby','vtcpHeading');
+    modal.setAttribute('aria-describedby','vtcpExplain');
+    let scope=shown!==follow && palette.get(shown)?.dark ? 'dark':'light';
+    const head=make('div','heading'), intro=make('div','intro');
+    const title=make('h2',null,'색감 선택');
+    title.id='vtcpHeading';
+    const help=make('p',null,'색을 눌러 미리 보고 적용을 누르세요.');
+    help.id='vtcpExplain';
+    intro.append(title,help);
+    const close=button('x','×',()=>dismiss(false));
+    close.setAttribute('aria-label','취소하고 닫기');
+    head.append(intro,close);
+    const tools=make('div','tools'), filters=make('div','filters');
+    filters.setAttribute('role','group');
+    filters.setAttribute('aria-label','색상 종류');
+    const search=make('input','search');
+    search.type='search';
+    search.maxLength=80;
+    search.autocomplete='off';
+    search.spellcheck=false;
+    search.placeholder='이름 또는 번호 검색';
+    search.setAttribute('aria-label','색상 이름 또는 번호 검색');
+    const tabs=new Map();
+    for (const [code,text] of [['all','전체'],['light','라이트'],['dark','다크']]) {
+      const tab=button('filter',text,()=>{ scope=code; render(); });
+      tabs.set(code,tab);
+      filters.append(tab);
+    }
+    tools.append(filters,search);
+    const preview=make('div','preview'), current=make('strong','now'), count=make('span','count');
+    current.setAttribute('aria-live','polite');
+    preview.append(current,count);
+    const grid=make('div','grid');
+    grid.setAttribute('role','group');
+    grid.setAttribute('aria-label','색상 목록');
+    const footer=make('div','actions');
+    const reset=button('reset','기본 G01',()=>{ scope='light';search.value=''; paint(base.id);render(); });
+    const linked=button('link','작업실 색감 따르기',()=>{ paint(follow); refresh(); });
+    const cancel=button('cancel','취소',()=>dismiss(false));
+    const save=button('save','적용',()=>dismiss(true));
+    footer.append(reset);
+    if (isWeb()) footer.append(linked);
+    footer.append(cancel,save);
+    modal.append(head,tools,preview,grid,footer);
+    let cards=[];
+    refresh=()=>{
+      current.textContent='미리보기　'+describe(shown);
+      linked.setAttribute('aria-pressed',String(shown===follow));
+      for (const tile of cards) tile.setAttribute('aria-pressed',String(tile.dataset.id===shown));
+    };
+    function render() {
+      for (const [which,tab] of tabs) tab.setAttribute('aria-pressed',String(scope===which));
+      const q=norm(search.value);
+      const matches=colors.filter(t=>(scope==='all'||(scope==='dark')===!!t.dark) &&
+        (!q || norm([t.no,t.name,t.group,t.family,t.id,t.pr].join(' ')).includes(q)));
+      count.textContent=matches.length+'개';
+      cards=[];
+      const fragment=document.createDocumentFragment();
+      for (const t of matches) {
+        const tile=button('tile','',()=>{ paint(t.id);refresh(); });
+        tile.dataset.id=t.id;
+        tile.title=describe(t.id);
+        tile.setAttribute('aria-label',tile.title);
+        const art=make('span','art');
+        art.setAttribute('aria-hidden','true');
+        for (const k of ['bg','pn','pr','tx','bd','on']) art.style.setProperty('--cp-'+k,t[k]);
+        art.append(make('span','sample','가'),make('span','mark','✓'));
+        tile.append(art,make('span','code',t.no),make('span','name',t.name));
+        cards.push(tile);
+        fragment.append(tile);
+      }
+      if (!cards.length) fragment.append(make('p','empty','일치하는 색상이 없습니다. 다른 이름이나 번호를 입력해 주세요.'));
+      grid.replaceChildren(fragment);
+      refresh();
+      const selected=cards.find(el=>el.dataset.id===shown);
+      grid.scrollTop=!q && selected ? Math.max(0,selected.offsetTop-6) : 0;
+    }
+    function dismiss(commit) {
+      if (dialog!==modal) return;
+      const id=shown;
+      refresh=null;
+      dialog=null;
+      if (commit) apply(id);
+      else paint(saved);
+      if (modal.open) modal.close();
+      modal.remove();
+    }
+    search.addEventListener('input',()=>{ if(search.value.trim()) scope='all';render(); });
+    modal.addEventListener('cancel',ev=>{ev.preventDefault();dismiss(false);});
+    modal.addEventListener('close',()=>dismiss(false));
+    modal.addEventListener('click',ev=>{
+      if (ev.target!==modal) return;
+      const r=modal.getBoundingClientRect();
+      if (ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom) dismiss(false);
+    });
+    modal.addEventListener('keydown',ev=>{
+      if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();dismiss(false);}
+    });
+    document.body.append(modal);
+    modal.showModal();
+    render();
+    close.focus({preventScroll:true});
+  }
+  window.addEventListener('storage',e=>{
+    if (e.key!==key && e.key!==null) return;
+    saved=read();
+    if (!dialog) paint(saved);
+  });
+  window.vtColors={open,apply};
+  paint(saved);
+  if (document.readyState==='loading') {
+    document.addEventListener('DOMContentLoaded',()=>{
+      if (!dialog) { saved=read();paint(saved); }
+    },{once:true});
+  }
+})();
+
+document.getElementById('vtChooseColors').onclick=()=>window.vtColors.open();
+})();
+</script>
 </body>
 </html>
