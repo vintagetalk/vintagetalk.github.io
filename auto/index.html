@@ -297,9 +297,10 @@
   #waAccounts .wa-meta-api>* { grid-column:1/-1; }
   .wa-meta-links { display:flex; gap:5px 10px; flex-wrap:wrap; padding:6px 0; }
   .wa-meta-links a { color:var(--accent); font-size:13px; text-underline-offset:3px; font-weight:600; }
-  #waMetaPanel,#waMetaPanel label { display:grid; gap:5px; font-size:13px; }
-  #pMessenger #waMetaPanel input { width:100%; min-width:0; background:var(--bar); padding:6px; }
-  #pMessenger #waMetaPanel button { color:var(--on); background:var(--accent); }
+  #waMetaPanel,#waMetaPanel label,#lineApiPanel,#lineApiPanel label { display:grid; gap:5px; font-size:13px; min-width:0; }
+  #pMessenger #waMetaPanel input,#pMessenger #lineApiPanel input { width:100%; min-width:0; background:var(--bar); padding:6px; }
+  #pMessenger #waMetaPanel button,#pMessenger #lineApiPanel button { color:var(--on); background:var(--accent); }
+  #pMessenger #lineHookGuide { border-left:3px solid var(--accent); padding:3px 8px; margin-top:4px; }
   #waReportArea { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
   #waReportFile { display:inline-block; font-size:14px; padding:9px 12px; color:var(--on); background:var(--accent); border-radius:10px; text-decoration:none; }
   #waReportNote:empty { display:none; }
@@ -353,7 +354,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 165</span>
+    <span id="shellVer" title="작업실 화면 버전">판 166</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -382,7 +383,7 @@
       <aside class="wa-side">
         <div class="wa-toggle" role="group" aria-label="메신저 선택">
           <button id="waApp" type="button" aria-pressed="true">WhatsApp</button>
-          <button id="waLine" type="button" aria-pressed="false">LINE · 시험 연동</button>
+          <button id="waLine" type="button" aria-pressed="false">LINE</button>
         </div>
         <details id="waAccounts">
           <summary id="waAccountTitle">메신저 로그인 설정</summary>
@@ -407,9 +408,22 @@
               </details>
               <small>Meta가 제공하는 대화만 받을 수 있습니다. 기존 대화는 ‘대화 가져오기’에서 추가할 수 있습니다.</small>
             </div>
+            <div class="wa-account wa-meta-api">
+              <b>LINE · Messaging API</b>
+              <span id="lineApiState"></span>
+              <small id="lineHookState"></small>
+              <small id="lineKnown"></small>
+              <div class="wa-meta-links">
+                <a href="https://manager.line.biz/" target="_blank" rel="noopener noreferrer">LINE 공식 계정 로그인 ↗</a>
+                <a href="https://developers.line.biz/console/" target="_blank" rel="noopener noreferrer">LINE Developers 콘솔 ↗</a>
+              </div>
+              <div id="lineApiPanel"><small>이 PC의 메신저 도우미에서 LINE API를 설정하세요.</small></div>
+              <small id="lineApiResult" role="status"></small>
+              <small id="lineHookGuide">실시간 수신을 시작하려면 외부에서 접근 가능한 HTTPS 웹훅 주소를 마련하고 LINE Developers 콘솔에 별도로 등록하세요.</small>
+            </div>
             <div class="wa-account">
-              <b>LINE</b><button type="button" id="lineLaunch" aria-label="LINE PC 앱 열기">앱 열기</button>
-              <span id="lineConnection"></span><small id="lineKnown"></small>
+              <b>LINE PC · 베타</b><button type="button" id="lineLaunch" aria-label="LINE PC 앱 열기">앱 열기</button>
+              <span id="lineConnection"></span>
               <small>공식 PC 앱에서 직접 로그인한 뒤 대화 목록을 열어 두세요.</small>
             </div>
             <button type="button" id="waRecheck">연결 상태 새로고침</button>
@@ -979,10 +993,13 @@
       const appLabels={line:'LINE'};
       const localMeta=typeof location!=='undefined' && location.hostname==='127.0.0.1';
       const metaFields=[],metaResult=byId('waMetaResult');
+      const lineFields=[],lineResult=byId('lineApiResult'),lineApi=byId('lineApiState'),lineHook=byId('lineHookState');
       let metaBusy=null,filledDefaults=false;
       const hook=byId('waHookSetup'),secretBox=byId('waHookSecret'),verifyBox=byId('waVerifyToken'),hookNote=byId('waHookNote');
       function clearHook(){secretBox.value=verifyBox.value='';hookNote.textContent='';}
       function resetMeta(){
+        for(const field of lineFields)field.value='';
+        lineResult.textContent='';
         filledDefaults=false;clearHook();hook.open=false;hook.hidden=true;
         byId('waHookStatus').textContent='';
         for(const field of metaFields)field.value='';
@@ -990,6 +1007,36 @@
         metaBusy=null;metaResult.textContent='';
       }
       if(localMeta){
+        const linePanel=byId('lineApiPanel');
+        linePanel.replaceChildren();
+        for(const title of ['Channel access token','Channel secret']){
+          const label=node('label','',title),field=node('input');
+          field.type='password';field.autocomplete='off';field.spellcheck=false;
+          field.setAttribute('autocapitalize','off');
+          field.setAttribute('autocorrect','off');
+          lineFields.push(field);label.append(field);linePanel.append(label);
+        }
+        const verifyLine=node('button','','LINE API 연결 확인');
+        verifyLine.type='button';linePanel.append(verifyLine);
+        verifyLine.onclick=async e=>{
+          if(!e?.isTrusted||location.hostname!=='127.0.0.1'||!active()||!pass('owner')||!accountBox.open||metaBusy)return;
+          const [tokenValue,secret]=lineFields.map(f=>f.value.trim());
+          for(const f of lineFields)f.value='';
+          if(!tokenValue||!secret){lineResult.textContent='같은 LINE 채널의 토큰과 시크릿을 모두 입력하세요.';return;}
+          if(checking)checking.abort();
+          checking=null;for(const b of launchers)b.disabled=false;
+          const c=metaBusy=new AbortController();
+          lineResult.textContent='LINE 채널 토큰을 확인하고 있습니다…';
+          try{
+            const data=await request('line-config',{tokenValue,secret},c,35000);
+            if(c!==metaBusy||!accountBox.open||!active())return;
+            if(data?.apps)showConnections(data.apps);
+            lineResult.textContent=data?.connected===true?'LINE 채널 토큰 확인 완료. 웹훅 수신 상태도 확인하세요.':
+              '새 설정을 확인하지 못했습니다. 해당 채널의 값을 다시 확인하세요.';
+          }catch(e){
+            if(c===metaBusy)lineResult.textContent='연결을 확인하지 못했습니다. PC 도우미와 LINE 설정을 확인하세요.';
+          }finally{if(c===metaBusy)metaBusy=null;}
+        };
         hook.ontoggle=()=>{if(!hook.open)clearHook();};
         byId('waHookSave').onclick=async e=>{
           if(!e?.isTrusted||metaBusy||!active()||!accountBox.open||!hook.open||hook.hidden||!pass('owner'))return;
@@ -1052,6 +1099,13 @@
             hook.hidden=!localMeta||state!=='ready';
             byId('waHookStatus').textContent=!apps?'':a?.received?'이번 실행 중 Meta 메시지 수신 확인':
               a?.hook?'수신 설정 저장됨 · 실제 메시지 미확인':'실시간 수신 미확인';
+          }else{
+            lineApi.setAttribute('data-state',a?.api===true?'ready':'unknown');
+            lineApi.textContent=!apps?'':a?.api===true?'공식 API 토큰 확인됨':
+              a?.configured===true?'설정 저장됨 · API 토큰 미확인':'공식 API 미연결';
+            lineHook.textContent=!apps?'':a?.live===true?'LINE 실제 이벤트 수신 확인':
+              a?.hook===true?'웹훅 서명 확인됨 · 실제 이벤트 미확인':'서명된 웹훅 수신 미확인';
+            byId('lineHookGuide').hidden=a?.live===true||a?.hook===true;
           }
           badge.setAttribute('data-state',state);
           badge.textContent=!apps?'':app==='wa'?(state==='ready'?'공식 Cloud API 연결 확인됨 · 24시간 이내 권한 확인':'미연결 · Meta 로그인 또는 API 권한 확인 필요'):labels[state];
@@ -1420,7 +1474,7 @@
         if(!rooms.length){info(channelName()+' 대화를 기다리고 있습니다',status.textContent || '이 PC에서 메신저를 실행하고 대화방을 열어 주세요.');return;}
         if(!current()){info('대화방을 선택하세요','목록에서 방 이름을 누르면 해당 방을 엽니다.');return;}
         if(!current().enabled){
-          info('이 방의 번역이 꺼져 있습니다','대화 목록에서 번역을 체크하면 이 PC가 확보한 과거와 새 대화의 받은 글과 보낸 글을 모두 번역합니다. '+(channel==='wa'?'메신저 로그인 설정에서 Meta API 연결 상태를 확인하세요.':'LINE PC 앱에서 해당 방을 열어 두세요.'));return;
+          info('이 방의 번역이 꺼져 있습니다','대화 목록에서 번역을 체크하면 이 PC가 확보한 과거와 새 대화의 받은 글과 보낸 글을 모두 번역합니다. '+(channel==='wa'?'메신저 로그인 설정에서 Meta API 연결 상태를 확인하세요.':'메신저 로그인 설정에서 LINE API와 웹훅을 확인하거나 LINE PC 앱에서 이 방을 열어 두세요.'));return;
         }
         rows.forEach((r,i)=>{
           if(!matches(r.text||'',search.value) && !matches(r.ko||'',search.value))return;
