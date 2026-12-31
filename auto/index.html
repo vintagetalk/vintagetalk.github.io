@@ -413,6 +413,59 @@
 #vtLibrary .vtl-imggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
 #vtLibrary .vtl-imggrid .vtl-entry{margin:0}
 @media(max-width:720px){#vtLibrary .vtl-head,#vtLibrary .vtl-tools,#vtLibrary .vtl-body{padding:12px}#vtLibrary .vtl-head h2{font-size:18px}#vtLibrary .vtl-tabs button{flex:1 1 40%;padding-inline:5px}#vtLibrary .vtl-row :is(select,input){flex:1 1 44%}#vtLibrary .vtl-entry{padding:12px}#vtLibrary .vtl-tags button{font-size:12px}#vtLibrary .vtl-head p{font-size:12px}}
+#vtLibrary .vtl-statstrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:0 0 16px}
+#vtLibrary .vtl-stat{display:flex;align-items:flex-start;flex-direction:column;text-align:left;padding:10px 14px;background:white;border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 3px #143a2c06;font-weight:500;font-size:13px;color:var(--grey)}
+#vtLibrary .vtl-stat strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;font-weight:700;color:var(--forest)}
+#vtLibrary .vtl-stat:last-child strong{color:#995811}
+#vtLibrary .vtl-overview{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start;gap:14px;margin-bottom:12px}
+#vtLibrary .vtl-panel{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;overflow-wrap:anywhere}
+#vtLibrary .vtl-panel .vtl-summary{margin-bottom:9px}
+#vtLibrary .vtl-panel .vtl-summary button,#vtLibrary .vtl-trends button,#vtLibrary td button{font-size:13px;min-height:30px;line-height:1.35;padding:5px 8px;border-radius:7px}
+#vtLibrary .vtl-trends{margin-bottom:12px;gap:5px}
+#vtLibrary .vtl-movement{display:flex;flex-direction:column;align-items:start;gap:3px;width:100%;margin:7px 0;background:#f8fbf9;border:1px solid #e1eae4;border-radius:10px;text-align:left;padding:11px 13px;font-variant-numeric:tabular-nums}
+#vtLibrary .vtl-movement strong{font-size:15px}
+#vtLibrary .vtl-up:not([aria-pressed=true]){color:#ac3c29;font-weight:650}
+#vtLibrary .vtl-down:not([aria-pressed=true]){color:#1755a5;font-weight:650}
+#vtLibrary .vtl-plan:not([aria-pressed=true]){color:#915400;font-weight:650}
+#vtLibrary .vtl-timeline{border-bottom:1px solid var(--line);background:#fff;margin:0;overflow:hidden}
+#vtLibrary .vtl-body>.vtl-timeline{border-radius:8px}
+#vtLibrary .vtl-timeline>summary{display:grid;align-items:center;gap:9px;grid-template-columns:135px 34px minmax(0,1fr) auto 12px;list-style:none;color:var(--ink);padding:12px 10px;font-weight:500}
+#vtLibrary .vtl-timeline>summary::after{content:'⌄';font-weight:bold;color:var(--forest)}
+#vtLibrary .vtl-timeline[open]>summary::after{content:'⌃'}
+#vtLibrary .vtl-timeline[open]>summary,#vtLibrary .vtl-timeline>summary:hover{background:#ecf6f1}
+#vtLibrary .vtl-when{font-variant-numeric:tabular-nums;color:var(--grey);font-size:12px}
+#vtLibrary .vtl-mine,#vtLibrary .vtl-other{font-size:12px;font-weight:700;border-radius:5px;text-align:center;padding:2px 0}
+#vtLibrary .vtl-mine{color:#164f8c;background:#edf4ff}
+#vtLibrary .vtl-other{color:#1a634a;background:#e4f4ed}
+#vtLibrary .vtl-excerpt{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left;font-size:14px}
+#vtLibrary .vtl-badges{display:flex;gap:4px}
+#vtLibrary .vtl-detail{padding:10px 16px 14px;overflow-wrap:anywhere}
+#vtLibrary .vtl-original{border-top:1px solid var(--line);padding-top:9px;color:var(--grey)}
+#vtLibrary .vtl-history{margin:10px 0 14px}
+#vtLibrary .vtl-event{margin-top:10px;border-left:3px solid var(--line);padding:9px 14px;line-height:1.75}
+#vtLibrary .vtl-event.vtl-target{border-left-color:var(--forest);background:#f2f8f4}
+#vtLibrary td button+button{margin-left:3px}
+#vtLibrary .vtl-table td,#vtLibrary .vtl-table th{padding:9px}
+#vtLibrary .vtl-table td:nth-child(1),#vtLibrary .vtl-table td:nth-child(2){white-space:normal;overflow-wrap:anywhere;min-width:114px;max-width:198px}
+#vtLibrary .vtl-table td:nth-child(1) div{font-size:12px}
+#vtLibrary .vtl-table td .vtl-note{font-weight:400}
+#vtLibrary .vtl-overview .vtl-timeline>summary{grid-template-columns:auto 34px minmax(0,1fr) 14px;gap:4px 9px;padding:9px 5px}
+#vtLibrary .vtl-overview .vtl-excerpt{grid-area:2/1/3/4}
+#vtLibrary .vtl-overview .vtl-timeline>summary::after{grid-area:1/4/3/5}
+#vtLibrary .vtl-overview .vtl-badges{justify-self:end}
+@media(max-width:870px){
+#vtLibrary .vtl-overview{grid-template-columns:minmax(0,1fr)}
+#vtLibrary .vtl-statstrip{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#vtLibrary .vtl-stat{padding:7px 9px;font-size:12px}
+#vtLibrary .vtl-stat strong{font-size:19px}
+#vtLibrary .vtl-timeline>summary{grid-template-columns:auto 34px minmax(0,1fr) 12px;gap:4px 7px}
+#vtLibrary .vtl-timeline .vtl-excerpt{grid-area:2/1/3/4}
+#vtLibrary .vtl-timeline>summary::after{grid-area:1/4/3/5}
+#vtLibrary .vtl-badges{justify-self:end}
+#vtLibrary .vtl-panel{padding:10px}
+#vtLibrary .vtl-tabs button{flex:auto}
+}
+@media(max-width:440px){#vtLibrary .vtl-badges>:nth-child(2){display:none}#vtLibrary .vtl-head p{font-size:11px}#vtLibrary .vtl-statstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wa-msg.vtp-has{min-width:min(220px,74%);overflow:hidden}
 .wa-msg.vtp-has:not(.mine)+.wa-msg.vtp-has:not(.mine),.wa-msg.vtp-has.mine+.wa-msg.vtp-has.mine{
   margin-top:2px;border-top:2px solid #93bcb2;border-top-left-radius:4px;border-top-right-radius:4px}
@@ -475,7 +528,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 168</span>
+    <span id="shellVer" title="작업실 화면 버전">판 169</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -1119,10 +1172,97 @@
     window.addEventListener('pageshow',prVisible);
     (() => {
   'use strict';
+const priceHistory = (quotes) => {
+  // Only compare the original product name, original port, and exact room key.
+  // Translation, list position, and proposed future rates never identify a prior quote.
+  const normalize = s => typeof s === 'string'
+    ? s.normalize('NFC').replace(/[Ａ-Ｚａ-ｚ０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0))
+        .trim().replace(/[ \u3000]+/g,' ') : '';
+  const clear = s => s && /[\p{L}\p{N}]/u.test(s) && !/[\p{C}?\uFFFD]/u.test(s) &&
+    !/^(?:不明|未定|未確認|미상|미정|미확인|확인 필요|unknown|null|none|tbd|n\/a)$/i.test(s);
+  // materials.rates accepts at most six whole digits and three decimal places.
+  // Use integer thousandths of yen for differences and sign comparisons.
+  const units = x => {
+    if (!Number.isFinite(x) || x <= 0 || x >= 1000000) return null;
+    const n = Math.round(x*1000);
+    return n>0 && n/1000===x ? n : null;
+  };
+  const dayOf = value => {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return '';
+    const d = new Date(value+'T00:00:00Z');
+    return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10)===value ? value : '';
+  };
+  const minuteOf = value => {
+    const m = /^(?:(오전|오후|午前|午後|AM|PM)\s*)?(\d{1,2}):([0-5]\d)(?:\s*(AM|PM))?$/i.exec(normalize(value));
+    if (!m || (m[1] && m[4])) return null;
+    const half = m[1] || m[4];
+    let hour = Number(m[2]);
+    if (half) {
+      if (hour<1 || hour>12) return null;
+      hour = hour%12 + (/^(오후|午後|PM)$/i.test(half) ? 12 : 0);
+    } else if (hour>23) return null;
+    return hour*60 + Number(m[3]);
+  };
+  const groups = new Map();
+  const records = quotes.map((q,index) => {
+    const key = q.key, label = normalize(q.label), port = normalize(q.port);
+    const known = typeof key==='string' && key.trim() && clear(label) && clear(port);
+    const group = known ? JSON.stringify([key,label,port]) : 'unmatched:'+index;
+    const day = dayOf(q.day), minute = minuteOf(q.time);
+    const current = units(q.current), old = units(q.old), future = units(q.future);
+    const invalid = current===null || (q.old!=null && old===null) || (q.future!=null && future===null);
+    const rec = {q,group,day,minute,current,old,future,prior:null,conflict:invalid};
+    if (known && day) {
+      if (!groups.has(group)) groups.set(group,new Map());
+      const days = groups.get(group);
+      if (!days.has(day)) days.set(day,[]);
+      days.get(day).push(rec);
+    }
+    return rec;
+  });
+
+  for (const days of groups.values()) {
+    let prior = null, ambiguous = false;
+    for (const day of [...days.keys()].sort()) {
+      const rows = days.get(day);
+      // One missing clock makes relative order within that date unreliable.
+      const unknownTime = rows.some(r=>r.minute===null);
+      const times = new Map();
+      for (const r of rows) {
+        const at = unknownTime ? -1 : r.minute;
+        if (!times.has(at)) times.set(at,[]);
+        times.get(at).push(r);
+      }
+      for (const at of [...times.keys()].sort((a,b)=>a-b)) {
+        const batch = times.get(at);
+        for (const r of batch) {
+          r.prior = prior;
+          if (batch.length>1 || ambiguous || (prior && r.old!==null && r.old!==prior.current)) r.conflict=true;
+        }
+        // Never use an arbitrary member of a tied pair, or skip a conflicting
+        // immediately preceding quote to fall back to an older one.
+        ambiguous = batch.length!==1 || batch[0].current===null;
+        prior = ambiguous ? null : batch[0];
+      }
+    }
+  }
+  return records.map(({q,group,current,old,future,prior,conflict})=>{
+    const prevUnits = q.old!=null ? old : (prior?.current ?? null);
+    const base = prevUnits===null ? 'none' : old!==null ? 'explicit' : 'history';
+    const diff = current!==null && prevUnits!==null ? current-prevUnits : null;
+    const plan = current!==null && future!==null ? future-current : null;
+    return {...q,prev:prevUnits===null ? null : prevUnits/1000,prevQuote:prior?.q ?? null,base,
+      delta:diff===null ? null : diff/1000,pct:diff===null ? null : diff*100/prevUnits,
+      trend:diff===null ? 'new' : diff>0 ? 'up' : diff<0 ? 'down' : 'same',
+      planDelta:plan===null ? null : plan/1000,planPct:plan===null ? null : plan*100/current,
+      group,conflict};
+  });
+};
+
   const E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
   const action=(name,fn,cls)=>{const e=E('button',cls,name);e.type='button';e.onclick=fn;return e};
   const formats={all:'전체',price:'단가·금액',ship:'선적·운송',media:'사진·자료 언급',images:'첨부 사진',saved:'사진 보관 완료',review:'번역 확인',pending:'번역 대기',general:'일반 대화'};
-  const panels={messages:'통합 내역',prices:'FOB 단가표',images:'사진 보관함',people:'거래처별'};
+  const panels={overview:'한눈에 보기',messages:'통합 내역',prices:'FOB 단가표',images:'사진 보관함',people:'거래처별'};
   const n=x=>Number(x||0).toLocaleString('ko-KR',{maximumFractionDigits:3});
   const label=c=>c==='line'?'LINE':'WhatsApp';
   const roomName=r=>label(r.channel)+(r.official?' 공식':'')+' · '+r.name;
@@ -1146,25 +1286,142 @@
     const day=select('기간','',[['','모든 날짜']]);
     const role=select('보낸 사람','',[['','받은 글·보낸 글'],['other','받은 글'],['mine','보낸 글']]);
     const search=E('input','vtl-query');search.type='search';search.maxLength=140;search.autocomplete='off';search.placeholder='원문·번역·거래처 검색';search.setAttribute('aria-label',search.placeholder);
-    let mode='messages',kind='all',offset=0,serial=0,stop=false,ctrl=null,timer=null,delay=null,cache=null,rev='',calc=['','',''],chosen='',showSource='',init=true;
+    let mode='overview',kind='all',offset=0,serial=0,stop=false,ctrl=null,timer=null,delay=null,cache=null,rev='',calc=['','',''],chosen='',showSource='',init=true;
     let wanted=context.id?context.channel+':'+context.id:'';
-    function reset(){wanted='';scope.value=service.value=day.value=role.value=search.value='';kind='all';reload()}
+    function reset(){wanted='';trend='all';detailId='';scope.value=service.value=day.value=role.value=search.value='';kind=mode==='images'?'images':'all';reload()}
     filters.append(service,scope,day,role,search,action('초기화',reset));
     tools.append(tabs,filters,chips);pane.append(tools,body);dialog.append(head,pane);document.body.append(dialog);
     cleanup=()=>{
-      cleanup=null;stop=true;serial++;clearTimeout(delay);clearInterval(timer);ctrl?.abort();cache=null;
+      cleanup=null;stop=true;serial++;clearTimeout(delay);clearInterval(timer);ctrl?.abort();cache=null;series=[];wholeProof={};expanded.clear();
       if(dialog.open)dialog.close();dialog.remove();window.vtPhotos?.prune?.();
     };
     dialog.oncancel=e=>{e.preventDefault();close()};
-    function reload(){offset=0;rev='';chosen=showSource='';clearTimeout(delay);delay=null;load(false)}
-    function changePanel(p){mode=p;kind=p==='images'?'images':'all';role.value='';if(mode==='people'){service.value=scope.value=day.value=search.value='';wanted=''}reload()}
+    function reload(){offset=0;rev='';chosen=showSource='';expanded.clear();clearTimeout(delay);delay=null;load(false)}
+    function changePanel(p){if(p!=='prices'){trend='all';detailId=''}mode=p;kind=p==='images'?'images':'all';role.value='';if(mode==='people'){service.value=scope.value=day.value=search.value='';wanted=''}reload()}
     const tabButtons=Object.entries(panels).map(([k,v])=>{const button=action(v,()=>changePanel(k));tabs.append(button);return [k,button]});
     for(const s of [scope,service,day,role])s.onchange=()=>{
+      trend='all';detailId='';
       if(s===service){scope.value='';wanted=''}
       if(s===scope||s===service)day.value='';
       reload();
     };
-    search.oninput=()=>{clearTimeout(delay);delay=setTimeout(reload,230)};
+    search.oninput=()=>{trend='all';detailId='';clearTimeout(delay);delay=setTimeout(reload,230)};
+    const trendName={up:'인상',down:'인하',same:'동일',new:'비교 전'};
+    const signed=(x,digits=3)=>x==null?'—':(x>0?'+':'')+n(Number(x.toFixed(digits)));
+    const diff=(amount,percent)=>amount==null?'—':signed(amount)+'엔'+(percent==null?'':' ('+signed(percent,2)+'%)');
+    const identity=q=>JSON.stringify([q.key,q.i,q.label,q.port,q.old,q.current,q.future]);
+    const sourceKey=q=>q.key+':'+q.i;
+    const sourceOf=q=>q.base==='explicit'?'원문에 명시':q.base==='history'?'직전 견적과 비교':'이전가 미확인';
+    const lineChange=q=>q.delta==null?'':trendName[q.trend]+' '+n(q.prev)+' → '+n(q.current)+'  '+diff(q.delta,q.pct);
+    const planChange=q=>q.future==null?'':(q.planDelta>0?'인상':q.planDelta<0?'인하':'변경')+' 예정 '+n(q.current)+' → '+n(q.future)+'  '+diff(q.planDelta,q.planPct);
+    let trend='all',detailId='',series=[],expanded=new Set(),wholeProof={},shortHistory=false;
+    function bucket(q,k){
+      return k==='all'||q.trend===k||k==='plan'&&q.future!=null||k==='conflict'&&q.conflict||k==='none'&&q.noPhoto;
+    }
+    function selectPrice(k,q){
+      trend=k;detailId=q?identity(q):'';changePanel('prices');
+    }
+    function trends(qs){
+      const bar=E('div','vtl-row vtl-trends');
+      for(const [k,title] of [['all','전체 견적'],['up','인상'],['down','인하'],['same','동일'],['plan','예정'],['conflict','비교 확인'],['none','사진 미제공']]){
+        const sum=qs.filter(q=>bucket(q,k)).length;
+        if(!sum&&['same','conflict','none'].includes(k)&&k!==trend)continue;
+        const b=action(title+' '+n(sum),()=>selectPrice(k),'vtl-'+k);b.setAttribute('aria-pressed',String(mode==='prices'&&k===trend));bar.append(b);
+      }
+      return bar;
+    }
+    function itemRow(x,byKey){
+      const row=E('details','vtl-timeline'),summary=E('summary'),room=byKey.get(x.key);
+      const key=JSON.stringify([x.key,x.i,x.day,x.time,x.mine]);
+      const first=E('span','vtl-when',(x.day||'날짜 미상')+' · '+x.time);
+      const text=String(x.ko||x.text||'').replace(/\s+/g,' ').trim();
+      const who=E('span',x.mine?'vtl-mine':'vtl-other',x.mine?'보냄':'받음');
+      const msg=E('span','vtl-excerpt');
+      if(!scope.value)msg.append(E('b','',room.name+'  '));
+      msg.append(E('span','',text||'첨부 자료'));
+      const badges=E('span','vtl-badges');
+      for(const t of ['review','pending','price','ship','images','media']){
+        if(x.tags.includes(t)&&badges.children.length<2)badges.append(E('span','vtl-tag '+t,({price:'금액',ship:'선적',media:'자료',images:'사진',review:'확인',pending:'대기'})[t]));
+      }
+      summary.append(first,who,msg,badges);
+      const detail=E('div','vtl-detail');
+      detail.append(E('strong','',roomName(room)+' · '+(x.mine?'보낸 글':'받은 글')));
+      if(x.ko)detail.append(E('p','vtl-text',x.ko));
+      if(x.text&&x.text!==x.ko)detail.append(E('p','vtl-text vtl-original',x.text));
+      if(x.note)detail.append(E('p','vtl-alert',x.note));
+      if(x.media)detail.append(action('사진 보관함',()=>changePanel('images')));
+      row.append(summary,detail);row.open=expanded.has(key);
+      row.ontoggle=()=>{if(row.open)expanded.add(key);else expanded.delete(key)};
+      return row;
+    }
+    function overview(data,byKey){
+      const qs=data.quotes,items=data.items,grid=E('div','vtl-overview'),title=E('div','vtl-summary');
+      title.append(E('h3','',scope.value?byKey.get(scope.value).name:'모든 거래처'),E('span','vtl-note',items.length?'조회한 기록 중 최근 '+(items[0].day||'날짜 미상')+' '+items[0].time:'저장된 기록 기준'));
+      body.append(title);
+      const stats=E('div','vtl-statstrip');
+      const openFeed=k=>{mode='messages';kind=k;role.value='';reload()};
+      for(const [name,value,fn] of [
+        ['전체 대화',data.counts.all,()=>openFeed('all')],
+        ['단가·금액',data.counts.price,()=>openFeed('price')],
+        ['선적·운송',data.counts.ship,()=>openFeed('ship')],
+        ['사진·파일 언급',data.counts.media,()=>openFeed('media')],
+        ['보관 사진',data.counts.saved,()=>changePanel('images')],
+        ['번역 확인',data.counts.review,()=>openFeed('review')]]){
+        const b=action('',fn,'vtl-stat');
+        b.append(E('span','',name),E('strong','',n(value)));stats.append(b);
+      }
+      body.append(stats);
+      const changes=E('section','vtl-panel'),recent=E('section','vtl-panel'),a=E('div','vtl-summary'),b=E('div','vtl-summary');
+      a.append(E('h3','','단가 변동 · 엔/kg'),action('전체 단가표',()=>selectPrice('all')));
+      changes.append(a,trends(qs));
+      const events=qs.filter(q=>q.conflict||q.future!=null||q.delta!=null&&q.delta!==0);
+      for(const q of events.slice(0,5)){
+        const line=action('',()=>selectPrice('all',q),'vtl-movement');
+        line.append(E('span','vtl-note',(q.day||'날짜 미상')+' · '+(scope.value?'':byKey.get(q.key).name+' · ')+'FOB '+q.place),E('strong','',q.title));
+        if(q.delta!=null)line.append(E('span','vtl-'+q.trend,lineChange(q)));
+        if(q.future!=null)line.append(E('span','vtl-plan',planChange(q)));
+        if(q.conflict)line.append(E('span','vtl-warn','비교 기준 확인 필요'));
+        changes.append(line);
+      }
+      if(!events.length)changes.append(E('p','vtl-empty',qs.length?'비교할 이전가 또는 예정가가 없습니다.':'조회한 자료에서 FOB 단가를 찾지 못했습니다.'));
+      if(events.length>5)changes.append(action('변동 내역 더 보기',()=>selectPrice('all')));
+      b.append(E('h3','','최근 대화'),action('전체 내역',()=>openFeed('all')));
+      recent.append(b);
+      for(const x of items.slice(0,8))recent.append(itemRow(x,byKey));
+      if(!items.length)recent.append(E('p','vtl-empty',data.rooms.length?'조건에 맞는 대화가 없습니다. 날짜와 검색어를 확인하세요.':'대화 목록에서 먼저 번역할 방을 체크하세요.'));
+      grid.append(changes,recent);
+      body.append(grid,E('p','vtl-note','한 글에 여러 분류가 포함될 수 있습니다. 단가는 받은 FOB 견적 기준이며 예정가는 별도로 표시합니다.'));
+      if(data.counts.pending)body.append(action('번역 대기 '+n(data.counts.pending)+'건 보기',()=>openFeed('pending')));
+    }
+    function historyPanel(data,v,byKey){
+      const block=E('div','vtl-panel vtl-history'),bar=E('div','vtl-summary');
+      const timeline=series.filter(q=>q.group===v.group);
+      bar.append(E('h3','',v.title+' · FOB '+v.place),action('이력 닫기',()=>{detailId='';block.hidden=true}));
+      block.append(bar,E('span','vtl-note',roomName(byKey.get(v.key))+' · '+v.label+' · '+n(timeline.length)+'건 · 필터 이전 기록 포함'));
+      for(const q of timeline){
+        const current=identity(q)===identity(v);
+        const row=E('article','vtl-event'+(current?' vtl-target':''));
+        row.append(E('strong','',(q.day||'날짜 미상')+' '+q.time+'  ·  '+n(q.current)+'엔/kg'+(current?'  · 선택한 견적':'')));
+        row.append(E('div','vtl-'+q.trend,lineChange(q)||'비교 가능한 이전가 없음'));
+        if(q.future!=null)row.append(E('div','vtl-plan',planChange(q)));
+        const prev=q.prevQuote;
+        row.append(E('div','vtl-note',sourceOf(q)+(prev?' · 직전 견적 '+prev.day+' '+prev.time+' / '+n(prev.current)+'엔/kg':'')));
+        if(q.conflict)row.append(E('div','vtl-alert','원문과 직전 견적 또는 같은 시각의 견적을 대조해 주세요. 자동으로 확정하지 않습니다.'));
+        if(q.noPhoto)row.append(E('span','vtl-tag','발신자가 사진 없음으로 표시'));
+        const proof=wholeProof[sourceKey(q)]||data.proof[sourceKey(q)];
+        if(proof){
+          const details=E('details');
+          details.append(E('summary','','원문 · 한국어 번역'),E('p','vtl-text',proof.text));
+          if(proof.ko&&proof.text!==proof.ko)details.append(E('p','vtl-text vtl-original',proof.ko));
+          if(proof.note)details.append(E('div','vtl-alert',proof.note));
+          row.append(details);
+        }
+        block.append(row);
+      }
+      return block;
+    }
+
+
     function addText(card,item){
       const text=item.ko||item.text;
       card.append(E('p','vtl-text',text));
@@ -1175,7 +1432,7 @@
     }
     function feed(data,byKey){
       const photos=mode==='images',caption=E('div','vtl-summary');
-      caption.append(E('h3','',photos?'원본 보관 '+n(data.counts.saved)+'장 / 첨부 '+n(data.counts.images)+'장':n(data.total)+'건 · '+n(data.days.length)+'일치'),
+      caption.append(E('h3','',photos?'원본 보관 '+n(data.counts.saved)+'장 / 첨부 '+n(data.counts.images)+'장':n(data.total)+'건 · '+(day.value||'모든 날짜')),
         E('span','vtl-note',photos?'클릭하면 확대하거나 저장할 수 있습니다.':'원문과 번역에서 분류합니다. 한 대화가 여러 주제에 포함될 수 있습니다.'));
       body.append(caption);
       if(!data.items.length){
@@ -1188,6 +1445,7 @@
       for(const x of data.items){
         const room=byKey.get(x.key);
         if(!photos&&last!==x.day){last=x.day;grid.append(E('div','vtl-day',last||'날짜 미상'))}
+        if(!photos){grid.append(itemRow(x,byKey));continue;}
         const card=E('article','vtl-entry'),meta=E('div','vtl-meta');
         meta.append(E('strong','',roomName(room)),E('span','',(photos?x.day+' ':'')+x.time+' · '+(x.mine?'보낸 글':'받은 글')));
         for(const key of x.tags)if(key!=='general'&&formats[key])meta.append(E('span','vtl-tag '+key,formats[key]));
@@ -1200,7 +1458,7 @@
       body.append(grid);
       if(data.total>40){
         const foot=E('div','vtl-row vtl-pages');
-        const go=delta=>{offset+=delta;load(false);pane.scrollTop=0};
+        const go=delta=>{offset+=delta;expanded.clear();load(false);pane.scrollTop=0};
         const prev=action('이전',()=>go(-40)),next=action('다음',()=>go(40));
         prev.disabled=offset<40;next.disabled=offset+40>=data.total;
         foot.append(prev,E('span','vtl-note',(offset+1)+' – '+Math.min(offset+40,data.total)+' / '+n(data.total)),next);body.append(foot);
@@ -1218,25 +1476,30 @@
       if(!data.rooms.length)body.append(E('div','vtl-empty','번역을 체크한 대화방이 없습니다.'));
     }
     function csv(items,byKey){
-      const lines=[['대화 날짜','시각','거래처','품목','원문 품목','FOB 항구','이전 엔/kg','견적 당시 엔/kg','예정 엔/kg','원문 사진 없음 표시']];
-      for(const q of items)lines.push([q.day,q.time,roomName(byKey.get(q.key)),q.title,q.label,q.place,q.old,q.current,q.future,q.noPhoto?'사진 없음':'']);
-      const field=value=>{let s=String(value??'').replace(/[\r\n\t]/g,' ');if(/^\s*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+      const lines=[['견적일','시각','거래처','품목','원문 품목','FOB 항구','비교 기준','직전 견적일','직전 엔/kg','비교가 엔/kg','견적 당시 엔/kg','변동','차액 엔/kg','변동률(%)','예정 엔/kg','예정 차액 엔/kg','예정 변동률(%)','대조 필요','원문 사진 없음 표시']];
+      for(const q of items)lines.push([q.day,q.time,roomName(byKey.get(q.key)),q.title,q.label,q.place,sourceOf(q),q.prevQuote?.day,q.prevQuote?.current,q.prev,q.current,trendName[q.trend],q.delta,q.pct==null?null:Number(q.pct.toFixed(2)),q.future,q.planDelta,q.planPct==null?null:Number(q.planPct.toFixed(2)),q.conflict?'원문 확인':'',q.noPhoto?'사진 없음':'']);
+      const field=value=>{let s=String(value??'').replace(/[\r\n\t]/g,' ');if(typeof value!=='number'&&/^\s*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
       const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(row=>row.map(field).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
       const a=E('a');a.href=url;a.download='FOB_단가표_'+new Date().toLocaleDateString('sv-SE')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);
     }
     function prices(data,byKey){
-      const qs=data.quotes,bar=E('div','vtl-summary');
-      bar.append(E('h3','','받은 견적 '+n(data.nquotes)+'건 · 엔/kg'),E('span','vtl-note','견적 당시 단가와 인상 예정 단가를 구분합니다.'));
+      const qs=data.quotes.filter(v=>bucket(v,trend)),bar=E('div','vtl-summary');
+      body.append(trends(data.quotes));
+      bar.append(E('h3','','받은 견적 '+n(qs.length)+'건 · 엔/kg'),E('span','vtl-note','같은 방·품목 원문·FOB 항구만 비교합니다. 예정가는 별도입니다.'));
       if(qs.length)bar.append(action('단가표 CSV 저장',e=>{if(e.isTrusted)csv(qs,byKey)}));
       body.append(bar);
+      if(!qs.length&&data.quotes.length){body.append(E('div','vtl-empty','이 분류에 해당하는 견적이 없습니다. 전체 견적을 선택해 보세요.'));return}
       if(!qs.length){body.append(E('div','vtl-empty','품목과 FOB 항구, 엔/kg 단가가 분명한 수신 견적이 없습니다. 다른 가격 협의는 통합 내역의 단가·금액에서 확인하세요.'));return}
-      if(data.nquotes>qs.length)body.append(E('p','vtl-alert','최근 800개만 표시·저장합니다. 기간을 좁혀 주세요.'));
+      const historyHost=E('div','vtl-historyhost');body.append(historyHost);
+      const showHistory=v=>{detailId=identity(v);historyHost.replaceChildren(historyPanel(data,v,byKey))};
+      const focused=qs.find(v=>identity(v)===detailId);if(focused)showHistory(focused);
       const calculator=E('div','vtl-calc'),summary=E('div','vtl-cost'),selected=E('div','vtl-summary'),source=E('div','vtl-entry vtl-proof');
-      const idOf=q=>[q.key,q.i,q.label,q.port,q.current].join('|');
-      let q=qs.find(v=>idOf(v)===chosen)||qs[0];chosen=idOf(q);
+      const idOf=identity;
+      let q=qs.find(v=>idOf(v)===chosen)||focused||qs[0];chosen=idOf(q);
       const run=()=>{
         const [kg,fx,fees]=calc.map(Number),total=q.current*kg*fx/100+fees;
-        summary.textContent=kg>0&&fx>0&&fees>=0&&Number.isFinite(total)?'예상 '+n(Math.round(total))+'원 · kg당 '+n(Math.round(total/kg))+'원':'중량과 100엔당 원화 환율을 입력하세요.';
+        const impact=amount=>signed(amount*kg)+'엔 / '+signed(Math.round(amount*kg*fx/100))+'원';
+        summary.textContent=kg>0&&fx>0&&fees>=0&&Number.isFinite(total)?'예상 '+n(Math.round(total))+'원 · kg당 '+n(Math.round(total/kg))+'원'+(q.delta!=null?' · 이전 대비 '+impact(q.delta):'')+(q.planDelta!=null?' · 예정 변동 '+impact(q.planDelta):''):'중량과 100엔당 원화 환율을 입력하세요.';
       };
       ['중량 (kg)','100엔당 환율 (원)','운임 등 추가비 (원)'].forEach((v,i)=>{
         const l=E('label','',v),input=E('input');input.type='number';input.min='0';input.step='any';input.placeholder=i===2?'0':'직접 입력';input.value=calc[i];input.oninput=()=>{calc[i]=input.value;run()};l.append(input);calculator.append(l)
@@ -1245,7 +1508,7 @@
       const indicate=()=>{selected.textContent='원가 계산 · '+q.title+' / '+q.place+' / '+n(q.current)+'엔/kg';run()};
       indicate();body.append(selected,calculator,E('p','vtl-note','견적 당시 단가로 계산합니다. 직접 입력한 추가비 외의 세금과 비용은 포함되지 않습니다.'));
       const wrap=E('div','vtl-table'),table=E('table'),tr=E('tr');
-      for(const s of ['견적일 · 거래처','품목 / FOB 항구','이전','견적 당시','예정','인상·인하','확인'])tr.append(E('th','',s));
+      for(const s of ['견적일 · 거래처','품목 / FOB 항구','이전','견적 당시','변동 · 엔/kg','예정 · 엔/kg','확인'])tr.append(E('th','',s));
       const top=E('thead');top.append(tr);table.append(top);
       const tbody=E('tbody');table.append(tbody);
       const show=v=>{
@@ -1261,11 +1524,14 @@
         d.append(E('div','vtl-note',roomName(byKey.get(v.key))));
         p.append(E('div','vtl-note',v.place+(v.noPhoto?' · 원문에 사진 없음 표시':'')));
         a.append(E('strong','',n(v.current)));
-        const pct=(x,y)=>((y>x?'+':'')+n(Math.round((y/x-1)*1000)/10)+'%');
-        const delta=[v.old?pct(v.old,v.current):'',v.future?pct(v.current,v.future)+' 예정':''].filter(Boolean).join(' / ')||'—';
+        const change=E('td','vtl-'+v.trend, v.delta==null?'—':trendName[v.trend]+' '+diff(v.delta,v.pct));
+        change.append(E('div','vtl-note',sourceOf(v)));
+        if(v.conflict)change.append(E('div','vtl-warn','비교 확인'));
+        const forecast=E('td','vtl-plan',v.future==null?'—':n(v.future)+'엔 예정');
+        if(v.future!=null)forecast.append(E('div','vtl-plan',diff(v.planDelta,v.planPct)));
         const pick=action('계산',()=>{q=v;chosen=idOf(q);indicate();selected.scrollIntoView({block:'nearest'})});
-        tools.append(pick,action('원문',()=>{show(v);source.scrollIntoView({block:'nearest'})}));
-        row.append(d,p,E('td','',v.old?n(v.old):'—'),a,E('td','vtl-warn',v.future?n(v.future):'—'),E('td','',delta),tools);
+        tools.append(action('상세',()=>{showHistory(v);historyHost.scrollIntoView({block:'nearest'})}),pick,action('원문',()=>{show(v);source.scrollIntoView({block:'nearest'})}));
+        row.append(d,p,E('td','',v.prev!=null?n(v.prev):'—'),a,change,forecast,tools);
         tbody.append(row);if(showSource===v.key+':'+v.i)show(v);
       }
       wrap.append(table);body.append(source,wrap);
@@ -1287,7 +1553,8 @@
         pill.setAttribute('aria-pressed',String(kind===k));chips.append(pill);
       }
       body.replaceChildren();window.vtPhotos?.prune?.();
-      if(mode==='prices')prices(data,byKey);else if(mode==='people')people(data);else feed(data,byKey)
+      if(shortHistory)body.append(E('p','vtl-alert','한 번에 최근 800개 견적까지만 비교합니다. 거래처를 선택해 범위를 좁혀 주세요.'));
+      if(mode==='overview')overview(data,byKey);else if(mode==='prices')prices(data,byKey);else if(mode==='people')people(data);else feed(data,byKey)
     }
     async function load(poll){
       if(stop||!context.active()||(poll&&(ctrl||delay)))return;
@@ -1295,8 +1562,30 @@
       ctrl?.abort();const ac=ctrl=new AbortController();
       if(!poll){sync.textContent='자료 확인 중…';body.replaceChildren();pane.scrollTop=0}
       try{
-        const data=await context.request('library',{mode,scope:scope.value,service:service.value,query:search.value.trim(),day:day.value,role:role.value,kind,offset,known:poll?rev:''},ac,22000);
+        const summary=mode==='prices'||mode==='overview';
+        const args={mode:summary?'prices':mode,scope:scope.value,service:service.value,query:search.value.trim(),day:day.value,role:role.value,kind,offset,known:poll?rev:''};
+        const data=await context.request('library',args,ac,22000);
         if(stamp!==serial||stop||!data||data.same)return;
+        shortHistory=false;
+        if(summary){
+          let whole=data;
+          if(args.day||args.query){
+            whole=await context.request('library',{...args,day:'',query:'',known:'',offset:0},ac,22000);
+            if(stamp!==serial||stop||!whole)return;
+            if(whole.rev!==data.rev){rev='';delay=setTimeout(reload,320);return}
+          }
+          wholeProof=whole.proof||{};
+          shortHistory=whole.nquotes>whole.quotes.length||data.nquotes>data.quotes.length;
+          // Never bridge a gap in a capped history. Missing rows can only use an explicit old value.
+          series=priceHistory(whole.quotes);
+          const allById=new Map(series.map(q=>[identity(q),q]));
+          const shown=data.quotes.map(q=>{
+            const found=allById.get(identity(q));if(found)return found;
+            const isolated=priceHistory([q])[0];
+            isolated.group='isolated:'+identity(q);series.push(isolated);return isolated;
+          });
+          data.quotes=shown;
+        }else{series=[];wholeProof={}}
         cache=data;rev=data.rev;paint(data);
       }catch(e){
         if(!stop&&stamp===serial){rev='';sync.textContent='PC 도우미 연결을 다시 확인합니다.';body.replaceChildren(E('p','vtl-empty','자동 자료실은 PC 도우미 1.3부터 사용 가능합니다.'));window.vtPhotos?.prune?.()}
