@@ -281,7 +281,14 @@
   #waAi select {min-width:0;max-width:100%;font:inherit;padding:8px 5px;border:1px solid var(--rule);color:var(--text);background:var(--bar);border-radius:8px}
   #pMessenger #waAi button {padding:6px 9px;font-size:13px}
   #pMessenger #waApply {color:var(--on);background:var(--accent)}
-  #waAi[open] .wa-ai-body {max-height:33dvh;overflow:auto}
+  #waAi .wa-ai-body {grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+  #waAi .wa-login>* {min-width:0;white-space:normal}
+  #waAi .wa-login span {flex:1 1 130px;line-height:1.55}
+  #waAi [data-state="ready"] {color:var(--accent);font-weight:650}
+  #waAi [data-state="unknown"],#waAi [data-state="missing"],#waAi [data-state="login"] {color:var(--danger)}
+  #waAIStatus {border-left:3px solid currentColor;background:var(--wash);border-radius:6px;padding:8px 10px;line-height:1.55;white-space:pre-line;font-size:14px;font-weight:650;scroll-margin-block:10px}
+  #waAIAction:empty {display:none}
+  @media(max-width:720px){#pMessenger:has(#waAi[open]) .wa-side {max-height:62dvh;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}}
   #pMessenger .wa-side {overflow-y:auto}
   #waRooms {min-height:84px}
   #waAccounts { grid-column:1/-1; flex:none; min-width:0; background:var(--wash); border:1px solid var(--rule); border-radius:11px; }
@@ -354,7 +361,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 166</span>
+    <span id="shellVer" title="작업실 화면 버전">판 167</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -435,12 +442,14 @@
         <details id="waAi">
           <summary>AI 설정　<span id="waCurrent">ChatGPT · 추천</span></summary>
           <div class="wa-ai-body">
-            <div class="wa-login"><span id="waGState">ChatGPT</span><button type="button" id="waGLogin" hidden>로그인</button></div>
-            <div class="wa-login"><span id="waCState">Claude</span><button type="button" id="waCLogin" hidden>로그인</button></div>
             <label>통역 서비스<select id="waSvc"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option></select></label>
             <label>모델<select id="waModel"></select></label>
-            <div class="wa-login"><button type="button" id="waApply">선택 적용</button><button type="button" id="waRefresh">로그인 확인</button></div>
-            <small id="waAIStatus" role="status">두 메신저에 공통으로 적용합니다.</small>
+            <div class="wa-login"><button type="button" id="waApply">선택 적용</button><button type="button" id="waRefresh" aria-describedby="waAIStatus">로그인 확인</button></div>
+            <div id="waAIStatus" role="status" aria-live="polite" aria-atomic="true">로그인 확인 전</div>
+            <small id="waAIAction" role="status"></small>
+            <div class="wa-login"><span id="waGState">ChatGPT</span><button type="button" id="waGLogin" aria-label="ChatGPT 로그인" hidden>로그인</button></div>
+            <div class="wa-login"><span id="waCState">Claude</span><button type="button" id="waCLogin" aria-label="Claude 로그인" hidden>로그인</button></div>
+            <small>이 PC의 CLI 로그인 상태만 확인합니다. 확인 과정에서 AI 모델을 호출하거나 사용량을 차감하지 않습니다.</small>
           </div>
         </details>
         <p id="waPrivacy" class="wa-hint">번역을 체크하기 전에 AI 설정을 확인하세요.</p>
@@ -1231,48 +1240,103 @@
           if(!sending)clearDraft(false);
         }
         providerName=p;
+        if(aiBox.open&&!aiEdited&&!aiBusy&&(svc.value!==p||model.value!==m)){
+          svc.value=p;chooseAI(m);
+        }
         const label=modelNames[p].find(pair=>pair[0]===m);
         byId('waCurrent').textContent=providers[p]+' · '+(label?label[1]:'추천');
         byId('waPrivacy').textContent='체크한 방에서 이 PC가 읽은 과거·새 메시지(받은 글과 보낸 글)와 초안을 '+providers[p]+'로 보냅니다. 작업실을 닫아도 체크는 유지됩니다.';
       }
+      const aiAction=byId('waAIAction'), aiRefresh=byId('waRefresh'), aiApply=byId('waApply');
+      const aiLabels={ready:'로그인 성공',login:'로그인 필요',missing:'CLI 미설치',unknown:'조회 실패',pending:'인증 진행 중',checking:'로그인 확인 중…',idle:'로그인 확인 전'};
+      let aiEdited=false, aiBusy='', checkedAt='', resumeAI=null;
+      function selectedService(){return Object.hasOwn(providers,svc.value)?svc.value:'chatgpt';}
+      function checkTime(){
+        const d=new Date();
+        return [d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');
+      }
+      function drawLogin(){
+        const selected=selectedService(), checking=aiBusy==='settings';
+        for(const [name,pre] of [['chatgpt','waG'],['claude','waC']]){
+          const state=checking?'checking':accounts[name]||(checkedAt?'unknown':'idle');
+          const caption=providers[name]+' · '+aiLabels[state];
+          const label=byId(pre+'State'),button=byId(pre+'Login');
+          label.textContent=caption;
+          label.dataset.state=state;
+          button.hidden=!['login','unknown'].includes(state);
+          button.disabled=!!aiBusy;
+          button.onclick=()=>configure('login',name);
+          if(selected===name){
+            aiNote.dataset.state=state;
+            aiNote.textContent=caption+(checkedAt?'\n'+(checking?'확인 시작 ':'확인 시각 ')+checkedAt:'');
+          }
+        }
+        aiApply.disabled=!!aiBusy || accounts[selected]!=='ready';
+        aiRefresh.disabled=!!aiBusy;
+        svc.disabled=model.disabled=aiBusy==='model';
+      }
       function chooseAI(value){
-        const p=svc.value;
-        if(!modelNames[p])return;
-        model.replaceChildren(...modelNames[p].map(pair=>option(...pair)));model.value=value;
-        byId('waApply').disabled=accounts[p]!=='ready';
+        const p=selectedService();
+        svc.value=p;
+        model.replaceChildren(...modelNames[p].map(pair=>option(...pair)));
+        model.value=modelNames[p].some(pair=>pair[0]===value)?value:'auto';
+        drawLogin();
+      }
+      function resetAI(){
+        aiSerial++;aiBusy='';aiEdited=false;accounts={};checkedAt='';resumeAI=null;
+        aiAction.textContent='';aiBox.open=false;drawLogin();
       }
       async function configure(action,p){
-        if(!active()||!pass('owner')||!aiBox.open)return;
+        if(!active()||!pass('owner')||!aiBox.open||aiBusy)return;
+        const service=selectedService(),choice=model.value;
+        if(action==='model'&&accounts[service]!=='ready')return;
         const seq=++aiSerial;
-        const service=svc.value,choice=model.value;
-        const message=action==='model'?'선택을 적용하고 있습니다.':action==='login'?'공식 인증 창을 열고 있습니다.':'로그인 상태 확인 중…';
-        aiNote.textContent=message;
-        byId('waApply').disabled=true;
+        aiBusy=action;
+        if(action==='settings')checkedAt=checkTime();
+        aiAction.textContent=action==='model'?'선택을 적용하고 있습니다.':action==='login'?providers[p]+' 인증 상태를 확인하고 있습니다.':'';
+        drawLogin();
+        if(action==='settings')aiNote.scrollIntoView?.({block:'nearest'});
         try{
           const data=await request(action,action==='model'?{provider:service,model:choice}:action==='login'?{provider:p}:{refresh:true},new AbortController(),23000);
           if(!data||seq!==aiSerial||!active()||!aiBox.open)return;
           if(action==='model'){
-            tagAI(service,choice);aiNote.textContent='두 메신저의 다음 번역부터 적용합니다. 기존 번역은 유지합니다.';
+            tagAI(service,choice);aiEdited=false;
+            aiAction.textContent=providers[service]+' 선택을 적용했습니다. 두 메신저의 다음 번역부터 사용합니다.';
           }else if(action==='login'){
-            aiNote.textContent='인증을 완료하고 로그인 확인을 눌러 주세요.';
+            aiBusy='';
+            return configure('settings');
           }else{
-            const state={ready:'로그인됨',missing:'설치 필요',login:'로그인 필요',unknown:'확인 필요',pending:'인증 중'};
-            accounts=data.accounts;
-            for(const [name,pre] of [['chatgpt','waG'],['claude','waC']]){
-              byId(pre+'State').textContent=providers[name]+' · '+(state[accounts[name]]||'확인 필요');
-              const button=byId(pre+'Login');button.hidden=!['login','unknown'].includes(accounts[name]);
-              button.onclick=()=>configure('login',name);
+            checkedAt=checkTime();accounts={};
+            for(const name of Object.keys(providers)){
+              const state=data.accounts?.[name];
+              accounts[name]=['ready','missing','login','pending'].includes(state)?state:'unknown';
             }
-            svc.value=data.provider;chooseAI(data.model);tagAI(data.provider,data.model);
-            aiNote.textContent='두 메신저에 공통으로 적용합니다. 선택한 서비스의 사용량이 차감됩니다.';
+            if(Object.hasOwn(providers,data.provider)){
+              tagAI(data.provider,data.model);
+              if(!aiEdited){svc.value=data.provider;chooseAI(data.model);}
+            }
+            if(Object.values(accounts).includes('pending'))aiAction.textContent='인증을 마친 뒤 로그인 확인을 다시 누르세요.';
           }
-        }catch(e){if(seq===aiSerial)aiNote.textContent='PC 도우미 연결과 로그인을 확인해 주세요.';}
-        finally {if(seq===aiSerial)byId('waApply').disabled=accounts[svc.value]!=='ready';}
+        }catch(e){
+          if(seq!==aiSerial||!active()||!aiBox.open)return;
+          if(action==='settings'){accounts={};checkedAt=checkTime();}
+          aiAction.textContent=action==='model'?'선택을 적용하지 못했습니다.':action==='login'?'인증을 시작하지 못했습니다.':'PC 도우미 연결을 확인한 뒤 다시 누르세요.';
+        }finally{
+          if(seq===aiSerial){
+            aiBusy='';drawLogin();
+            if(action==='settings'&&active()&&aiBox.open)aiNote.scrollIntoView?.({block:'nearest'});
+          }
+        }
       }
-      svc.onchange=()=>chooseAI('auto');
-      aiBox.ontoggle=()=>{if(aiBox.open)configure('settings');else aiSerial++;};
-      byId('waRefresh').onclick=()=>configure('settings');
-      byId('waApply').onclick=()=>configure('model');
+      svc.onchange=()=>{aiEdited=true;aiAction.textContent='';chooseAI('auto');};
+      model.onchange=()=>{aiEdited=true;aiAction.textContent='';};
+      aiBox.ontoggle=()=>{
+        if(!aiBox.open){aiSerial++;aiBusy='';return;}
+        if(!aiEdited){svc.value=providerName||'chatgpt';chooseAI('auto');}
+        configure('settings');
+      };
+      aiRefresh.onclick=()=>configure('settings');
+      aiApply.onclick=()=>configure('model');
 
       function parseArchive(text){
         const pad=n=>String(n).padStart(2,'0'), result=[];
@@ -1410,7 +1474,7 @@
       }
       function stop(){
         stopConnections();accountBox.open=false;wantSettings=false;
-        aiSerial++;aiBox.open=false;
+        resetAI();
         generation++; clearInterval(interval); interval=0;
         if(busy)busy.abort();
         busy=null; selecting=false; clearAll();
@@ -1658,10 +1722,15 @@
         if(document.hidden){
           const keep=ready&&current()?.enabled&&(input.value||turns.length)&&pass('owner')?
             {id,channel,text:input.value,open:draft.open,turns,corrected,provider:providerName}:null;
+          const keepAI=aiBox.open&&pass('owner')?{service:svc.value,model:model.value,edited:aiEdited}:null;
           const restoreAccounts=accountBox.open;
-          stop();resume=keep;wantSettings=restoreAccounts;
+          stop();resume=keep;wantSettings=restoreAccounts;resumeAI=keepAI;
         }else{
           if(resume)id=resume.id;
+          if(resumeAI&&active()&&pass('owner')){
+            const prior=resumeAI;resumeAI=null;
+            svc.value=prior.service;aiEdited=prior.edited;chooseAI(prior.model);aiBox.open=true;
+          }
           start();
         }
       });
