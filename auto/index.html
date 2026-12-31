@@ -362,11 +362,6 @@
 
 #pMessenger #waHookSetup input{width:100%;min-width:0;padding:6px;margin:3px 0 6px}#waHookSetup label{display:block;font-size:13px}#waHookSetup summary{cursor:pointer;color:var(--accent)} #waHookStatus{color:var(--sub)}
 
-  .panes.ms-account #pSet { top:42px; height:calc(100% - 42px) }
-  #msConnectBar[hidden]{display:none!important}
-  #msConnectBar{align-items:center;gap:10px;justify-content:space-between;padding:0 16px;font-size:14px;background:var(--bar);color:var(--sub)}
-  #msConnectBar button{font-weight:700;color:var(--accent);border-bottom:0;cursor:pointer;padding:6px 12px;border:1px solid var(--accent);border-radius:8px}
-  @media(max-width:500px){#msConnectBar{padding:0 6px}#msConnectBar button{font-size:13px}}
 #vtLibrary{--forest:var(--vtpr);--paper:var(--vtbg);--grey:var(--vtmu);--ink:var(--vttx);box-sizing:border-box;width:min(1180px,97vw);height:min(890px,94dvh);max-width:97vw;max-height:94dvh;padding:0;color:var(--ink);background:var(--paper);border:0;border-radius:18px;box-shadow:0 28px 84px #061a1d42;font:14px/1.5 "Malgun Gothic",system-ui,sans-serif;letter-spacing:-.015em}
 #vtLibrary::backdrop{background:rgba(8,30,28,.55);backdrop-filter:blur(3px)}
 #vtLibrary[open]{display:flex;flex-direction:column;overflow:hidden}
@@ -530,89 +525,93 @@
 #vtLibrary .vtl-down{color:color-mix(in srgb,#2985cd 64%,var(--vttx))}
 #vtLibrary .vtl-plan{color:color-mix(in srgb,#9a67db 60%,var(--vttx))}
 #vtLibrary button:not(:disabled):not([aria-pressed=true]):hover{background:var(--wash);color:var(--vttx);border-color:var(--vtpr)}
+#pMessenger #vtChooseColors{display:inline-flex;align-items:center;gap:7px}
+#vtChooseColors::before{content:"";width:14px;height:14px;flex:none;border-radius:50%;background:conic-gradient(#3fa799,#4587c2,#9972ca,#d66282,#f1ae56,#3fa799)}
 #vtColorPicker {
   --cp-soft:color-mix(in srgb,var(--vtpr) 10%,var(--vtpn));
-  box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(596px,96vw);
-  max-width:96vw;height:min(738px,91vh);height:min(738px,91dvh);max-height:94dvh;
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(720px,96vw);
+  max-width:96vw;height:min(760px,92vh);height:min(760px,92dvh);max-height:94dvh;
   padding:0;background:var(--vtpn);color:var(--vttx);border:1px solid var(--vtbd);
-  border-radius:18px;overflow:hidden;box-shadow:0 18px 72px #0004;color-scheme:light;
+  border-radius:16px;overflow:hidden;box-shadow:0 18px 72px #0004;color-scheme:light;
   font:14px/1.5 "Malgun Gothic",system-ui,sans-serif;letter-spacing:-.015em;word-break:keep-all
 }
 :root[data-vt-scheme="dark"] #vtColorPicker {color-scheme:dark}
 #vtColorPicker[open] {display:flex;flex-direction:column}
 #vtColorPicker::backdrop {background:rgba(8,17,24,.34)}
 #vtColorPicker * {box-sizing:border-box;min-width:0}
+#vtColorPicker [hidden] {display:none!important}
 #vtColorPicker :is(button,input) {
-  font:inherit;margin:0;padding:8px 12px;border-radius:8px;border:1px solid var(--vtbd);
-  background:var(--vtpn);color:var(--vttx);min-height:36px;height:auto;appearance:auto
+  font:inherit;margin:0;padding:8px 13px;border-radius:8px;border:1px solid var(--vtbd);
+  background:var(--vtpn);color:var(--vttx);min-height:38px;height:auto;appearance:none
 }
-#vtColorPicker button {cursor:pointer;font-weight:650;line-height:1.4}
+#vtColorPicker button {cursor:pointer;font-weight:650;line-height:1.4;white-space:nowrap}
 #vtColorPicker button:hover {border-color:var(--vtpr);background:var(--cp-soft)}
 #vtColorPicker :is(input,button):focus-visible {outline:2px solid var(--vtpr);outline-offset:2px}
-#vtColorPicker :is(.vtcp-heading,.vtcp-tools,.vtcp-preview,.vtcp-actions) {
-  display:flex;align-items:center;justify-content:space-between;flex:none;gap:9px;padding-inline:20px
+#vtColorPicker :is(.vtcp-heading,.vtcp-tools,.vtcp-actions) {
+  display:flex;align-items:center;flex:none;gap:10px;padding-inline:20px
 }
-#vtColorPicker .vtcp-heading {padding-top:16px;padding-bottom:13px}
-#vtColorPicker .vtcp-intro h2 {margin:0;font-size:21px;line-height:1.4;letter-spacing:-.04em;color:var(--vttx)}
-#vtColorPicker .vtcp-intro p {margin:3px 0 0;color:var(--vtmu);font-size:13px}
-#vtColorPicker .vtcp-x {border:0;background:var(--vtbg);font-size:22px;padding:0;width:36px;flex:none;border-radius:50%}
-#vtColorPicker .vtcp-filters {padding:3px;display:flex;background:var(--vtbg);border:1px solid var(--vtbd);border-radius:10px}
-#vtColorPicker .vtcp-filter {border:0;color:var(--vtmu);background:transparent;padding:5px 13px;min-height:31px;font-size:13px}
+#vtColorPicker .vtcp-heading {justify-content:space-between;padding-block:16px 12px}
+#vtColorPicker .vtcp-intro h2 {margin:0;font-size:20px;line-height:1.4;letter-spacing:-.03em;color:var(--vttx)}
+#vtColorPicker .vtcp-intro p {margin:2px 0 0;color:var(--vtmu);font-size:13.5px}
+#vtColorPicker .vtcp-x {border-color:transparent;font-size:22px;line-height:1;padding:0;width:38px;flex:none}
+#vtColorPicker .vtcp-tools {padding-bottom:14px}
+#vtColorPicker .vtcp-filters {padding:3px;display:flex;flex:none;background:var(--vtbg);border:1px solid var(--vtbd);border-radius:10px}
+#vtColorPicker .vtcp-filter {border:0;color:var(--vtmu);background:transparent;padding:4px 15px;min-height:32px;border-radius:7px}
 #vtColorPicker :is(.vtcp-filter,.vtcp-link)[aria-pressed=true],#vtColorPicker .vtcp-save {
   background:var(--vtpr);color:var(--vton);border-color:var(--vtpr)
 }
-#vtColorPicker .vtcp-search {flex:1;min-height:39px;width:100%;color:var(--vttx);background:var(--vtpn)}
+#vtColorPicker .vtcp-search {flex:1;width:100%;min-height:40px}
 #vtColorPicker .vtcp-search::placeholder {opacity:1;color:var(--vtmu)}
-#vtColorPicker .vtcp-preview {padding-block:12px 10px;font-size:13px}
-#vtColorPicker .vtcp-now {color:var(--vtpr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#vtColorPicker .vtcp-count {color:var(--vtmu);flex:none}
 #vtColorPicker .vtcp-grid {
-  position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  align-content:start;gap:10px;overflow:auto;overscroll-behavior:contain;padding:8px 18px 15px;background:var(--vtbg);
-  border-block:1px solid var(--vtbd);scrollbar-color:var(--vtbd) var(--vtbg)
+  position:relative;flex:1;min-height:120px;overflow:auto;overscroll-behavior:contain;
+  padding:2px 20px 20px;background:var(--vtbg);border-block:1px solid var(--vtbd);
+  scrollbar-color:var(--vtbd) var(--vtbg)
+}
+#vtColorPicker .vtcp-family h3 {margin:16px 0 8px;font-size:14px;font-weight:700;line-height:1.4;color:var(--vttx)}
+/* 줄 높이는 카드 내용만큼. 카드가 눌려 이름이 잘리지 않게 한다. */
+#vtColorPicker .vtcp-row {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max-content;gap:10px
 }
 #vtColorPicker .vtcp-tile {
-  display:flex;flex-flow:column nowrap;align-items:stretch;text-align:left;font-size:13px;
-  line-height:1.4;border-radius:11px;padding:6px 6px 8px;overflow:hidden
+  display:block;height:auto;text-align:left;border-radius:10px;padding:5px 5px 8px;white-space:normal
 }
 #vtColorPicker .vtcp-tile[aria-pressed=true] {border-color:var(--vtpr);box-shadow:inset 0 0 0 1px var(--vtpr)}
 #vtColorPicker .vtcp-art {
-  display:flex;align-items:center;position:relative;min-height:48px;margin-bottom:5px;border-radius:6px;
-  padding:6px 8px;border:1px solid var(--cp-bd);background:var(--cp-bg)
+  display:flex;align-items:center;position:relative;height:46px;border-radius:6px;padding:6px;
+  border:1px solid var(--cp-bd);background:var(--cp-bg)
 }
 #vtColorPicker .vtcp-sample {
-  display:flex;align-items:center;justify-content:center;background:var(--cp-pn);border:1px solid var(--cp-bd);
-  border-left:9px solid var(--cp-pr);color:var(--cp-tx);font-size:15px;font-weight:600;line-height:1;
-  border-radius:5px;width:54%;max-width:78px;height:31px
+  display:grid;place-items:center;background:var(--cp-pn);border:1px solid var(--cp-bd);
+  border-left:8px solid var(--cp-pr);color:var(--cp-tx);font-size:15px;font-weight:600;line-height:1;
+  border-radius:5px;width:56%;height:100%
 }
 #vtColorPicker .vtcp-mark {
-  visibility:hidden;display:grid;place-items:center;position:absolute;right:7px;top:50%;transform:translateY(-50%);
-  border-radius:50%;background:var(--cp-pr);color:var(--cp-on);font-size:15px;width:23px;height:23px
+  visibility:hidden;display:grid;place-items:center;position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  border-radius:50%;background:var(--cp-pr);color:var(--cp-on);font-size:13px;line-height:1;width:22px;height:22px
 }
 #vtColorPicker [aria-pressed=true] .vtcp-mark {visibility:visible}
-#vtColorPicker .vtcp-code {font-size:11px;font-weight:600;color:var(--vtmu);padding-inline:3px}
-#vtColorPicker .vtcp-name {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-inline:3px}
-#vtColorPicker .vtcp-empty {grid-column:1/-1;margin:30px 12px;text-align:center;color:var(--vtmu)}
-#vtColorPicker .vtcp-actions {padding-block:13px;justify-content:flex-start;gap:7px;flex-wrap:wrap}
-#vtColorPicker .vtcp-actions button {padding:8px 12px;font-size:13px}
-#vtColorPicker .vtcp-actions .vtcp-cancel {margin-left:auto}
-#vtColorPicker .vtcp-actions .vtcp-save {padding-inline:21px}
+#vtColorPicker .vtcp-label {display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin-top:6px;padding-inline:3px}
+#vtColorPicker .vtcp-name {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13.5px}
+#vtColorPicker .vtcp-code {flex:none;font-size:12px;font-weight:500;color:var(--vtmu)}
+#vtColorPicker .vtcp-empty {margin:44px 12px;text-align:center;color:var(--vtmu)}
+#vtColorPicker .vtcp-actions {padding-block:13px;gap:8px}
+#vtColorPicker .vtcp-now {display:flex;align-items:center;gap:9px;flex:1;font-weight:650;line-height:1.35}
+#vtColorPicker .vtcp-chip {width:26px;height:26px;flex:none;border-radius:7px;border:1px solid var(--vtbd);background:linear-gradient(90deg,var(--vtpr) 50%,var(--vtbg) 50%)}
+#vtColorPicker .vtcp-actions .vtcp-save {padding-inline:24px}
 #vtColorPicker .vtcp-save:hover {box-shadow:0 0 0 2px var(--vtpn),0 0 0 3px var(--vtpr)}
-@media(max-width:520px){
-  #vtColorPicker :is(.vtcp-heading,.vtcp-tools,.vtcp-preview,.vtcp-actions) {padding-inline:12px}
-  #vtColorPicker .vtcp-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-inline:11px}
-  #vtColorPicker .vtcp-filter {padding-inline:7px}
-  #vtColorPicker .vtcp-search {padding-inline:7px;font-size:13px}
-  #vtColorPicker .vtcp-actions {gap:5px}
-  #vtColorPicker .vtcp-actions button {font-size:12px;padding-inline:7px}
-  #vtColorPicker .vtcp-actions .vtcp-save {padding-inline:13px}
-}
-@media(max-width:375px){
-  #vtColorPicker .vtcp-tools {flex-wrap:wrap;gap:5px}
-  #vtColorPicker .vtcp-filters {width:100%}
-  #vtColorPicker .vtcp-filter {flex:1}
-  #vtColorPicker .vtcp-search {flex-basis:100%}
-  #vtColorPicker .vtcp-actions button {padding-inline:6px}
+@media(max-width:620px){
+  #vtColorPicker :is(.vtcp-heading,.vtcp-tools,.vtcp-actions) {padding-inline:14px}
+  #vtColorPicker .vtcp-tools {flex-wrap:wrap}
+  #vtColorPicker .vtcp-filters {flex:1 1 100%}
+  #vtColorPicker .vtcp-filter {flex:1;min-height:38px}
+  #vtColorPicker .vtcp-search {flex:1 1 100%;font-size:16px}
+  #vtColorPicker .vtcp-grid {padding-inline:14px}
+  #vtColorPicker .vtcp-row {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #vtColorPicker .vtcp-label {display:block}
+  #vtColorPicker :is(.vtcp-name,.vtcp-code) {display:block}
+  #vtColorPicker .vtcp-actions {flex-wrap:wrap}
+  #vtColorPicker .vtcp-now {flex:1 1 100%}
+  #vtColorPicker .vtcp-actions button {flex:1 1 auto;min-height:42px;padding-inline:9px}
 }
 
 /* Surface colors inherit the messenger's selected palette. */
@@ -1211,24 +1210,7 @@
 #pMessenger > #vtLibrary .vtl-table tbody tr td:first-child .vtl-note{font-size:11.5px}
 
 
-#msConnectBar {justify-content:flex-start}
-#msConnectBar strong {margin-right:auto}
-#msConnectBar #msColors {display:inline-flex;align-items:center;gap:7px;justify-content:center}
-#msColors::before {content:'';width:15px;height:15px;flex:none;border-radius:50%;background:conic-gradient(#3fa799,#4587c2,#9972ca,#d66282,#f1ae56,#3fa799)}
-#vtColorPicker .vtcp-target {display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 11px;align-items:center;padding:0 20px 13px;font-weight:650}
-#vtColorPicker .vtcp-target select {width:100%;font:inherit;color:var(--vttx);background:var(--vtbg);border:1px solid var(--vtbd);padding:8px 9px;border-radius:9px;text-overflow:ellipsis}
-#vtColorPicker .vtcp-target select:focus-visible {outline:2px solid var(--vtpr)}
-#vtColorPicker .vtcp-target small {grid-column:1/-1;color:var(--vtmu);font-size:13px;font-weight:400}
-#vtColorPicker [hidden] {display:none!important}
-#vtColorPicker .vtcp-now {white-space:normal;overflow-wrap:anywhere}
-#vtColorPicker .vtcp-grid {min-height:90px}
 #vtColorPicker[open] {overflow-y:auto}
-@media(max-width:620px){
-  #msConnectBar strong {display:none}
-  #msConnectBar button {flex:1 1 auto;padding:6px}
-  #msConnectBar #msSettings span {display:none}
-  #vtColorPicker .vtcp-target {padding-inline:12px}
-}
 #vtLibrary .vt174-paid{display:flex;align-items:baseline;gap:2px 7px;flex-wrap:wrap;border-top:1px solid var(--vtbd);padding-top:5px;margin-top:6px;color:var(--vttx);font-size:12px}
 #vtLibrary .vt174-paid b{color:var(--vtpr)}
 #vtLibrary .vt174-ledger{margin:7px 0;background:var(--vtbg);border-radius:8px;padding:8px}
@@ -1359,7 +1341,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 175</span>
+    <span id="shellVer" title="작업실 화면 버전">판 176</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -1472,7 +1454,7 @@
       <div hidden tabindex="0" role="separator" aria-label="대화 목록 너비" aria-controls="vtSide" aria-orientation="vertical" title="드래그 또는 방향키로 너비 조절 · 두 번 클릭하면 기본 너비" class="vt-split" id="vtListSplit"></div><div hidden tabindex="0" role="separator" aria-label="단가표 너비" aria-controls="vtLibrary" aria-orientation="vertical" title="드래그 또는 방향키로 너비 조절 · 두 번 클릭하면 기본 너비" class="vt-split" id="vtRightSplit"></div><div class="wa-main">
         <header>
           <button id="vtListShow" type="button" aria-controls="vtSide">대화 목록</button><div class="wa-title"><strong id="waRoom">왓츠앱</strong><small id="waStatus" role="status"></small></div>
-          <button id="vtLayoutReset" title="목록과 단가표 너비를 기본값으로 복원" type="button">배치 초기화</button>
+          <button id="vtLayoutReset" title="목록과 단가표 너비를 기본값으로 복원" type="button">배치 초기화</button><button id="vtChooseColors" type="button" aria-haspopup="dialog" title="메신저 색감 고르기">색감</button>
           <button id="waLibrary" type="button">FOB 단가표</button>
           <button type="button" id="waToday175" hidden>오늘 확인</button>
           <div class="wa-toggle" role="group" aria-label="대화 전체 표시 언어">
@@ -1587,7 +1569,6 @@
         <p id="nasStatus" role="status"></p>
       </div>
     </section>
-    <div class="subsw" id="msConnectBar" hidden><strong>작업실 설정</strong><button id="msColors" type="button" aria-haspopup="dialog">색감 설정</button><button type="button" id="msSettings">메신저 로그인<span> · WhatsApp / LINE</span> ↗</button></div>
     <iframe id="pSet" role="tabpanel" aria-labelledby="tSet" title="설정" hidden allow="clipboard-write"></iframe>
     <div id="paneLoading" hidden><span id="paneStatus" role="status" aria-live="polite"></span><button id="paneRetry" type="button" hidden>다시 열기</button></div>
     <div class="pwgate" id="pwGate" hidden>
@@ -1793,7 +1774,7 @@
         paint(skin);
         if (!skin || !visible) return;
         try {
-          peer.w.postMessage({vt:'vtSkinSync', unified:true, id:skin.id, only:!!saved[CUR],selection:ids(saved),previous:ids(previous)}, peer.o);
+          peer.w.postMessage({vt:'vtSkinSync', id:skin.id, only:!!saved[CUR],selection:ids(saved),previous:ids(previous)}, peer.o);
         } catch (_) {}
       }
       window.addEventListener('message', function (e) {
@@ -1833,33 +1814,6 @@
         if (e.key === key || e.key === historyKey) { read(); showSkin(); }
       });
 
-      function enabled() {
-        return CUR==='settings' && gate.hidden && !document.getElementById('msConnectBar').hidden && !!pass('owner');
-      }
-      window.vtWorkroomTheme = {
-        enabled:enabled,
-        targets:function(){
-          var special={pick:'배송관리',whsales:'창고매출',import:'수입현황',settings:'설정'};
-          return Object.keys(tabs).map(function(k){
-            var tab=document.getElementById(tabs[k][0]);
-            return [k,special[k] || (tab && tab.textContent.trim()) || k];
-          });
-        },
-        selection:function(){return ids(saved || {all:base});},
-        commit:function(target,raw){
-          if(!enabled() || (target!=='base' && names.indexOf(target)<0))return false;
-          var color=checked(raw);
-          if(!color && (raw!==null || target==='base' || target==='all'))return false;
-          var current=saved || {all:base}, next=Object.assign({},current);
-          if(target==='all')next={all:color};
-          else if(target==='base')next.all=color;
-          else if(color)next[target]=color;
-          else delete next[target];
-          if(signature(next)!==signature(current)){previous=current;saved=next;persist();}
-          showSkin();
-          return true;
-        }
-      };
       return {show:showSkin, forget:function (name) { delete peers[name]; }};
     })();
     function showLoading() {
@@ -5207,8 +5161,6 @@ const priceHistory = (quotes) => {
       });
       gate.hidden = true;
       var inWh = name === 'import' || name === 'whsales', whSub = document.getElementById('whSub');   // 12/12 판 155 창고매출 | 수입현황 줄
-      document.getElementById('msConnectBar').hidden=locked || name!=='settings';
-      document.querySelector('.panes').classList.toggle('ms-account',!locked && name==='settings');
       whSub.hidden = !inWh || locked; document.querySelector('.panes').classList.toggle('sub', inWh && !locked);
       document.getElementById('sWhsales').setAttribute('aria-selected', String(name === 'whsales')); document.getElementById('sImport').setAttribute('aria-selected', String(name === 'import'));
       var fr = document.getElementById(tabs[name][1]);
@@ -5253,6 +5205,7 @@ const priceHistory = (quotes) => {
         if (d.tab==='schedule') e.source.postMessage({vt:'yjVisible',active:CUR==='schedule'},e.origin);
         yjFocus(d.tab);return;
       }
+      if(d.vt==='showMessengerLogin'){if(CUR==='settings'&&pass('owner')){show('messenger');waPanel.openSettings();}return;}   // 설정 목록의 메신저 로그인
       if(d.vt==='showTaxManagement'&&d.view==='settings'){
         var tmOwner=pass('owner');if(!tmOwner){show('tax_management');return;}
         loadPane('tax_management',withWorkroomToken(taxExec+'?page=tax_management&view=settings',tmOwner.token));show('tax_management');return;
@@ -5312,10 +5265,6 @@ const priceHistory = (quotes) => {
     document.getElementById('nasConnect').onclick = function (event) {
       if (!pass(NEED.network)) { event.preventDefault(); show('network'); return; }
       document.getElementById('nasStatus').textContent = '이 PC에 NAS 연결을 요청했어요. 진행 상태는 Windows에서 확인하세요.';
-    };
-    document.getElementById('msSettings').onclick=function(){
-      if(CUR!=='settings')return;
-      show('messenger');waPanel.openSettings();
     };
     document.getElementById('tSet').onclick = function () { show('settings'); };
     // 12/07 판 148 사장님: 「상단 메뉴 버튼들도 누르고 있으면 버튼 이동이 가능하게」 — 0.4초 누르고 있다가 끌면 자리를 옮김(마우스 · 손가락 둘 다).
@@ -5456,57 +5405,33 @@ const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · �
     return item;
   };
   const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+  // 이름이 비슷한 색끼리 모아 보여 준다. 51~100번은 계열 정보가 없어 번호 순서대로 적어 둔다.
+  const families=['그린','청록','블루','인디고','자주','로즈','흙빛','골드','올리브','무채색'];
+  const later='그그청그올올그청청청블블블블블블인인인인자자자로로자로로흙로흙흙골골골골흙흙흙자로자무무무무무무무무';
+  const familyOf=t=>{
+    if (families.includes(t.family)) return t.family;
+    const mark=later[Number(t.no.slice(1))-51];
+    return families.find(f=>f[0]===mark && t.no[0]!=='G') || families[0];
+  };
+  const plain=t=>t.no==='G01' ? '밝은 그린' : t.name.replace(/ · [낮밤]$/,'');
   function open() {
-    const work=window.vtWorkroomTheme;
-    if (dialog?.open || !work?.enabled()) return;
+    if (dialog?.open) return;
     const modal=dialog=make('dialog');
     modal.id='vtColorPicker';
     modal.setAttribute('aria-labelledby','vtcpHeading');
     modal.setAttribute('aria-describedby','vtcpExplain');
-    let scope=shown!==follow && palette.get(shown)?.dark ? 'dark':'light';
+    const effective=()=>shown===follow ? null : palette.get(shown);
+    let scope=root.dataset.vtScheme==='dark' ? 'dark':'light';
     const head=make('div','heading'), intro=make('div','intro');
-    const title=make('h2',null,'작업실 색감 설정');
+    const title=make('h2',null,'메신저 색감');
     title.id='vtcpHeading';
-    const help=make('p',null,'이 브라우저에 저장됩니다. 색을 눌러 미리 보세요.');
+    const help=make('p',null,'색을 누르면 바로 미리 보여요. 적용을 눌러야 저장돼요.');
     help.id='vtcpExplain';
     intro.append(title,help);
     const close=button('x','×',()=>dismiss(false));
     close.setAttribute('aria-label','취소하고 닫기');
     head.append(intro,close);
 
-    const targetBox=make('label','target','적용 범위'),target=make('select'),explain=make('small');
-    target.id='vtcpTarget';
-    target.setAttribute('aria-label','색감을 적용할 메뉴');
-    targetBox.append(target,explain);
-    const selected=work.selection();
-    const initial=selected.all || base.id;
-    const messengerSaved=saved;
-    const options=[['base','공통 색감 · 메뉴별 선택 유지'],['all','모든 메뉴 · 개별 선택도 통일'],...work.targets()];
-    const optionId=k=>k==='base'||k==='all'?initial:k==='messenger'?messengerSaved:selected[k]||follow;
-    for(const [k,name] of options){
-      const id=optionId(k), effective=id===follow?initial:id;
-      const label=(palette.get(effective)||base).no;
-      const suffix=k==='base'||k==='all'?'':id===follow?' · 공통 '+label:' · 개별 '+label;
-      const o=make('option',null,name+suffix);o.value=k;target.append(o);
-    }
-    target.value='base';
-    function sample(id){
-      shown=choose(id);
-      const t=palette.get(shown===follow?initial:shown)||base;
-      for(const field of fields)modal.style.setProperty('--vt'+field,t[field]);
-      modal.style.colorScheme=t.dark?'dark':'light';
-    }
-    function selectTarget(){
-      const k=target.value, v=optionId(k);
-      sample(v);
-      scope=(palette.get(v===follow?initial:v)||base).dark?'dark':'light';
-      linked.hidden=k==='base'||k==='all';
-      explain.textContent=k==='base'?'개별 색감을 선택한 메뉴는 그대로 둡니다.':
-        k==='all'?'메신저를 포함한 모든 메뉴의 개별 색감을 해제합니다.':
-        '이 메뉴에만 적용합니다. 공통 색감을 선택하면 이후 변경도 따라갑니다.';
-      search.value='';render();
-    }
-    target.addEventListener('change',selectTarget);
     const tools=make('div','tools'), filters=make('div','filters');
     filters.setAttribute('role','group');
     filters.setAttribute('aria-label','색상 종류');
@@ -5515,74 +5440,83 @@ const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · �
     search.maxLength=80;
     search.autocomplete='off';
     search.spellcheck=false;
-    search.placeholder='이름 또는 번호 검색';
-    search.setAttribute('aria-label','색상 이름 또는 번호 검색');
+    search.placeholder='이름 또는 번호로 찾기';
+    search.setAttribute('aria-label','색상 이름 또는 번호로 찾기');
     const tabs=new Map();
-    for (const [code,text] of [['all','전체'],['light','라이트'],['dark','다크']]) {
+    for (const [code,text] of [['light','밝은 색'],['dark','어두운 색'],['all','전체']]) {
       const tab=button('filter',text,()=>{ scope=code; render(); });
       tabs.set(code,tab);
       filters.append(tab);
     }
     tools.append(filters,search);
-    const preview=make('div','preview'), current=make('strong','now'), count=make('span','count');
-    current.setAttribute('aria-live','polite');
-    preview.append(current,count);
     const grid=make('div','grid');
     grid.setAttribute('role','group');
     grid.setAttribute('aria-label','색상 목록');
     const footer=make('div','actions');
-    const reset=button('reset','기본 G01',()=>{ scope='light';search.value=''; sample(base.id);render(); });
-    const linked=button('link','공통 색감',()=>{ sample(follow); refresh(); });
+    const current=make('div','now'), chip=make('span','chip'), label=make('span');
+    chip.setAttribute('aria-hidden','true');
+    label.setAttribute('aria-live','polite');
+    current.append(chip,label);
+    const reset=button('reset','기본색',()=>{ scope='light';search.value='';paint(base.id);render(); });
+    reset.title='처음 색인 밝은 그린으로';
+    const linked=button('link','작업실 색 따르기',()=>{ paint(follow);refresh(); });
     const cancel=button('cancel','취소',()=>dismiss(false));
     const save=button('save','적용',()=>dismiss(true));
-    footer.append(reset);
+    footer.append(current);
     if (isWeb()) footer.append(linked);
-    footer.append(cancel,save);
-    modal.append(head,targetBox,tools,preview,grid,footer);
+    footer.append(reset,cancel,save);
+    modal.append(head,tools,grid,footer);
     let cards=[];
     refresh=()=>{
-      current.textContent=(shown===follow?'공통 색감　':'미리보기　')+describe(shown===follow?initial:shown);
-      linked.setAttribute('aria-pressed',String(shown===follow));
-      for (const tile of cards) tile.setAttribute('aria-pressed',String(tile.dataset.id===(shown===follow?initial:shown)));
+      const t=effective();
+      label.textContent=t ? plain(t)+' '+t.no : '작업실 색 따르는 중';
+      linked.setAttribute('aria-pressed',String(!t));
+      for (const tile of cards) tile.setAttribute('aria-pressed',String(tile.dataset.id===shown));
     };
+    function card(t) {
+      const tile=button('tile','',()=>{ paint(t.id);refresh(); });
+      tile.dataset.id=t.id;
+      tile.title=describe(t.id);
+      tile.setAttribute('aria-label',tile.title);
+      const art=make('span','art'), text=make('span','label');
+      art.setAttribute('aria-hidden','true');
+      for (const k of ['bg','pn','pr','tx','bd','on']) art.style.setProperty('--cp-'+k,t[k]);
+      art.append(make('span','sample','가'),make('span','mark','✓'));
+      text.append(make('span','name',plain(t)),make('span','code',t.no));
+      tile.append(art,text);
+      cards.push(tile);
+      return tile;
+    }
     function render() {
       for (const [which,tab] of tabs) tab.setAttribute('aria-pressed',String(scope===which));
       const q=norm(search.value);
       const matches=colors.filter(t=>(scope==='all'||(scope==='dark')===!!t.dark) &&
-        (!q || norm([t.no,t.name,t.group,t.family,t.id,t.pr].join(' ')).includes(q)));
-      count.textContent=matches.length+'개';
+        (!q || norm([t.no,t.name,familyOf(t),t.id,t.pr].join(' ')).includes(q)));
       cards=[];
       const fragment=document.createDocumentFragment();
-      for (const t of matches) {
-        const tile=button('tile','',()=>{ sample(t.id);refresh(); });
-        tile.dataset.id=t.id;
-        tile.title=describe(t.id);
-        tile.setAttribute('aria-label',tile.title);
-        const art=make('span','art');
-        art.setAttribute('aria-hidden','true');
-        for (const k of ['bg','pn','pr','tx','bd','on']) art.style.setProperty('--cp-'+k,t[k]);
-        art.append(make('span','sample','가'),make('span','mark','✓'));
-        tile.append(art,make('span','code',t.no),make('span','name',t.name));
-        cards.push(tile);
-        fragment.append(tile);
+      for (const family of families) {
+        const group=matches.filter(t=>familyOf(t)===family);
+        if (!group.length) continue;
+        const box=make('section','family'), row=make('div','row');
+        row.append(...group.map(card));
+        box.append(make('h3',null,family),row);
+        fragment.append(box);
       }
-      if (!cards.length) fragment.append(make('p','empty','일치하는 색상이 없습니다. 다른 이름이나 번호를 입력해 주세요.'));
+      if (!cards.length) fragment.append(make('p','empty','맞는 색이 없어요. 다른 이름이나 번호로 찾아 보세요.'));
       grid.replaceChildren(fragment);
       refresh();
-      const selected=cards.find(el=>el.dataset.id===(shown===follow?initial:shown));
-      grid.scrollTop=!q && selected ? Math.max(0,selected.offsetTop-6) : 0;
+      const selected=cards.find(el=>el.dataset.id===shown);
+      // 고른 색이 속한 묶음 이름부터 보이게 한다.
+      grid.scrollTop=!q && selected ? Math.max(0,selected.closest('.vtcp-family').offsetTop-10) : 0;
+      if (!q && selected && selected.offsetTop+selected.offsetHeight>grid.scrollTop+grid.clientHeight) grid.scrollTop=selected.offsetTop-20;
     }
     function dismiss(commit) {
       if (dialog!==modal) return;
       const id=shown;
       refresh=null;
       dialog=null;
-      const k=target.value;
-      if(commit && work.enabled()){
-        if(k==='messenger')apply(id);
-        else if(work.commit(k,id===follow?null:palette.get(id)) && k==='all')apply(follow);
-      }
-      paint(saved);
+      if (commit) apply(id);
+      else paint(saved);
       if (modal.open) modal.close();
       modal.remove();
     }
@@ -5599,7 +5533,7 @@ const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · �
     });
     document.body.append(modal);
     modal.showModal();
-    selectTarget();
+    render();
     close.focus({preventScroll:true});
   }
   window.addEventListener('storage',e=>{
@@ -5616,7 +5550,7 @@ const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · �
   }
 })();
 
-document.getElementById('msColors').onclick=()=>window.vtColors.open();
+document.getElementById('vtChooseColors').onclick=()=>window.vtColors.open();
 })();
 </script>
 </body>
