@@ -515,8 +515,8 @@
 }
 :root[data-vt-scheme=dark] :is(#pMessenger,#vtLibrary,.vtp-view,#mainhead,body:has(#pMessenger:not([hidden])) nav,body.vt-stand,#waCheck,#vtv) {--wa-scheme:dark;color-scheme:dark}
 #mainhead{background:var(--bar);color:var(--text)}#mainhead span{color:var(--on)}
-#pMessenger #vtChooseColors,#vtAccount #vtChooseColors{display:inline-flex;align-items:center;gap:8px;background:var(--vtpn);border-color:var(--vtbd);color:var(--vttx);font-weight:650}
-#vtChooseColors::before{content:"";display:block;width:15px;height:15px;border-radius:50%;background:conic-gradient(#3fa799,#4587c2,#9972ca,#d66282,#f1ae56,#3fa799)}
+
+
 #vtv button[aria-pressed=true]{color:var(--vtondg)}
 .vtp-view{background:var(--vtbg);color:var(--vttx)}
 .vtp-view .vtp-strip{background:var(--vtpn);color:var(--vttx)}
@@ -1210,6 +1210,48 @@
 #pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2) .pg-meta{font-weight:500}
 #pMessenger > #vtLibrary .vtl-table tbody tr td:first-child .vtl-note{font-size:11.5px}
 
+
+#msConnectBar {justify-content:flex-start}
+#msConnectBar strong {margin-right:auto}
+#msConnectBar #msColors {display:inline-flex;align-items:center;gap:7px;justify-content:center}
+#msColors::before {content:'';width:15px;height:15px;flex:none;border-radius:50%;background:conic-gradient(#3fa799,#4587c2,#9972ca,#d66282,#f1ae56,#3fa799)}
+#vtColorPicker .vtcp-target {display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 11px;align-items:center;padding:0 20px 13px;font-weight:650}
+#vtColorPicker .vtcp-target select {width:100%;font:inherit;color:var(--vttx);background:var(--vtbg);border:1px solid var(--vtbd);padding:8px 9px;border-radius:9px;text-overflow:ellipsis}
+#vtColorPicker .vtcp-target select:focus-visible {outline:2px solid var(--vtpr)}
+#vtColorPicker .vtcp-target small {grid-column:1/-1;color:var(--vtmu);font-size:13px;font-weight:400}
+#vtColorPicker [hidden] {display:none!important}
+#vtColorPicker .vtcp-now {white-space:normal;overflow-wrap:anywhere}
+#vtColorPicker .vtcp-grid {min-height:90px}
+#vtColorPicker[open] {overflow-y:auto}
+@media(max-width:620px){
+  #msConnectBar strong {display:none}
+  #msConnectBar button {flex:1 1 auto;padding:6px}
+  #msConnectBar #msSettings span {display:none}
+  #vtColorPicker .vtcp-target {padding-inline:12px}
+}
+#vtLibrary .vt174-paid{display:flex;align-items:baseline;gap:2px 7px;flex-wrap:wrap;border-top:1px solid var(--vtbd);padding-top:5px;margin-top:6px;color:var(--vttx);font-size:12px}
+#vtLibrary .vt174-paid b{color:var(--vtpr)}
+#vtLibrary .vt174-ledger{margin:7px 0;background:var(--vtbg);border-radius:8px;padding:8px}
+#vtLibrary .vt174-ledger summary{font-weight:600}
+
+/* Quote photos keep the product name and actions readable at each dock width. */
+#pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2) .pg-row{display:flex;flex-wrap:wrap;flex-direction:column;align-items:flex-start;gap:4px;margin:6px 0 0;max-width:100%;color:var(--vtmu);font-size:12px;font-weight:500}
+#pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2) .pg-strip{display:flex;gap:4px;width:100%;max-width:188px}
+#pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2) .pg-strip button.pg-thumb{display:grid;flex:0 1 60px;min-width:0;min-height:0;aspect-ratio:1/1.1;width:60px;height:auto;padding:0;margin:0;cursor:zoom-in;white-space:normal;overflow:hidden;border:1px solid var(--vtbd);border-radius:7px;box-shadow:0 1px 2px #0001}
+#pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2) .pg-strip button.pg-thumb:is(:focus-visible,:hover){border-color:var(--vtpr);outline:2px solid var(--vtpr);outline-offset:1px}
+#pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2) .pg-strip .pg-img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+#pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2) .pg-meta{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center}
+#pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2) .pg-meta button{white-space:nowrap;margin:0;min-height:26px;font-size:12px;padding:2px 7px}
+#pMessenger > #vtLibrary .pg-zoom .pg-flex strong{flex:1 1 160px}
+#pMessenger > #vtLibrary .pg-zoom .pg-big{height:min(72vh,76dvh)}
+@container vtl-dock (min-width:600px) and (width < 900px){
+ #pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2){display:block}
+ #pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2) .pg-strip{max-width:162px}
+}
+@container vtl-dock (width < 455px){
+ #pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2) .pg-strip{max-width:144px}
+}
+
 </style>
 </head>
 <body>
@@ -1242,7 +1284,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 173</span>
+    <span id="shellVer" title="작업실 화면 버전">판 174</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -1355,7 +1397,7 @@
       <div hidden tabindex="0" role="separator" aria-label="대화 목록 너비" aria-controls="vtSide" aria-orientation="vertical" title="드래그 또는 방향키로 너비 조절 · 두 번 클릭하면 기본 너비" class="vt-split" id="vtListSplit"></div><div hidden tabindex="0" role="separator" aria-label="단가표 너비" aria-controls="vtLibrary" aria-orientation="vertical" title="드래그 또는 방향키로 너비 조절 · 두 번 클릭하면 기본 너비" class="vt-split" id="vtRightSplit"></div><div class="wa-main">
         <header>
           <button id="vtListShow" type="button" aria-controls="vtSide">대화 목록</button><div class="wa-title"><strong id="waRoom">왓츠앱</strong><small id="waStatus" role="status"></small></div>
-          <button id="vtLayoutReset" title="목록과 단가표 너비를 기본값으로 복원" type="button">배치 초기화</button><button id="vtChooseColors" type="button" aria-haspopup="dialog" title="메신저 색감 선택">색감</button>
+          <button id="vtLayoutReset" title="목록과 단가표 너비를 기본값으로 복원" type="button">배치 초기화</button>
           <button id="waLibrary" type="button">FOB 단가표</button>
           <div class="wa-toggle" role="group" aria-label="대화 전체 표시 언어">
             <button id="waOriginal" type="button" aria-pressed="false">원본</button>
@@ -1469,7 +1511,7 @@
         <p id="nasStatus" role="status"></p>
       </div>
     </section>
-    <div class="subsw" id="msConnectBar" hidden><strong>연결 설정</strong><button type="button" id="msSettings">메신저 로그인 · WhatsApp / LINE ↗</button></div>
+    <div class="subsw" id="msConnectBar" hidden><strong>작업실 설정</strong><button id="msColors" type="button" aria-haspopup="dialog">색감 설정</button><button type="button" id="msSettings">메신저 로그인<span> · WhatsApp / LINE</span> ↗</button></div>
     <iframe id="pSet" role="tabpanel" aria-labelledby="tSet" title="설정" hidden allow="clipboard-write"></iframe>
     <div id="paneLoading" hidden><span id="paneStatus" role="status" aria-live="polite"></span><button id="paneRetry" type="button" hidden>다시 열기</button></div>
     <div class="pwgate" id="pwGate" hidden>
@@ -1549,7 +1591,7 @@
     // GAS 화면의 저장 색상을 상단 메뉴에도 적용한다. 인증·업무 데이터와 분리된 PC별 설정이다.
     var shellSkin = (function () {
       var key = 'vtWorkroomSkin.1', historyKey = key + '.previous', peers = {};
-      var names = Object.keys(srcs).concat('all');
+      var names = Object.keys(srcs).concat('bright','network','all');
       var base = {id:'color-01',dark:false,bg:'#f6f9f8',pn:'#ffffff',tx:'#182521',mu:'#51675f',pr:'#2b785e',on:'#ffffff',bd:'#bfcfca',dg:'#b32231'};
       var props = { bg:'--canvas', pn:'--bar', tx:'--text', mu:'--sub', pr:'--accent', on:'--on', bd:'--line', dg:'--danger' };
       var fields = Object.keys(props), root = document.documentElement;
@@ -1675,7 +1717,7 @@
         paint(skin);
         if (!skin || !visible) return;
         try {
-          peer.w.postMessage({vt:'vtSkinSync', id:skin.id, only:!!saved[CUR],selection:ids(saved),previous:ids(previous)}, peer.o);
+          peer.w.postMessage({vt:'vtSkinSync', unified:true, id:skin.id, only:!!saved[CUR],selection:ids(saved),previous:ids(previous)}, peer.o);
         } catch (_) {}
       }
       window.addEventListener('message', function (e) {
@@ -1714,6 +1756,34 @@
       window.addEventListener('storage', function (e) {
         if (e.key === key || e.key === historyKey) { read(); showSkin(); }
       });
+
+      function enabled() {
+        return CUR==='settings' && gate.hidden && !document.getElementById('msConnectBar').hidden && !!pass('owner');
+      }
+      window.vtWorkroomTheme = {
+        enabled:enabled,
+        targets:function(){
+          var special={pick:'배송관리',whsales:'창고매출',import:'수입현황',settings:'설정'};
+          return Object.keys(tabs).map(function(k){
+            var tab=document.getElementById(tabs[k][0]);
+            return [k,special[k] || (tab && tab.textContent.trim()) || k];
+          });
+        },
+        selection:function(){return ids(saved || {all:base});},
+        commit:function(target,raw){
+          if(!enabled() || (target!=='base' && names.indexOf(target)<0))return false;
+          var color=checked(raw);
+          if(!color && (raw!==null || target==='base' || target==='all'))return false;
+          var current=saved || {all:base}, next=Object.assign({},current);
+          if(target==='all')next={all:color};
+          else if(target==='base')next.all=color;
+          else if(color)next[target]=color;
+          else delete next[target];
+          if(signature(next)!==signature(current)){previous=current;saved=next;persist();}
+          showSkin();
+          return true;
+        }
+      };
       return {show:showSkin, forget:function (name) { delete peers[name]; }};
     })();
     function showLoading() {
@@ -2169,6 +2239,17 @@ const priceHistory = (quotes) => {
     function inputs(){
       return (cache?.quotes||[]).filter(q=>!q.conflict&&cache.rooms.some(r=>r.key===q.key&&r.wholesaleEligible===true)).slice(0,80).map(({label,port,current,future,prev})=>({label,port,current,future,prev}));
     }
+    function importMatches(q,byKey){
+      const vendor=byKey.get(q.key)?.supplierHint,matId=mat(q),name=cleanName(q.label);
+      if(!vendor||!matId||q.conflict||(/^(hokkaido|gen-tohoku)$/.test(matId)&&
+          !((matId==='hokkaido'&&name.endsWith('a'))||(matId==='gen-tohoku'&&name.endsWith('b')))))return [];
+      return (costs?.records||[]).filter(r=>eligible(r)&&r.supplier===vendor&&r.unit==='베일'&&r.materialId===matId&&
+          (!/^(hokkaido|gen-tohoku)$/.test(matId)||Number(r.unitPrice)===q.current))
+          .sort((a,b)=>(b.invoiceDate||'').localeCompare(a.invoiceDate||''));
+    }
+    function paidLine(r){
+      return (r.invoiceDate||'일자 미확인')+' · '+portName(r)+' · '+n(r.kg)+'kg'+(r.qty?' · '+n(r.qty)+'베일':'')+' · '+won(r.spent)+' ('+won(r.spent/r.kg)+'/kg)';
+    }
     function forecastCost(q,byKey){
       const w=costs?.wholesale,registered=byKey.get(q.key)?.wholesaleEligible;
       const manual=choices.get(basisKey(q));
@@ -2180,8 +2261,11 @@ const priceHistory = (quotes) => {
         return {official:true,ref:null,item:v,now:v.now,future:v.future,previous:v.previous,why:'도매 등록 중량 · 보수적 원가',check:!!warning,fx:{day:w.date,v:w.jpy100,label:'송금'}};
       }
       const x=legacyForecast(q,byKey);
-      x.why=manual?'수입 건 직접 선택':(q.conflict?'견적 대조 필요':item?.note||(!item?'도매 규격 미연결':'도매 계산 대기'))+' · '+x.why;
-      x.check=true;
+      const linked=importMatches(q,byKey).some(r=>r.id===x.ref?.id);
+      if(manual)x.why='직접 선택한 수입 건';
+      else if(linked)x.why='수입관리 등록 건 기준 · '+portName(x.ref)+' '+n(x.ref.kg)+'kg';
+      else x.why=(q.conflict?'견적 대조 필요':item?.note||'등록 중량 확인 전')+' · '+x.why;
+      x.check=!linked&&!manual;
       return x;
     }
     function online(x){
@@ -2200,8 +2284,8 @@ const priceHistory = (quotes) => {
       const metric=(label,value,cls='')=>{const cell=E('div',cls);cell.append(E('small','',label),E('strong','',value));line.append(cell)};
       if(!costs) return E('div','vtl-note',costBusy?'환율과 원가를 불러오는 중…':'원가 확인 대기');
       metric('FOB 원화/kg',x.fx?won(q.current*x.fx.v/100):'—');
-      metric(x.official?'총원가/kg':'참고 원가/kg',won(c?.perKg),'vt173-key');
-      metric((x.official?'총원가':'참고 합계')+(c?' · '+n(m?.kg||x.ref?.kg)+'kg':''),won(c?.total),'vt173-key');
+      metric(x.official?'환율 적용 원가/kg':x.check?'참고 원가/kg':'재계산 원가/kg',won(c?.perKg),'vt173-key');
+      metric((x.official?'총원가':x.check?'참고 합계':'재계산 합계')+(c?' · '+n(m?.kg||x.ref?.kg)+'kg':''),won(c?.total),'vt173-key');
       wrap.append(line);
       if(m){
         const sale=m.public?.container;
@@ -2211,7 +2295,13 @@ const priceHistory = (quotes) => {
           metric('게시가 예상이익',won(c.publicProfit),c.publicProfit<0?'vtl-warn':'');
         }
         wrap.append(E('div',x.check?'vtl-warn':'vtl-note',online(x)+(m.public?.bale?' · 게시 '+won(m.public.bale)+'/베일':'')+(m.show?' · 부가세 포함 판매가':'')));
-      }else wrap.append(E('div','vtl-warn',x.why+(c?' · 추정치':' · 원가 미산정')));
+      }else wrap.append(E('div',x.check?'vtl-warn':'vtl-note',x.why+(c?'':' · 원가 미산정')));
+      const recent=importMatches(q,byKey)[0];
+      if(recent){
+        const past=E('div','vt174-paid');
+        past.append(E('b','','최근 수입 실지출'),E('span','',paidLine(recent)));
+        wrap.append(past);
+      }
       if(x.future)wrap.append(E('div','vtl-plan','예정 시 '+won(x.future.perKg)+'/kg · 합계 '+won(x.future.total)+' · 현재가에 미반영'));
       return wrap;
     }
@@ -2228,7 +2318,7 @@ const priceHistory = (quotes) => {
         }
         if(f)panel.append(E('div',f.day===costs.today?'vtl-note':'vtl-warn',(f.day===costs.today?'오늘 ':'최근 고시 ')+f.day+' · 하나은행'+(w?.usd?' · 1달러 '+n(w.usd)+'원':'')+(w?.publicDate?' · 도매몰 '+w.publicDate:'')));
         if(w?.stale||w?.publicStale)panel.append(E('div','vtl-warn','최근 조회 자료입니다. 환율과 게시일을 확인하세요.'));
-        if(!w)panel.append(E('div','vtl-warn','이전 버전 연결 중입니다. 지금은 수입 건 추정치만 보입니다. 기존 내 PC 메신저 탭을 닫으면 자동 전환됩니다.'));
+        if(!w)panel.append(E('div','vtl-note','수입관리 기준 · 도매몰 게시 금액은 연결 후 표시됩니다.'));
       }
       if(costError)panel.append(E('p','vtl-warn',costError));body.append(panel);
     }
@@ -2237,6 +2327,13 @@ const priceHistory = (quotes) => {
       host.replaceChildren();
       const x=forecastCost(q,byKey),r=x.ref,c=x.now;
       host.append(E('b','',q.title+' · '+q.place+'  '+n(q.current)+'엔/kg'));
+      const imports=importMatches(q,byKey);
+      if(imports.length){
+        const rows=E('details','vt174-ledger');rows.open=true;
+        rows.append(E('summary','','수입관리 실지출 · 송장일 기준 '+n(imports.length)+'건'));
+        for(const rec of imports)rows.append(E('div','vtl-note',paidLine(rec)));
+        host.append(rows);
+      }
       const selectRef=select('비교할 수입 건','vt-cost-select',[['','자동 선택'],...(costs?.records||[]).filter(eligible).reverse().map(v=>[v.id,shortRow(v)])]);
       selectRef.value=choices.get(basisKey(q))||'';selectRef.onchange=()=>{choices.set(basisKey(q),selectRef.value);redraw()};
       const refLine=E('label','vtl-row','비교 기준');refLine.append(selectRef);
@@ -2274,8 +2371,8 @@ const priceHistory = (quotes) => {
       if(!c)host.append(E('div','vtl-note',costBusy?'등록 원가 확인 중…':'기준 건과 적용 환율을 확인하세요. 아래에서 직접 계산할 수도 있습니다.'));
     }
     function costCSV(q,byKey){
-      const x=forecastCost(q,byKey);
-      return [x.fx?.day,x.fx?.v,x.fx?.label,x.ref?shortRow(x.ref):'',x.why,x.ref?.fees,x.now?.perKg,x.now?.perUnit,x.now?.total,x.future?.perKg,x.check?'확인 필요':'',x.fx?Math.round(q.current*x.fx.v/100):null,x.item?.kg??x.ref?.kg,x.now?.container,x.item?.public?.container,x.item?.public?.bale,x.now?.publicProfit,online(x),x.item?costs.wholesale.publicDate:'',x.future?.total];
+      const x=forecastCost(q,byKey),recent=importMatches(q,byKey)[0];
+      return [x.fx?.day,x.fx?.v,x.fx?.label,x.ref?shortRow(x.ref):'',x.why,x.ref?.fees,x.now?.perKg,x.now?.perUnit,x.now?.total,x.future?.perKg,x.check?'확인 필요':'',x.fx?Math.round(q.current*x.fx.v/100):null,x.item?.kg??x.ref?.kg,x.now?.container,x.item?.public?.container,x.item?.public?.bale,x.now?.publicProfit,online(x),x.item?costs.wholesale.publicDate:'',x.future?.total,recent?.invoiceDate,recent?portName(recent):'',recent?.kg,recent?.spent,recent?Math.round(recent.spent/recent.kg):''];
     }
     async function getCost(force=false){
       if(stop||!context.active()||costBusy||!cache?.costsAvailable)return;
@@ -2296,7 +2393,7 @@ const priceHistory = (quotes) => {
     }
 
     function csv(items,byKey){
-      const lines=[['견적일','시각','거래처','품목','원문 품목','FOB 항구','비교 기준','직전 견적일','직전 엔/kg','비교가 엔/kg','견적 당시 엔/kg','변동','차액 엔/kg','변동률(%)','예정 엔/kg','예정 차액 엔/kg','예정 변동률(%)','대조 필요','원문 사진 없음 표시','환율 기준일','100엔당 원','환율 종류','수입 기준 건','비교 방식','부대비 원','예상 원/kg','예상 원/단위','예상 원가 합계','예정가 적용 원/kg','원가 확인','FOB 원/kg','중량 kg','계산 판매가','게시 판매가','게시 베일가','게시가 예상이익','홈페이지 대조','게시일','예정 총원가']];
+      const lines=[['견적일','시각','거래처','품목','원문 품목','FOB 항구','비교 기준','직전 견적일','직전 엔/kg','비교가 엔/kg','견적 당시 엔/kg','변동','차액 엔/kg','변동률(%)','예정 엔/kg','예정 차액 엔/kg','예정 변동률(%)','대조 필요','원문 사진 없음 표시','환율 기준일','100엔당 원','환율 종류','수입 기준 건','비교 방식','부대비 원','예상 원/kg','예상 원/단위','예상 원가 합계','예정가 적용 원/kg','원가 확인','FOB 원/kg','중량 kg','계산 판매가','게시 판매가','게시 베일가','게시가 예상이익','홈페이지 대조','게시일','예정 총원가','최근 수입 송장일','실적 출항지','수입 중량 kg','수입 실지출 원','수입 실지출 원/kg']];
       for(const q of items)lines.push([q.day,q.time,roomName(byKey.get(q.key)),q.title,q.label,q.place,sourceOf(q),q.prevQuote?.day,q.prevQuote?.current,q.prev,q.current,trendName[q.trend],q.delta,q.pct==null?null:Number(q.pct.toFixed(2)),q.future,q.planDelta,q.planPct==null?null:Number(q.planPct.toFixed(2)),q.conflict?'원문 확인':'',q.noPhoto?'사진 없음':'',...costCSV(q,byKey)]);
       const field=value=>{let s=String(value??'').replace(/[\r\n\t]/g,' ');if(typeof value!=='number'&&/^\s*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
       const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(row=>row.map(field).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
@@ -2314,12 +2411,19 @@ const priceHistory = (quotes) => {
       pgToken++;pgClose();pgWatch?.disconnect();pgWatch=null;
       for(const ac of pgPending)ac.abort();
       pgPending.clear();pgQueue.length=0;pgThumbs.clear();
+      pgLegacyWatch?.disconnect();pgLegacyWatch=null;pgLegacyGroups.clear();
     }
     async function pgCall(v,op,fields={}){
       const [channel,id]=v.key.split(':'),ac=new AbortController(),t=pgToken;
       pgPending.add(ac);
       try{
-        const answer=await context.request('photo-links',{channel,id,ref:v.photos.ref,version:v.photos.version,op,...fields},ac,20000);
+        const legacy=v.photos.compat===true;
+        if(stop||!context.active())throw Error();
+        if(legacy&&(op!=='preview'||typeof fields.full!=='boolean'||
+          !v.photos.ids.includes(fields.mediaId)||v.photos.version!==rev))throw Error();
+        const answer=legacy
+          ?await context.request('photo-view',{channel,id,mediaId:fields.mediaId,full:fields.full},ac,20000)
+          :await context.request('photo-links',{channel,id,ref:v.photos.ref,version:v.photos.version,op,...fields},ac,20000);
         if(!answer?.ok||t!==pgToken||stop||!context.active()||ac.signal.aborted)throw Error();
         return answer;
       }finally{pgPending.delete(ac)}
@@ -2477,17 +2581,176 @@ const priceHistory = (quotes) => {
       }
       note.textContent='이 방의 사진을 확인하고 있습니다.';drawPicked();page();
     }
-    function pgAttach(p,v,byKey){
-      const link=v.photos;if(!link){p.append(E('div','vtl-note','사진 자동 연결 대기'));return}
-      const block=E('div','pg-row'),first=link.ids[0],show=()=>pgShow(v,byKey);
+
+    // A legacy result has no photos property. Never bypass a null, held or manual link.
+    const pgLegacyGroups=new Map();
+    let pgLegacyWatch=null;
+    const pgHasLinks=q=>Object.prototype.hasOwnProperty.call(q,'photos');
+    function pg174Label(s){
+      return String(s||'').normalize('NFKC').trim()
+        .replace(/\s*\((?:いつも購入してるコンテナ|いつも購入しているコンテナ|평소 구매하는 컨테이너)\)$/u,'')
+        .replace(/\s+/g,'');
+    }
+    function pg174Minute(s){
+      const m=/^(?:(AM|PM|오전|오후|午前|午後)\s*)?(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i.exec(String(s||'').trim());
+      if(!m||+m[3]>59||+m[2]>23||(m[1]&&m[4]))return NaN;
+      const ampm=m[1]||m[4];
+      if(ampm&&(+m[2]<1||+m[2]>12))return NaN;
+      const h=ampm?+m[2]%12+(/PM|오후|午後/i.test(ampm)?12:0):+m[2];
+      return h*60+Number(m[3]);
+    }
+    function pg174Match(rows,quotes,channel){
+      const labels=new Map(),result=new Map(),seenIds=new Set();
+      for(const q of quotes){
+        const name=pg174Label(q.label);
+        if(name)labels.set(name,labels.has(name)?null:q);
+      }
+      const groups=new Map();
+      let anchor=null;
+      rows.sort((a,b)=>a.i-b.i);
+      for(let i=0;i<rows.length;i++){
+        const r=rows[i],tm=pg174Minute(r.time);
+        if(i&&r.i===rows[i-1].i)throw Error();
+        if(i&&r.i!==rows[i-1].i+1)anchor=null;
+        if(r.mine!==false||!Number.isFinite(tm)){anchor=null;continue}
+        const image=r.tags.includes('images'),text=String(r.text||'').trim();
+        const named=!image||!!(text&&!['[사진]','[첨부파일]','[画像]','[image]','[media]','[image omitted]'].includes(text));
+        if(anchor&&(tm<anchor.last||tm-anchor.start>5))anchor=null;
+        if(named){
+          const name=pg174Label(text),q=labels.get(name);
+          if(!q||q.noPhoto){anchor=null;continue}
+          if(!image||anchor?.name!==name)anchor={name,start:tm,last:tm,list:[]};
+        }
+        if(!image||!anchor)continue;
+        anchor.last=tm;
+        const id=r.media?.id;
+        if(!groups.has(anchor.name))groups.set(anchor.name,anchor.list);
+        if(groups.get(anchor.name)!==anchor.list)groups.set(anchor.name,null);
+        if(typeof id!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(id)
+          ||!['image/jpeg','image/png','image/unknown'].includes(r.media.mime_type)
+          ||(channel==='wa'?!r.wamid:r.line_id!==id)||seenIds.has(id)){
+          groups.set(anchor.name,null);anchor=null;continue;
+        }
+        seenIds.add(id);
+        if(r.tags.includes('saved'))anchor.list.push(id);
+      }
+      for(const [name,q] of labels){
+        if(!q||q.noPhoto)continue;
+        const ids=groups.get(name);
+        if(ids?.length&&rows.some(r=>r.i===q.i&&r.mine===false&&r.time===q.time))
+          result.set(identity(q),ids);
+      }
+      return result;
+    }
+    async function pg174Index(v,channel,version,epoch){
+      const rows=[];let total=0,quotes=null;
+      do{
+        const ac=new AbortController();pgPending.add(ac);
+        let data;
+        try{
+          if(stop||pgToken!==epoch||rev!==version||!context.active())throw Error();
+          data=await context.request('library',{
+            channel,service:channel,scope:v.key,day:v.day,mode:'messages',kind:'all',
+            role:'',query:'',known:'',offset:rows.length
+          },ac,22000);
+          if(ac.signal.aborted||stop||pgToken!==epoch||rev!==version||!context.active())throw Error();
+        }finally{pgPending.delete(ac)}
+        if(!data?.ok||data.rev!==version||!data.rooms.some(r=>r.key===v.key&&r.channel===channel)
+          ||!Number.isSafeInteger(data.total)||data.total<1||data.total>4000
+          ||!data.items.length||rows.length+data.items.length>data.total
+          ||data.items.some(r=>r.key!==v.key||r.day!==v.day||!Number.isSafeInteger(r.i)||r.i<0||!Array.isArray(r.tags))
+          ||data.nquotes!==data.quotes.length
+          ||data.quotes.some(q=>q.key!==v.key||q.day!==v.day||pgHasLinks(q)))throw Error();
+        if(!quotes){quotes=data.quotes;total=data.total}
+        if(total!==data.total)throw Error();
+        rows.push(...data.items);
+      }while(rows.length<total);
+      return pg174Match(rows,quotes,channel);
+    }
+    function pg174Legacy(p,v,byKey){
+      const channel=byKey.get(v.key)?.channel,epoch=pgToken,version=rev;
+      const slot=E('div','pg-row pg-legacy');
+      p.append(slot);
+      if(v.noPhoto){slot.textContent='원문 사진 없음';return}
+      if(!version||!['line','wa'].includes(channel)||!v.key.startsWith(channel+':')||
+        !/^\d{4}-\d{2}-\d{2}$/.test(v.day)||!v.label||!Number.isInteger(v.i)){
+        slot.textContent='사진 연결 보류';return;
+      }
+      const group=JSON.stringify([v.key,v.day,version]);
+      const live=()=>slot.isConnected&&epoch===pgToken&&version===rev&&!stop&&context.active();
+      const job={node:slot,run:async()=>{
+        if(!live())return;
+        slot.textContent='사진 확인 중…';
+        let promise=pgLegacyGroups.get(group);
+        if(!promise){promise=pg174Index(v,channel,version,epoch);pgLegacyGroups.set(group,promise)}
+        try{
+          const index=await promise;
+          if(!live())return;
+          const ids=index.get(identity(v));
+          if(!ids?.length){slot.textContent='사진 연결 보류';return}
+          const copy={...v,photos:{compat:true,mode:'auto',ids,version}};
+          slot.textContent='';pg174Strip(slot,copy,byKey);
+        }catch{
+          if(pgLegacyGroups.get(group)===promise)pgLegacyGroups.delete(group);
+          if(!live())return;
+          slot.replaceChildren(action('사진 다시 확인',()=>{if(live()){slot.textContent='확인 중…';pgQueue.push(job);pgRun()}}));
+        }
+      }};
+      slot.textContent='사진 확인 중…';
+      if(typeof IntersectionObserver==='function'){
+        if(!pgLegacyWatch)pgLegacyWatch=new IntersectionObserver(entries=>{
+          for(const entry of entries)if(entry.isIntersecting&&entry.target.pgLegacyJob){
+            pgLegacyWatch?.unobserve(entry.target);pgQueue.push(entry.target.pgLegacyJob);entry.target.pgLegacyJob=null;
+          }
+          pgRun();
+        });
+        slot.pgLegacyJob=job;pgLegacyWatch.observe(slot);
+      }else queueMicrotask(()=>{if(live()){pgQueue.push(job);pgRun()}});
+    }
+    function pg174Zoom(v,index,trigger){
+      if(pgZoom||stop||!context.active()||!trigger.isConnected)return;
+      pgHover?.remove();pgHover=null;
+      const ids=v.photos.ids,z=pgZoom=E('dialog','pg-modal pg-zoom');z.viewRev=rev;
+      const title=E('strong'),bar=E('div','pg-flex'),stage=E('div'),nav=E('div','pg-flex');
+      const close=()=>{if(pgZoom===z){z.close();z.remove();pgZoom=null;if(trigger.isConnected)trigger.focus?.()}};
+      function show(i){
+        if(pgZoom!==z||stop||!context.active()||i<0||i>=ids.length)return;
+        index=i;title.textContent=v.title+' · '+(i+1)+' / '+ids.length;
+        back.disabled=i===0;next.disabled=i===ids.length-1;
+        const box=E('div','pg-big','원본을 불러오는 중…');
+        stage.replaceChildren(box);pgImage(v,ids[i],box,true);
+      }
+      const back=action('이전',()=>show(index-1)),next=action('다음',()=>show(index+1));
+      if(ids.length>1)nav.append(back,next);
+      nav.append(action('확대 닫기',close));bar.append(title,nav);
+      z.setAttribute('aria-label',v.title+' 사진 확대');
+      z.oncancel=e=>{e.preventDefault();close()};
+      z.onkeydown=e=>{
+        if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1))}
+      };
+      z.append(bar,stage);dialog.append(z);z.showModal();show(index);
+    }
+    function pg174Strip(block,v,byKey){
+      const link=v.photos,first=link.ids[0],show=()=>pgShow(v,byKey);
       const captions={auto:'자동',manual:'직접',off:'연결 해제됨',hold:'연결 보류',none:'원문 사진 없음',empty:'보관 사진 없음'};
       if(first){
-        const button=action('…',show,'pg-thumb');button.setAttribute('aria-label',v.title+' 사진 '+link.ids.length+'장 보기');
-        pgImage(v,first,button);block.append(button);
+        const strip=E('div','pg-strip');
+        link.ids.slice(0,3).forEach((mid,i)=>{
+          const button=action('…',()=>pg174Zoom(v,i,button),'pg-thumb');
+          button.setAttribute('aria-label',v.title+' 사진 '+(i+1)+' / '+link.ids.length+' 확대');
+          pgImage(v,mid,button);strip.append(button);
+        });
+        block.append(strip);
       }
       const status=E('div','pg-meta'),tag=[captions[link.mode],first?link.ids.length+'장':'',link.duplicate?'중복':'',link.missing?'누락 '+link.missing+'장':''].filter(Boolean).join(' · ');
-      status.append(E('span','',tag),action(first?'보기·변경':link.total?'사진 선택':'보관함',show));
-      block.append(status);p.append(block);
+      status.append(E('span','',tag));
+      if(!link.compat)status.append(action(first?'보기·변경':link.total?'사진 선택':'보관함',show));
+      block.append(status);
+    }
+    function pgAttach(p,v,byKey){
+      if(!pgHasLinks(v)){pg174Legacy(p,v,byKey);return}
+      if(!v.photos||!Array.isArray(v.photos.ids)){p.append(E('div','vtl-note','사진 연결 정보 확인 필요'));return}
+      const block=E('div','pg-row');pg174Strip(block,v,byKey);p.append(block);
     }
 
     function prices(data,byKey){
@@ -2570,7 +2833,7 @@ const priceHistory = (quotes) => {
     }
     function paint(data){
       window.vtPop?.close();
-      if(!pgDialog||pgDialog.viewRev!==rev)pgReset();
+      if((!pgDialog||pgDialog.viewRev!==rev)&&(!pgZoom||pgZoom.viewRev!==rev))pgReset();
       const byKey=new Map(data.rooms.map(x=>[x.key,x]));
       if(scope.value&&!byKey.has(scope.value)){scope.value='';day.value='';reload();return}
       if(init){init=false;if(wanted&&byKey.has(wanted)&&mode!=="people"){
@@ -3984,14 +4247,22 @@ const priceHistory = (quotes) => {
       byId('waLine').onclick=()=>switchApp('line');
       log.onscroll=recordScroll;
       down.onclick=jump;
+      function pauseSettings(){
+        const keep=active() && pass('owner') && ready && current()?.enabled && !sending && (input.value||turns.length)?
+          {id,channel,text:input.value,tone:tone.value,open:draft.open,turns,corrected,provider:providerName}:null;
+        const reopen=accountBox.open;
+        stop();resume=keep;wantSettings=reopen;
+      }
       function start(){
         if(!active())return;
+        if(resume)id=resume.id;
         if(wantSettings)openSettings();
         if(interval)return;
         status.textContent='메신저 자동 연결 중…';
         interval=setInterval(poll,1500);poll();
       }
       document.addEventListener('visibilitychange',()=>{
+        if(CUR!=='messenger')return;
         if(document.hidden){
           const keep=ready&&current()?.enabled&&(input.value||turns.length)&&pass('owner')?
             {id,channel,text:input.value,tone:tone.value,open:draft.open,turns,corrected,provider:providerName}:null;
@@ -4008,7 +4279,7 @@ const priceHistory = (quotes) => {
         }
       });
       window.addEventListener('pagehide',stop);window.addEventListener('pageshow',start);
-      return {start,stop,openSettings,launchLibrary(){launchRight=true;if(ready){launchRight=false;window.vtDesk?.launch(deskContext())}},expired:()=>expired,reset(){
+      return {start,stop,pauseSettings,openSettings,launchLibrary(){launchRight=true;if(ready){launchRight=false;window.vtDesk?.launch(deskContext())}},expired:()=>expired,reset(){
         const requested=wantSettings && CUR==='messenger';
         stop();expired=false;wantSettings=requested;
       }};
@@ -4148,7 +4419,9 @@ const priceHistory = (quotes) => {
       }
       endLogin(true); pwIn.value = '';
       clearTimeout(warmTimer);
-      if (previous === 'messenger') waPanel.stop();
+      if(previous==='messenger'){
+        if(name==='settings' && pass('owner'))waPanel.pauseSettings();else waPanel.stop();
+      }else if(previous==='settings' && name!=='settings' && name!=='messenger')waPanel.stop();
       CUR = name;
       if (yjFrames.schedule && previous!==name) yjFrames.schedule.w.postMessage({vt:'yjVisible',active:name==='schedule'},yjFrames.schedule.o);
       connectionNote.hidden=true;
@@ -4421,21 +4694,56 @@ const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · �
   };
   const norm=s=>String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
   function open() {
-    if (dialog?.open) return;
+    const work=window.vtWorkroomTheme;
+    if (dialog?.open || !work?.enabled()) return;
     const modal=dialog=make('dialog');
     modal.id='vtColorPicker';
     modal.setAttribute('aria-labelledby','vtcpHeading');
     modal.setAttribute('aria-describedby','vtcpExplain');
     let scope=shown!==follow && palette.get(shown)?.dark ? 'dark':'light';
     const head=make('div','heading'), intro=make('div','intro');
-    const title=make('h2',null,'색감 선택');
+    const title=make('h2',null,'작업실 색감 설정');
     title.id='vtcpHeading';
-    const help=make('p',null,'색을 눌러 미리 보고 적용을 누르세요.');
+    const help=make('p',null,'이 브라우저에 저장됩니다. 색을 눌러 미리 보세요.');
     help.id='vtcpExplain';
     intro.append(title,help);
     const close=button('x','×',()=>dismiss(false));
     close.setAttribute('aria-label','취소하고 닫기');
     head.append(intro,close);
+
+    const targetBox=make('label','target','적용 범위'),target=make('select'),explain=make('small');
+    target.id='vtcpTarget';
+    target.setAttribute('aria-label','색감을 적용할 메뉴');
+    targetBox.append(target,explain);
+    const selected=work.selection();
+    const initial=selected.all || base.id;
+    const messengerSaved=saved;
+    const options=[['base','공통 색감 · 메뉴별 선택 유지'],['all','모든 메뉴 · 개별 선택도 통일'],...work.targets()];
+    const optionId=k=>k==='base'||k==='all'?initial:k==='messenger'?messengerSaved:selected[k]||follow;
+    for(const [k,name] of options){
+      const id=optionId(k), effective=id===follow?initial:id;
+      const label=(palette.get(effective)||base).no;
+      const suffix=k==='base'||k==='all'?'':id===follow?' · 공통 '+label:' · 개별 '+label;
+      const o=make('option',null,name+suffix);o.value=k;target.append(o);
+    }
+    target.value='base';
+    function sample(id){
+      shown=choose(id);
+      const t=palette.get(shown===follow?initial:shown)||base;
+      for(const field of fields)modal.style.setProperty('--vt'+field,t[field]);
+      modal.style.colorScheme=t.dark?'dark':'light';
+    }
+    function selectTarget(){
+      const k=target.value, v=optionId(k);
+      sample(v);
+      scope=(palette.get(v===follow?initial:v)||base).dark?'dark':'light';
+      linked.hidden=k==='base'||k==='all';
+      explain.textContent=k==='base'?'개별 색감을 선택한 메뉴는 그대로 둡니다.':
+        k==='all'?'메신저를 포함한 모든 메뉴의 개별 색감을 해제합니다.':
+        '이 메뉴에만 적용합니다. 공통 색감을 선택하면 이후 변경도 따라갑니다.';
+      search.value='';render();
+    }
+    target.addEventListener('change',selectTarget);
     const tools=make('div','tools'), filters=make('div','filters');
     filters.setAttribute('role','group');
     filters.setAttribute('aria-label','색상 종류');
@@ -4460,19 +4768,19 @@ const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · �
     grid.setAttribute('role','group');
     grid.setAttribute('aria-label','색상 목록');
     const footer=make('div','actions');
-    const reset=button('reset','기본 G01',()=>{ scope='light';search.value=''; paint(base.id);render(); });
-    const linked=button('link','작업실 색감 따르기',()=>{ paint(follow); refresh(); });
+    const reset=button('reset','기본 G01',()=>{ scope='light';search.value=''; sample(base.id);render(); });
+    const linked=button('link','공통 색감',()=>{ sample(follow); refresh(); });
     const cancel=button('cancel','취소',()=>dismiss(false));
     const save=button('save','적용',()=>dismiss(true));
     footer.append(reset);
     if (isWeb()) footer.append(linked);
     footer.append(cancel,save);
-    modal.append(head,tools,preview,grid,footer);
+    modal.append(head,targetBox,tools,preview,grid,footer);
     let cards=[];
     refresh=()=>{
-      current.textContent='미리보기　'+describe(shown);
+      current.textContent=(shown===follow?'공통 색감　':'미리보기　')+describe(shown===follow?initial:shown);
       linked.setAttribute('aria-pressed',String(shown===follow));
-      for (const tile of cards) tile.setAttribute('aria-pressed',String(tile.dataset.id===shown));
+      for (const tile of cards) tile.setAttribute('aria-pressed',String(tile.dataset.id===(shown===follow?initial:shown)));
     };
     function render() {
       for (const [which,tab] of tabs) tab.setAttribute('aria-pressed',String(scope===which));
@@ -4483,7 +4791,7 @@ const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · �
       cards=[];
       const fragment=document.createDocumentFragment();
       for (const t of matches) {
-        const tile=button('tile','',()=>{ paint(t.id);refresh(); });
+        const tile=button('tile','',()=>{ sample(t.id);refresh(); });
         tile.dataset.id=t.id;
         tile.title=describe(t.id);
         tile.setAttribute('aria-label',tile.title);
@@ -4498,7 +4806,7 @@ const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · �
       if (!cards.length) fragment.append(make('p','empty','일치하는 색상이 없습니다. 다른 이름이나 번호를 입력해 주세요.'));
       grid.replaceChildren(fragment);
       refresh();
-      const selected=cards.find(el=>el.dataset.id===shown);
+      const selected=cards.find(el=>el.dataset.id===(shown===follow?initial:shown));
       grid.scrollTop=!q && selected ? Math.max(0,selected.offsetTop-6) : 0;
     }
     function dismiss(commit) {
@@ -4506,8 +4814,12 @@ const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · �
       const id=shown;
       refresh=null;
       dialog=null;
-      if (commit) apply(id);
-      else paint(saved);
+      const k=target.value;
+      if(commit && work.enabled()){
+        if(k==='messenger')apply(id);
+        else if(work.commit(k,id===follow?null:palette.get(id)) && k==='all')apply(follow);
+      }
+      paint(saved);
       if (modal.open) modal.close();
       modal.remove();
     }
@@ -4524,7 +4836,7 @@ const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · �
     });
     document.body.append(modal);
     modal.showModal();
-    render();
+    selectTarget();
     close.focus({preventScroll:true});
   }
   window.addEventListener('storage',e=>{
@@ -4541,7 +4853,7 @@ const vtPalette=[{"id":"color-01","no":"G01","name":"밝은 그린 (기본 · �
   }
 })();
 
-document.getElementById('vtChooseColors').onclick=()=>window.vtColors.open();
+document.getElementById('msColors').onclick=()=>window.vtColors.open();
 })();
 </script>
 </body>
