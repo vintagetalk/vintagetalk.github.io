@@ -1252,6 +1252,81 @@
  #pMessenger > #vtLibrary .vtl-table tbody tr td:nth-child(2) .pg-strip{max-width:144px}
 }
 
+
+#pMessenger > #vtLibrary .vtl-table tbody td[tabindex="0"]:focus-visible{outline:2px solid var(--vtpr);outline-offset:3px}
+#vtLibrary .pg175-modal{width:min(870px,95vw)}
+#vtLibrary .pg175-modal .pg175-alert{background:var(--vtdg);color:var(--vtondg);padding:7px 10px;margin:6px 0;border-radius:7px}
+#vtLibrary .pg175-modal .pg175-tray{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:10px 0 6px;padding:11px;border:1px dashed var(--vtpr);border-radius:9px;background:var(--vtbg);line-height:1.45;font-size:13px}
+#vtLibrary .pg175-modal .pg175-tray button{grid-row:1/3}
+#vtLibrary .pg175-modal .pg175-tray small{font-size:12px;color:var(--vtmu)}
+#vtLibrary .pg175-modal .pg-grid{grid-template-columns:repeat(auto-fill,minmax(min(162px,100%),1fr));padding:7px 0}
+#vtLibrary .pg175-modal .pg-card{cursor:grab}
+#vtLibrary .pg175-modal .pg-card button:not(.pg-view){padding:4px 6px}
+#vtLibrary .pg175-modal .pg175-lead{border-color:var(--vtpr);box-shadow:0 0 0 1px var(--vtpr)}
+#vtLibrary .pg175-modal .pg175-lead small{color:var(--vtpr);font-weight:700}
+#vtLibrary .pg175-modal .pg-card .pg-view{height:124px}
+#vtLibrary .pg175-modal .pg-bottom{margin-top:6px;gap:5px}
+#vtLibrary .pg175-modal .pg-bottom button{font-size:13px;padding:6px 10px}
+@media(max-width:480px){
+ #vtLibrary .pg175-modal .pg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #vtLibrary .pg175-modal .pg-card button:not(.pg-view){margin:2px 3px 2px 0}
+ #vtLibrary .pg175-modal .pg-bottom{bottom:-14px}
+}
+
+
+#pMessenger #waToday175,#pMessenger #vtLibrary .b175-primary{color:var(--vton);background:var(--vtpr);border-color:var(--vtpr);font-weight:700}
+#pMessenger #waToday175[hidden],#pMessenger #vtLibrary .b175-modal [hidden]{display:none!important}
+#vtLibrary .b175-card{background:var(--vtpn);border:1px solid var(--vtbd);border-radius:12px;margin:2px 0 10px;padding:12px;color:var(--vttx)}
+#vtLibrary .b175-row,#vtLibrary .b175-task{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
+#vtLibrary .b175-row select{flex:1 1 145px;min-width:0;max-width:100%}
+#vtLibrary .b175-card summary{font-size:14px;color:var(--vtpr);font-weight:650;cursor:pointer}
+#vtLibrary .b175-card details[open]{max-height:47dvh;overflow:auto;overscroll-behavior:contain;padding-right:3px}
+#vtLibrary .b175-task{margin:6px 0;padding:8px 0;border-top:1px solid var(--vtbd)}
+#vtLibrary .b175-task label{display:flex;gap:7px;align-items:center;flex:1 1 140px;min-width:0;overflow-wrap:anywhere;font-size:14px;cursor:pointer}
+#vtLibrary .b175-task input[type=checkbox]{width:18px;min-width:18px;height:18px;padding:0;margin:0;accent-color:var(--vtpr)}
+#vtLibrary .b175-task b,#vtLibrary .b175-task span{display:block;line-height:1.5}
+#vtLibrary .b175-task b{font-size:12px;color:var(--vtmu)}
+#pMessenger #vtLibrary dialog.b175-modal{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(860px,95vw);max-width:95vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(12px,2vw,22px);border:1px solid var(--vtbd);border-radius:14px;color:var(--vttx);background:var(--vtpn);overflow-wrap:anywhere}
+#vtLibrary .b175-modal::backdrop{background:#13253282}
+#vtLibrary .b175-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+#vtLibrary .b175-fields label{display:grid;gap:6px;font-weight:650}
+#pMessenger #vtLibrary .b175-fields textarea{box-sizing:border-box;width:100%;min-width:0;min-height:100px;height:clamp(145px,37dvh,370px);resize:vertical;font:inherit;font-size:15px;font-weight:400;line-height:1.55;background:var(--vtbg);color:var(--vttx);border:1px solid var(--vtbd);border-radius:8px;padding:10px}
+#vtLibrary .b175-notice{font-size:13px;line-height:1.5;color:var(--vtmu);margin:9px 0}
+#vtLibrary .b175-notice:empty{display:none}
+
+#pMessenger #vtLibrary .l175-dialog{background:var(--vtpn);color:var(--vttx);padding:18px;border:1px solid var(--vtbd);border-radius:17px;box-shadow:0 15px 50px #0003;width:min(565px,92vw);max-height:88vh;overflow:auto;box-sizing:border-box;margin:auto;font-size:14px;line-height:1.55}
+#vtLibrary .l175-dialog::backdrop{background:#13242782}
+#vtLibrary .l175-bar,#vtLibrary .l175-status{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;overflow-wrap:anywhere}
+#vtLibrary .l175-bar{justify-content:space-between;font-size:17px}
+#vtLibrary .l175-status{margin:6px 0;font-size:12px;line-height:1.5}
+#vtLibrary .l175-status a,#vtLibrary .l175-status strong,#vtLibrary .l175-code{color:var(--vtpr)}
+#vtLibrary .l175-code{font-size:12px;display:inline-block;border:1px solid var(--vtbd);padding:1px 5px;border-radius:5px;margin:0 4px 4px 0}
+#vtLibrary .l175-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
+#vtLibrary .l175-form label{display:grid;gap:4px;align-content:center;font-size:13px}
+#pMessenger #vtLibrary .l175-form :is(input,textarea){color:var(--vttx);background:var(--vtbg);border:1px solid var(--vtbd);padding:8px;border-radius:7px;font:inherit;width:100%;box-sizing:border-box;min-height:32px;resize:vertical}
+#pMessenger #vtLibrary .l175-dialog input[type=checkbox]{width:18px;height:18px;min-height:18px;accent-color:var(--vtpr)}
+#vtLibrary .l175-all{grid-column:1/-1}
+#pMessenger #vtLibrary .l175-dialog .l175-primary{background:var(--vtpr,#0e7059);color:var(--vton,#fff);font-size:13px;padding:7px 12px;font-weight:700}
+#vtLibrary .l175-msg,#vtLibrary .l175-memo,#vtLibrary .l175-remark{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;font-size:12px}
+#vtLibrary .l175-msg:empty{display:none}
+#vtLibrary .l175-msg{background:var(--vtbg);padding:8px;border-radius:8px}
+#vtLibrary .l175-memo,#vtLibrary .l175-est{display:block;padding:5px 7px;margin-top:5px;color:var(--vttx);background:color-mix(in srgb,#d39516 12%,var(--vtpn));border-left:3px solid #dc9a1a;border-radius:4px;font-size:12px;line-height:1.55}
+#vtLibrary .l175-remark summary{cursor:pointer;font-weight:bold;padding:5px 0}
+#vtLibrary .l175-remark>div{padding:8px 0;border-top:1px solid var(--vtbd)}
+#pMessenger #vtLibrary .l175-plan{display:block;color:color-mix(in srgb,#e38718 65%,var(--vttx));font-size:12px;font-weight:750}
+#vtLibrary .l175-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:6px;margin-bottom:10px}
+#vtLibrary .l175-picks label{cursor:pointer;border:2px solid var(--vtbd);border-radius:8px;text-align:center}
+#vtLibrary .l175-picks label:has(:checked){border-color:var(--vtpr)}
+#vtLibrary .l175-picks span,#vtLibrary .l175-picks img{display:block;width:100%;height:114px;object-fit:contain}
+#pMessenger #vtLibrary .vt173-buttons{display:flex;flex-wrap:wrap;gap:5px}
+#pMessenger #vtLibrary .vt173-buttons>button{flex:1 0 78px;padding-inline:6px;font-size:12px}
+
+#pMessenger #vtLibrary .vt173-now,#pMessenger #vtLibrary .vt173-key strong{color:var(--vtpr)}
+#pMessenger #vtLibrary .l175-dialog button:hover{filter:brightness(.95)}
+#pMessenger #vtLibrary .l175-dialog button:disabled{opacity:.6;cursor:default}
+#pMessenger #vtLibrary .vt173-buttons>button:last-child{color:var(--vtpr);border-color:var(--vtpr);font-weight:700}
+#pMessenger #vtLibrary .l175-dialog .l175-status{font-size:14px;padding:6px 0}
+
 </style>
 </head>
 <body>
@@ -1284,7 +1359,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 174</span>
+    <span id="shellVer" title="작업실 화면 버전">판 175</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -1399,6 +1474,7 @@
           <button id="vtListShow" type="button" aria-controls="vtSide">대화 목록</button><div class="wa-title"><strong id="waRoom">왓츠앱</strong><small id="waStatus" role="status"></small></div>
           <button id="vtLayoutReset" title="목록과 단가표 너비를 기본값으로 복원" type="button">배치 초기화</button>
           <button id="waLibrary" type="button">FOB 단가표</button>
+          <button type="button" id="waToday175" hidden>오늘 확인</button>
           <div class="wa-toggle" role="group" aria-label="대화 전체 표시 언어">
             <button id="waOriginal" type="button" aria-pressed="false">원본</button>
             <button id="waKoreanMode" type="button" aria-pressed="true">한국어 번역</button>
@@ -2090,6 +2166,7 @@ const priceHistory = (quotes) => {
     if(pairs.some(x=>x[0]===keep))el.value=keep;
   }
   function select(name,cls,pairs){const e=E('select',cls);e.setAttribute('aria-label',name);options(e,pairs);return e}
+  let jump175=null;
   let cleanup=null;
   function close(){if(cleanup)cleanup()}
   function open(context){
@@ -2106,12 +2183,177 @@ const priceHistory = (quotes) => {
     const search=E('input','vtl-query');search.type='search';search.maxLength=140;search.autocomplete='off';search.placeholder='원문·번역·거래처 검색';search.setAttribute('aria-label',search.placeholder);
     let mode='prices',kind=mode==='images'?'images':'all',offset=0,serial=0,stop=false,ctrl=null,timer=null,delay=null,cache=null,rev='',calc=['','',''],chosen='',showSource='',init=true;
     let wanted=context.id?context.channel+':'+context.id:'';
+    // Outgoing templates use known catalogue names only, never free-form labels or notes.
+    const briefNames175=new Map([
+      ['2nd-chubu',['세컨드스트리트 주부','セカンドストリート中部']],['hardoff-hakata',['하드오프 하카타','ハードオフ博多']],
+      ['hokkaido-value',['홋카이도 일반 B','北海道一般B']],['mix-okinawa',['오키나와 리사이클숍','沖縄リサイクルショップ']],
+      ['shikoku',['시코쿠 마쓰야마 일반','四国松山一般']],['hardoff-hokkaido',['하드오프 홋카이도','北海道ハードオフ']],
+      ['hokkaido',['홋카이도 일반 A','北海道一般A']],['hardoff-okinawa',['하드오프 오키나와','沖縄ハードオフ']],
+      ['gen-hachinohe',['하치노헤 일반','八戸一般']],['2nd-kanto',['세컨드스트리트 간토','セカンドストリート関東']],
+      ['gen-tohoku',['도호쿠 일반 B','東北一般B']],['gen-tohoku-a',['도호쿠 일반 A','東北一般A']],
+      ['bookoff-miyagi',['도호쿠 북오프','東北ブックオフ']],['2nd-kansai',['세컨드스트리트 간사이','セカンドストリート関西']]
+    ]);
+    const phrasing175=new Map([
+      ['weight',['컨테이너 한 대당 실제 적재 중량(kg)을 품목별로 알려 주시겠어요?','コンテナ1本あたりの実際の積載重量（kg）を品目ごとに教えていただけますか。']],
+      ['count',['품목별로 컨테이너 한 대의 베일 수와 베일당 평균 중량을 알려 주시겠어요?','品目ごとにコンテナ1本あたりのベール数と1ベールの平均重量を教えていただけますか。']],
+      ['photo',['최근 베일 사진을 보내 주실 수 있을까요?','最近のベールの写真をお送りいただけますか。']],
+      ['plan',['변경 단가는 언제부터 적용되나요?','変更後の単価はいつから適用されますか。']],
+      ['negotiation',['현재 적용되는 정식 FOB 단가를 다시 알려 주시겠어요?','現在の正式なFOB単価を改めて教えていただけますか。']],
+      ['supply',['다음 출하 가능 시기를 알려 주시겠어요?','次回の出荷可能時期を教えていただけますか。']],
+      ['ship',['선적 일정을 알려 주시겠어요?','船積みの予定を教えていただけますか。']],
+      ['reply',['앞서 드린 문의를 확인해 주시겠어요?','先日のお問い合わせをご確認いただけますか。']]
+    ]);
+    function makeBrief175(selection){
+      const groups=new Map();
+      for(const {q,t} of selection){
+        const titles=briefNames175.get(q.sku);
+        const phrase=t.type==='custom'?[String(t.text||'').trim(),String(t.ja||'').trim()]:phrasing175.get(t.type);
+        if(!titles||!phrase?.[0])return null;
+        const k=JSON.stringify(phrase);
+        if(!groups.has(k))groups.set(k,{phrase,names:new Map()});
+        groups.get(k).names.set(q.sku,titles);
+      }
+      const parts=[...groups.values()];
+      if(!parts.length)return null;
+      const write=l=>parts.map(({names,phrase},i)=>(i+1)+'. '+phrase[l]+'\n'+[...names.values()].map(p=>p[l]).join(l?'、':', ')).join('\n\n');
+      return {ko:'안녕하세요. 아래 사항을 확인 부탁드립니다.\n\n'+write(0)+'\n\n감사합니다.',
+        ja:parts.every(g=>g.phrase[1])?'いつもお世話になっております。\n以下の点についてご確認をお願いいたします。\n\n'+write(1)+'\n\nお手数ですが、よろしくお願いいたします。':''};
+    }
+    const ops175=context.briefOps175,chosen175=new Map(),room175=context.channel+':'+context.id;
+    let open175=false,compose175=null,proof175='',saving175=false;
+    const live175=()=>!stop&&dialog.isConnected&&context.active()&&!!ops175?.live()&&!!context.id;
+    function close175(){if(compose175){compose175.close();compose175.remove();compose175=null}}
+    function release175(){close175();proof175='';ops175?.count(null)}
+    jump175=()=>{
+      if(!live175())return;
+      open175=true;pane.scrollTop=0;
+      if(day.value||search.value||scope.value!==room175||service.value&&service.value!==context.channel){
+        service.value=day.value=search.value=role.value='';scope.value=room175;
+        if(scope.value!==room175){options(scope,[[room175,'현재 대화방']]);scope.value=room175}
+        reload();
+      }else if(cache)paint(cache);
+    };
+    function composeBrief175(picked,target){
+      const pair=makeBrief175(picked);
+      if(!pair||!live175()||compose175||!proof175)return;
+      const stamp=proof175,modal=compose175=E('dialog','b175-modal'),note=E('p','b175-notice'),
+        valid=()=>compose175===modal&&live175()&&stamp===proof175;
+      modal.setAttribute('aria-label','묶음 질문 편집');note.setAttribute('role','status');
+      const fields=E('div','b175-fields'),bottom=E('div','b175-row');
+      const field=(title,lang,value)=>{
+        const tag=E('label','',title),el=E('textarea');el.value=value;el.lang=lang;el.autocomplete='off';
+        el.spellcheck=false;el.rows=10;el.setAttribute('aria-label',title);tag.append(el);fields.append(tag);return el;
+      };
+      const ko=field('한국어 질문','ko',pair.ko),ja=field('일본어 질문','ja',pair.ja);
+      ja.placeholder='한국어를 AI 답장창으로 넘겨 전체를 번역하거나 직접 입력하세요.';
+      const close=()=>{
+        if(compose175!==modal)return;
+        if((ko.value!==pair.ko||ja.value!==pair.ja)&&!window.confirm('수정한 질문을 저장하지 않고 닫을까요?'))return;
+        close175();
+      };
+      const move=(e,includeJa)=>{
+        if(!e.isTrusted||!valid()||includeJa&&direct.disabled)return;
+        const error=ops175.move(ko.value.trim(),includeJa?ja.value.trim():'');
+        if(error)note.textContent=error;else close175();
+      };
+      const ai=action('한국어 → AI 답장',e=>move(e,false)),
+        direct=action('두 문장 → 전송 준비',e=>move(e,true),'b175-primary'),
+        copy=action('일본어 복사',async e=>{
+          if(!e.isTrusted||!valid()||copy.disabled)return;
+          const text=ja.value.trim();
+          try{await navigator.clipboard.writeText(text);if(valid()&&text===ja.value.trim())note.textContent='일본어를 복사했습니다. 받는 방을 확인해 주세요.'}
+          catch{if(valid()){ja.select();note.textContent='일본어 문장을 선택했습니다. 직접 복사해 주세요.'}}
+        });
+      const update=()=>{
+        const k=ko.value.trim(),j=ja.value.trim(),ok=/[\u3041-\u3096\u30a1-\u30fa\u3400-\u9fff]/.test(j)&&!/[가-힣\u1100-\u11ff\u3130-\u318f\x00-\x08\x0b\x0c\x0e-\x1f\u202a-\u202e\u2066-\u2069]/.test(j);
+        ai.disabled=!valid()||!k||k.length>2000;
+        direct.disabled=ai.disabled||!ok||j.length>2000;
+        copy.disabled=!valid()||!ok;
+        note.textContent=!valid()?'확인 목록이 바뀌었습니다. 초안을 검토하고 최신 목록에서 다시 작성하세요.':
+          !j?'직접 입력한 질문은 일본어 번역이 필요합니다. 한국어를 AI 답장으로 넘겨 주세요.':
+          !ok?'일본어 문장을 확인해 주세요.':k.length>2000||j.length>2000?'답장창에는 언어별로 2,000자까지 넣을 수 있습니다.':
+          '각 언어는 따로 수정됩니다. 두 문장의 뜻을 확인하세요. 이 창에서는 발송되지 않습니다.';
+      };
+      ko.oninput=ja.oninput=modal.refresh175=update;
+      direct.hidden=context.channel!=='wa';
+      bottom.append(ai,copy,direct,action('닫기',close));
+      modal.append(E('strong','','묶음 질문 · '+target),fields,note,bottom);
+      modal.oncancel=e=>{e.preventDefault();close()};dialog.append(modal);modal.showModal();update();
+    }
+    function brief175(latest,byKey){
+      const room=byKey.get(room175);
+      if(!live175()||!room||room.enabled===false||!(room.wholesaleEligible===true||room.supplierHint==='KYOSAN')||
+         day.value||search.value||role.value||scope.value&&scope.value!==room175){release175();return}
+      const seen=new Set(),items=latest.filter(q=>{
+        if(q.key!==room175||q.activeItem===false||!briefNames175.has(q.sku)||seen.has(q.sku)||!Array.isArray(q.todo))return false;
+        seen.add(q.sku);return true;
+      }).sort((a,b)=>a.seq-b.seq);
+      if(!items.length){release175();return}
+      const pending=[],done=[];
+      for(const q of items)for(const [tasks,list] of [[q.todo,pending],[q.doneTasks||[],done]]){
+        for(const t of tasks)if(t&&t.id)list.push({q,t,key:JSON.stringify([q.sku,t.id,t.type,t.text,t.ja])});
+      }
+      const next=JSON.stringify(pending.map(x=>x.key)),changed=next!==proof175;
+      proof175=next;if(changed)compose175?.refresh175();
+      ops175.count(pending.length);
+      const card=E('section','b175-card'),bar=E('div','b175-row'),details=E('details'),
+        summary=E('summary'),info=E('small','b175-notice'),selectItem=select('질문·메모를 추가할 품목','',
+          items.map(q=>[q.sku,String(q.seq).padStart(2,'0')+' '+briefNames175.get(q.sku)[0]]));
+      const canAct=()=>live175()&&card.isConnected&&proof175===next&&!saving175;
+      const types=[['weight','중량'],['count','수량'],['photo','사진'],['plan','적용일'],['negotiation','단가'],['supply','공급'],['ship','선적'],['reply','답장'],['custom','직접 추가']];
+      const groups=types.map(([key,name])=>{
+        const count=pending.filter(x=>x.t.type===key).length;
+        return count?name+' '+count:'';
+      }).filter(Boolean);
+      const include=(key,t)=>chosen175.get(key)??['weight','count','photo','plan'].includes(t.type);
+      const selected=()=>pending.filter(x=>include(x.key,x.t));
+      const compose=action('질문 묶어 쓰기',e=>{if(e.isTrusted&&canAct())composeBrief175(selected(),roomName(room))},'b175-primary');
+      const sync=()=>{
+        const count=selected().length;compose.disabled=!count||saving175;
+        compose.textContent='질문 묶어 쓰기 · '+count+'건';
+        summary.textContent='할 일 '+pending.length+'건 · 완료 '+done.length+'건';
+      };
+      bar.append(E('strong','','오늘 쿄산에게 확인할 내용'),compose);
+      details.open=open175;details.ontoggle=()=>{if(details.isConnected)open175=details.open};
+      details.append(summary,E('p','b175-notice','체크한 항목만 질문에 넣습니다. 답변을 받은 뒤 직접 완료로 바꾸세요.'));
+      const controls=E('div','b175-row');
+      controls.append(selectItem,action('질문·메모 편집',e=>{
+        if(e.isTrusted&&canAct()){const q=items.find(x=>x.sku===selectItem.value);if(q)edit175(q)}
+      }));details.append(controls);
+      for(const [list,finished] of [[pending,false],[done,true]]){
+        if(finished&&done.length)details.append(E('strong','','완료한 항목'));
+        for(const {q,t,key} of list){
+          const row=E('div','b175-task'),label=E('label');
+          if(!finished){
+            const use=E('input');use.type='checkbox';use.checked=include(key,t);
+            use.onchange=()=>{chosen175.set(key,use.checked);sync()};label.append(use);
+          }
+          const txt=E('span');txt.append(E('b','',String(q.seq).padStart(2,'0')+' '+briefNames175.get(q.sku)[0]),E('span','',String(t.text||'')));
+          label.append(txt);
+          const change=action(finished?'다시 열기':'완료',async e=>{
+            if(!e.isTrusted||!canAct())return;
+            saving175=true;change.disabled=true;info.textContent='저장 중…';
+            try{await ledgerOp175(q,'toggle',{taskId:t.id});chosen175.delete(key)}
+            catch{if(live175())info.textContent='저장 상태를 확인해 주세요.'}
+            finally{saving175=false;change.disabled=false;if(info.textContent==='저장 중…')info.textContent='';if(live175()&&cache&&!card.isConnected)paint(cache)}
+          });
+          row.append(label,change);details.append(row);
+        }
+      }
+      sync();card.append(bar,E('div','b175-notice',groups.join(' · ')||'남은 확인 사항이 없습니다.'));
+        for(const v of items)if(v.memo&&v.pinnedMemo){
+          const pin=E('div','l175-memo');pin.append(E('b','','★ '+v.title+' · '),document.createTextNode(v.memo));
+          card.append(pin);
+        }
+        card.append(details,info);body.append(card);
+    }
     function reset(){checkCosts=false;wanted='';trend='all';detailId='';scope.value=service.value=day.value=role.value=search.value='';kind=mode==='images'?'images':'all';reload()}
     filters.append(service,scope,day,role,search,action('초기화',reset));
     const filterToggle=action('검색·필터',()=>{filterToggle.setAttribute('aria-expanded',String(filterToggle.getAttribute('aria-expanded')!=='true'))},'vtl-filter-toggle');
     filterToggle.setAttribute('aria-expanded','false');
     tools.append(filterToggle,filters);pane.append(tools,body);dialog.append(head,pane);document.getElementById('pMessenger').append(dialog);
-    cleanup=()=>{
+    cleanup=()=>{dismiss175();
+      release175();chosen175.clear();jump175=null;
       window.vtPop?.close();pgReset();cleanup=null;stop=true;serial++;clearTimeout(delay);clearInterval(timer);ctrl?.abort();cache=null;series=[];wholeProof={};expanded.clear();
       clearInterval(costTimer);costCtrl?.abort();costs=null;choices.clear();dialog.remove();window.vtPhotos?.prune?.();
     };
@@ -2151,7 +2393,10 @@ const priceHistory = (quotes) => {
     }
     function historyPanel(data,v,byKey){
       const block=E('div','vtl-panel vtl-history'),bar=E('div','vtl-summary');
-      const timeline=series.filter(q=>q.group===v.group);
+      const full175=series.filter(q=>q.group===v.group);
+      const timeline=full175.filter((q,i,a)=>!i||q.conflict||q.current!==a[i-1].current||q.future!==a[i-1].future||q.old!=null&&q.old!==q.current&&i===a.length-1);
+      for(const x of [...(v.manualHistory||[])].reverse())block.append(E('div','vtl-event',x.at+' · 직접 수정 · '+n(x.was)+' → '+n(x.price)+'엔/kg'+(x.after?.kg?' · '+n(x.after.kg)+'kg':'')+(x.after?.sale?' · 판매가 '+won(x.after.sale):'')));
+      if(full175.length>timeline.length)block.append(E('small','vtl-note','동일 단가 재확인 '+(full175.length-timeline.length)+'건은 묶어서 표시합니다.'));
       bar.append(E('h3','',v.title+' · FOB '+v.place),action('이력 닫기',()=>{detailId='';block.hidden=true}));
       block.append(bar,E('span','vtl-note',roomName(byKey.get(v.key))+' · '+v.label+' · '+n(timeline.length)+'건 · 필터 이전 기록 포함'));
       for(const q of timeline){
@@ -2182,24 +2427,39 @@ const priceHistory = (quotes) => {
     let checkCosts=false;
     let costs=null,costBusy=false,costError='',costCtrl=null,costTimer=0,costStamp=0;
     const choices=new Map();
-    const routes={TMK:'도마코마이',ISHIKARI:'이시카리',MOJ:'모지',HKT:'하카타',TYO:'도쿄',OSA:'오사카'};
-    const portName=r=>routes[String(r.pol).toUpperCase()]||r.pol||'항구 미등록';
-    const portAlias={'苫小牧':'도마코마이','石狩':'이시카리','博多':'하카타','東京':'도쿄','大阪':'오사카','門司':'모지'};
     const nameKey=x=>String(x||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
-    function mat(q){
-      const text=nameKey(q.label);
-      if(/北海道一般|一般北海道/.test(text))return 'hokkaido';
-      if(/北海道ハードオフ|ハードオフ北海道/.test(text))return 'hardoff-hokkaido';
-      if(/東北一般/.test(text))return 'gen-tohoku';
-      if(/ハードオフ博多/.test(text))return 'hardoff-hakata';
-      if(/沖縄ハードオフ/.test(text))return 'hardoff-okinawa';
-      if(/四国.*一般/.test(text))return 'shikoku';
-      if(/セカンドストリート/.test(text))return /関東/.test(text)?'2nd-kanto':/関西/.test(text)?'2nd-kansai':/中部/.test(text)?'2nd-chubu':'';
-      return '';
+    const grades175=new Map([
+      ['セカンドストリート中部','2nd-chubu'],['ハードオフ博多','hardoff-hakata'],
+      ['北海道一般b','hokkaido-value'],['沖縄リサイクルショップ','mix-okinawa'],
+      ['四国松山一般','shikoku'],['北海道ハードオフ','hardoff-hokkaido'],
+      ['北海道一般a','hokkaido'],['沖縄ハードオフ','hardoff-okinawa'],
+      ['八戸一般','gen-hachinohe'],['セカンドストリート関東','2nd-kanto'],
+      ['東北一般b','gen-tohoku'],['東北一般a','gen-tohoku-a'],
+      ['東北ブックオフ','bookoff-miyagi'],['セカンドストリート関西','2nd-kansai'],
+      ['一般北海道a','hokkaido'],['一般北海道b','hokkaido-value'],['ハードオフ北海道','hardoff-hokkaido']
+    ]);
+    function mat(q){return grades175.get(cleanName(q.label))||''}
+    const ports175=new Map();
+    for(const [ko,...aliases] of [
+      ['도마코마이','苫小牧','TMK','Tomakomai','토마코마이'],['이시카리','石狩','Ishikari'],
+      ['모지','門司','MOJ','Moji'],['하카타','博多','HKT','Hakata'],['도쿄','東京','TYO','Tokyo'],
+      ['오사카','大阪','OSA','Osaka'],['나고야','名古屋','NGO','Nagoya'],['나하','那覇','NAH','Naha'],
+      ['마쓰야마','松山','마츠야마','Matsuyama'],['하치노헤','八戸','Hachinohe'],['센다이','仙台','Sendai']
+    ])for(const alias of [ko,...aliases])ports175.set(nameKey(alias),ko);
+    const portName=r=>ports175.get(nameKey(r.pol))||r.pol||'항구 미등록';
+    function samePort175(r,q){
+      const from=ports175.get(nameKey(r.pol));
+      return !!from&&from===ports175.get(nameKey(q.port||q.place));
     }
-    const eligible=x=>x.complete===true&&x.remit>0&&x.kg>0&&Number.isFinite(x.fees)&&x.fees>=0;
+    const eligible=x=>!!x&&x.complete===true&&Number.isFinite(x.kg)&&x.kg>0&&
+      [x.remit,x.spent,x.duty,x.vat,x.fees].every(y=>Number.isFinite(y)&&y>=0)&&x.remit>0&&
+      Math.abs(x.spent-x.remit-x.duty-x.vat-x.fees)<0.01;
     const won=x=>Number.isFinite(x)?n(Math.round(x))+'원':'—';
-    const shortRow=r=>[r.invoiceDate||'날짜 미상',r.supplier||'',portName(r)+' → '+(r.pod||'?'),n(r.kg)+'kg',r.qty?n(r.qty)+(r.received?'베일':r.unit||'개'):''].join(' · ');
+    const bale175=r=>/^(베일|짝|bales?)$/i.test(String(r.unit||'').trim());
+    const unit175=r=>bale175(r)?'베일':r.received?'짝':r.unit||'개';
+    const qty175=r=>Number.isSafeInteger(r.qty)&&r.qty>0?r.qty:null;
+    const quantity175=r=>qty175(r)?(r.received?'실입고 ':'서류 ')+n(r.qty)+unit175(r):'수량 미확인';
+    const shortRow=r=>[r.invoiceDate||'날짜 미상',r.supplier||'',portName(r)+' → '+(r.pod||'?'),n(r.kg)+'kg',quantity175(r)].join(' · ');
     const basisKey=q=>JSON.stringify([q.key,q.label,q.port]);
     const rateChoice=()=>{
       if(!costs)return null;
@@ -2214,59 +2474,66 @@ const priceHistory = (quotes) => {
       return Number.isSafeInteger(total)?{goods,duty,vat,fees,total,perKg:Math.round(total/kg),perUnit:qty>0?Math.round(total/qty):null}:null;
     }
     function legacyForecast(q,byKey){
-      const rows=(costs?.records||[]).filter(eligible),hint=byKey.get(q.key)?.supplierHint;
-      const route=portAlias[q.port]||q.place,material=mat(q),pick=choices.get(basisKey(q));
-      let ref=rows.find(r=>r.id===pick),why='직접 선택',check=!!q.conflict;
-      if(!ref){
-        const candidates=rows.filter(r=>hint&&r.supplier===hint&&r.unit==='베일');
-        const near=candidates.filter(r=>portName(r)===route),same=near.filter(r=>material&&material===r.materialId);
-        const latest=(a,b)=>String(b.invoiceDate||'').localeCompare(String(a.invoiceDate||''));
-        ref=(same.length?same:near).sort(latest)[0];
-        if(ref){
-          why=same.length?'같은 업체·항구·원료의 최근 건':'같은 업체·항구의 최근 건';
-          if(!same.length||/[ABＡＢ](?:$|[^A-Za-z])/.test(q.label)){why+=' · 등급/품목 확인';check=true}
-        }else{
-          ref=candidates.sort((a,b)=>b.fees/b.kg-a.fees/a.kg||latest(a,b))[0];
-          why=ref?'다른 항구 · 같은 업체의 kg당 부대비 최고 건':'비교할 수입 건 선택';
-          check=true;
-        }
+      const pick=choices.get(basisKey(q)),fx=rateChoice();
+      let ref=null,why='';
+      if(pick){
+        ref=(costs?.records||[]).find(r=>eligible(r)&&r.id===pick)||null;
+        why=ref?'직접 선택 · 품목·등급·운송 구간 확인':'선택한 수입 건을 다시 확인하세요';
+      }else if(q.conflict){
+        why='견적 대조 필요';
+      }else{
+        // Keep estimates separate from actuals. Never substitute another grade or route.
+        const same=importMatches(q,byKey).filter(r=>samePort175(r,q)&&
+          /^(인천|인천항|incheon|krinc)$/i.test(nameKey(r.pod))&&
+          Boolean(r.invoiceDate)&&r.fees>0&&!ambiguous175(r)&&bale175(r));
+        const latest=same[0];
+        if(latest){
+          const peers=same.filter(r=>r.kg===latest.kg&&qty175(r)===qty175(latest));
+          ref=peers.sort((a,b)=>b.fees-a.fees)[0];
+          why='동일 업체·품목·출항지 → 인천 · 최근 중량·수량 기준 '+n(peers.length)+'건 중 부대비 최고액';
+        }else why='동일 조건의 정산 건 미확인 · 직접 선택 가능';
       }
-      const fx=rateChoice(),calc=amount=>ref&&fx?estimate(amount,ref.kg,fx.v,ref.fees,ref.qty):null;
-      return {ref,why,check,fx,now:calc(q.current),future:calc(q.future),previous:calc(q.prev)};
+      if(ref)why+=' · 간이 계산 · 대전 운임 미확인';
+      const calc=amount=>ref&&fx?estimate(amount,ref.kg,fx.v,ref.fees,qty175(ref)):null;
+      return {ref,why,check:true,fx,now:calc(q.current),future:calc(q.future),previous:calc(q.prev)};
     }
     let costVersion='',costOpen='';
     const cleanName=s=>nameKey(s).replace(/\(写真なし\)$/,'');
     function inputs(){
-      return (cache?.quotes||[]).filter(q=>!q.conflict&&cache.rooms.some(r=>r.key===q.key&&r.wholesaleEligible===true)).slice(0,80).map(({label,port,current,future,prev})=>({label,port,current,future,prev}));
+      return (cache?.quotes||[]).slice().sort((a,b)=>Number(!!b.activeItem)-Number(!!a.activeItem)).filter(q=>!q.conflict&&cache.rooms.some(r=>r.key===q.key&&r.wholesaleEligible===true)).slice(0,80).map(({label,port,current,future,prev,edition,manualKg,manualCount,manualSale,clearSale})=>({label,port,current,future,prev,edition,manualKg,manualCount,manualSale,clearSale}));
     }
+    // The import selector predates separate grades. Only this historical
+    // 50-yen Hokkaido product was confirmed by the owner as grade A.
+    const ownerA175=r=>r.supplier==='KYOSAN'&&r.materialId==='hokkaido'&&r.unitPrice===50;
+    const ambiguous175=r=>r.materialId==='gen-tohoku'||(r.materialId==='hokkaido'&&!ownerA175(r));
     function importMatches(q,byKey){
-      const vendor=byKey.get(q.key)?.supplierHint,matId=mat(q),name=cleanName(q.label);
-      if(!vendor||!matId||q.conflict||(/^(hokkaido|gen-tohoku)$/.test(matId)&&
-          !((matId==='hokkaido'&&name.endsWith('a'))||(matId==='gen-tohoku'&&name.endsWith('b')))))return [];
-      return (costs?.records||[]).filter(r=>eligible(r)&&r.supplier===vendor&&r.unit==='베일'&&r.materialId===matId&&
-          (!/^(hokkaido|gen-tohoku)$/.test(matId)||Number(r.unitPrice)===q.current))
-          .sort((a,b)=>(b.invoiceDate||'').localeCompare(a.invoiceDate||''));
+      const vendor=byKey.get(q.key)?.supplierHint,matId=mat(q);
+      if(!vendor||!matId||q.conflict)return [];
+      return (costs?.records||[]).filter(r=>eligible(r)&&r.supplier===vendor&&r.materialId===matId&&
+          (bale175(r)||/^pcs$/i.test(r.unit||''))&&
+          (matId!=='hokkaido'||ownerA175(r))&&(matId!=='gen-tohoku'||r.unitPrice===35))
+          .sort((a,b)=>String(b.invoiceDate||'').localeCompare(String(a.invoiceDate||'')));
     }
-    function paidLine(r){
-      return (r.invoiceDate||'일자 미확인')+' · '+portName(r)+' · '+n(r.kg)+'kg'+(r.qty?' · '+n(r.qty)+'베일':'')+' · '+won(r.spent)+' ('+won(r.spent/r.kg)+'/kg)';
+    function paidLine(r,q){
+      const route=portName(r)+' → '+(r.pod||'도착항 미확인');
+      const grade=ownerA175(r)?'A · 사용자 확인':ambiguous175(r)?'등급 미기재 · 당시 35엔 참고':'';
+      return [r.invoiceDate||'일자 미확인',grade,route,
+        q&&!samePort175(r,q)?(r.pol?'출항지 다름':'출항지 미확인'):'',
+        n(r.kg)+'kg',quantity175(r),r.unitPrice>0?'당시 단가 '+n(r.unitPrice)+'엔':'',
+        won(r.spent)+' ('+won(r.spent/r.kg)+'/kg)','부대비 '+won(r.fees)
+      ].filter(Boolean).join(' · ');
     }
     function forecastCost(q,byKey){
       const w=costs?.wholesale,registered=byKey.get(q.key)?.wholesaleEligible;
       const manual=choices.get(basisKey(q));
       const match=m=>cleanName(m.label)===cleanName(q.label)&&nameKey(m.port)===nameKey(q.port);
       const item=registered&&w?.items?.find(match);
-      const v=item&&[...w.variants,...w.items].find(m=>match(m)&&m.now?.yen===q.current&&(m.future?.yen??null)===(q.future??null)&&(m.previous?.yen??null)===(q.prev??null));
+      const v=item&&[...w.variants,...w.items].find(m=>match(m)&&(!q.edition||m.custom===q.edition)&&m.now?.yen===q.current&&(m.future?.yen??null)===(q.future??null)&&(m.previous?.yen??null)===(q.prev??null));
       if(!manual&&!q.conflict&&v){
         const warning=w.stale||v.show&&(!v.public||w.publicStale||v.now.diff!==0||v.now.bale!==v.public.bale);
         return {official:true,ref:null,item:v,now:v.now,future:v.future,previous:v.previous,why:'도매 등록 중량 · 보수적 원가',check:!!warning,fx:{day:w.date,v:w.jpy100,label:'송금'}};
       }
-      const x=legacyForecast(q,byKey);
-      const linked=importMatches(q,byKey).some(r=>r.id===x.ref?.id);
-      if(manual)x.why='직접 선택한 수입 건';
-      else if(linked)x.why='수입관리 등록 건 기준 · '+portName(x.ref)+' '+n(x.ref.kg)+'kg';
-      else x.why=(q.conflict?'견적 대조 필요':item?.note||'등록 중량 확인 전')+' · '+x.why;
-      x.check=!linked&&!manual;
-      return x;
+      return legacyForecast(q,byKey);
     }
     function online(x){
       if(!x.official)return '참고 계산';
@@ -2274,7 +2541,7 @@ const priceHistory = (quotes) => {
       if(!m.show)return '도매몰 비공개';
       if(!m.public)return '게시가 조회 필요';
       if(w.publicStale||w.stale||w.date!==w.publicDate)return '고시일 확인';
-      if(x.now.diff)return '게시가 대비 '+signed(x.now.diff,0)+'원';
+      if(x.now.diff)return '현재 환율 계산가가 게시가 대비 '+signed(x.now.diff,0)+'원';
       if(x.now.bale!==m.public.bale)return '베일 판매가 차이';
       return '판매가 일치';
     }
@@ -2299,10 +2566,14 @@ const priceHistory = (quotes) => {
       const recent=importMatches(q,byKey)[0];
       if(recent){
         const past=E('div','vt174-paid');
-        past.append(E('b','','최근 수입 실지출'),E('span','',paidLine(recent)));
+        past.append(E('b','','최근 수입 실지출'),E('span','',paidLine(recent,q)));
+        if(!samePort175(recent,q)){
+          const same=importMatches(q,byKey).find(r=>samePort175(r,q));
+          if(same)past.append(E('b','','같은 출항지 최근 실지출'),E('span','',paidLine(same,q)));
+        }
         wrap.append(past);
       }
-      if(x.future)wrap.append(E('div','vtl-plan','예정 시 '+won(x.future.perKg)+'/kg · 합계 '+won(x.future.total)+' · 현재가에 미반영'));
+      if(x.future)wrap.append(E('div','vtl-plan','예정 원가 '+won(x.future.perKg)+'/kg · 합계 '+won(x.future.total)+' · 예상 판매가 '+won(x.future.container)+' · 현재가에 미반영'));
       return wrap;
     }
     function costHead(byKey,qs){
@@ -2331,7 +2602,8 @@ const priceHistory = (quotes) => {
       if(imports.length){
         const rows=E('details','vt174-ledger');rows.open=true;
         rows.append(E('summary','','수입관리 실지출 · 송장일 기준 '+n(imports.length)+'건'));
-        for(const rec of imports)rows.append(E('div','vtl-note',paidLine(rec)));
+        for(const rec of imports)rows.append(E('div','vtl-note',paidLine(rec,q)));
+        rows.append(E('div','vtl-note','실지출은 당시 송금과 세금·부대비를 포함합니다. 도착항만으로 최종 배송지나 대전 운임은 확인할 수 없습니다.'));
         host.append(rows);
       }
       const selectRef=select('비교할 수입 건','vt-cost-select',[['','자동 선택'],...(costs?.records||[]).filter(eligible).reverse().map(v=>[v.id,shortRow(v)])]);
@@ -2352,7 +2624,7 @@ const priceHistory = (quotes) => {
       }
 
       if(c){
-        const each=r.received?'베일':r.unit||'개';
+        const each=unit175(r);
         const cards=E('div','vt-cost-cards');
         for(const [title,value] of [['예상 원가 / kg',c.perKg],['1'+each+'당',c.perUnit],['전체 예상',c.total]]){
           const item=E('div');item.append(E('small','',title),E('strong','',won(value)));cards.append(item)
@@ -2362,8 +2634,8 @@ const priceHistory = (quotes) => {
         if(x.future)host.append(E('div','vtl-plan','예정 '+n(q.future)+'엔 적용 시 '+won(x.future.perKg)+'/kg · 총 '+won(x.future.total)));
         const sum=E('details');
         sum.append(E('summary','','계산 근거 · 부가세 포함'),E('div','vtl-note','물품대 '+won(c.goods)+' + 예상 관세 '+won(c.duty)+' + 예상 수입 부가세 '+won(c.vat)+' + 등록 부대비 '+won(c.fees)),
-          E('div','vtl-note','수입관리 추정식으로 물품대의 8%와 관세 포함액의 10%를 각각 계산합니다. 기존 지출에서 송금액·관세·수입 부가세를 뺀 부대비를 같은 중량에 적용합니다.'),
-          E('div','vtl-note','등록 당시 실제 원가 '+won(r.spent)+' · '+won(r.spent/r.kg)+'/kg · '+(r.received?'실입고 수량':'서류 수량')+' 기준'));
+          E('div','vtl-note','수입관리 간이식으로 물품대의 8%와 관세 포함액의 10%를 계산합니다. 당시 실지출에서 송금액·관세·수입 부가세를 뺀 부대비를 한 번 적용합니다. 도매 계산의 과세 운임과 여유분은 반영하지 않아 낮게 나올 수 있습니다.'),
+          E('div','vtl-note','선택한 건의 당시 실지출 '+won(r.spent)+' · '+won(r.spent/r.kg)+'/kg · '+(r.received?'실입고 수량':'서류 수량')+' 기준'));
         host.append(sum)
       }
       if(q.conflict)host.append(E('div','vtl-warn','원문과 직전 가격 대조 필요'));
@@ -2405,7 +2677,7 @@ const priceHistory = (quotes) => {
     function pgClose(){
       pgHover?.remove();pgHover=null;
       pgZoom?.close();pgZoom?.remove();pgZoom=null;
-      pgDialog?.close();pgDialog?.remove();pgDialog=null;
+      pgDialog?.pgDispose?.();pgDialog?.close();pgDialog?.remove();pgDialog=null;
     }
     function pgReset(){
       pgToken++;pgClose();pgWatch?.disconnect();pgWatch=null;
@@ -2473,7 +2745,261 @@ const priceHistory = (quotes) => {
         box.onpointerleave=box.onblur=box.ondragstart=hide;
       }
     }
+
+    function pg175Files(e){
+      const files=Array.from((e.dataTransfer||e.clipboardData)?.files||[]);
+      if(files.length){e.preventDefault();e.stopPropagation()}
+      return files;
+    }
+    function pg175Over(e){
+      if(Array.from(e.dataTransfer?.types||[]).includes('Files')){
+        e.preventDefault();e.stopPropagation();e.dataTransfer.dropEffect='copy';
+      }
+    }
+    function pg175Cell(cell,v,byKey){
+      if(!v.photos?.product||v.photos.compat)return;
+      const open=e=>{
+        const files=pg175Files(e);
+        if(e.isTrusted&&files.length&&cell.isConnected&&!stop&&context.active()&&!pgDialog&&!pgZoom)
+          pg175Open(v,byKey,files);
+      };
+      cell.tabIndex=0;
+      cell.title='이 품목에 사진 파일을 놓거나 클릭 후 Ctrl+V로 붙여넣으세요.';
+      cell.ondragover=pg175Over;cell.ondrop=open;cell.onpaste=open;
+      cell.onpointerdown=e=>{if(e.target===cell)cell.focus({preventScroll:true})};
+    }
+    function pg175Keep(data){
+      if(!pgDialog?.pgItem)return;
+      const info=pgDialog.pgItem;
+      const q=data.quotes.find(v=>v.key===info.key&&v.photos?.ref===info.ref&&v.photos.product===info.product);
+      if(!q){pgReset();return}
+      pgDialog.viewRev=rev;
+      if(q.photos.version!==info.version)pgDialog.pgConflict(q);
+    }
+    function pg175Open(v,byKey,initial=[]){
+      if(stop||!context.active()||!v.photos?.product)return;
+      pgClose();
+      const link=v.photos,modal=pgDialog=E('dialog','pg-modal pg175-modal');
+      const live=()=>pgDialog===modal&&!stop&&context.active();
+      const bar=E('div','pg-flex'),note=E('div','pg-note'),alert=E('div','pg175-alert');
+      const picked=E('div','pg-grid'),shelf=E('div','pg-grid'),proof=E('div','pg-grid');
+      const source=E('details','pg-storage'),storage=E('details','pg-storage');
+      const bottom=E('div','pg-flex pg-bottom'),tray=E('div','pg175-tray');
+      const chooser=E('input');chooser.hidden=true;chooser.type='file';chooser.accept='image/jpeg,image/png';chooser.multiple=true;
+      const choice=new Map(),catalog=new Map(),picks=[],urls=new Set();
+      const queue=[...initial];
+      let busy=false,ready=false,dirty=false,loading=false,pos=0,seq=0,drag='',stale=false,failed=false;
+      const editable=()=>live()&&ready&&!busy&&!stale;
+      const status=t=>{note.textContent=t};
+      const report=t=>{alert.textContent=t;alert.hidden=!t};
+      const close=()=>{
+        if(busy)return;
+        if(dirty&&!window.confirm('저장하지 않은 사진 변경을 취소할까요?'))return;
+        pgClose();
+      };
+      modal.pgDispose=()=>{for(const url of urls)URL.revokeObjectURL(url);urls.clear();queue.length=0};
+      modal.viewRev=rev;
+      modal.pgItem={key:v.key,ref:link.ref,product:link.product,version:link.version};
+      modal.setAttribute('aria-label','품목 대표 사진과 견적 증빙 관리');
+      modal.oncancel=e=>{e.preventDefault();close()};
+      note.setAttribute('role','status');alert.setAttribute('role','alert');alert.hidden=true;
+      const exit=action('닫기',close);
+      bar.append(E('strong','',v.title+' · FOB '+v.place),exit);
+      const subtitle=E('div','pg-note',roomName(byKey.get(v.key))+' · '+v.day+' '+v.time+(link.mode==='prior'?' · '+link.coverDay+'의 이전 대표 사진':''));
+      const help=E('div','pg-note','첫 사진이 대표입니다. 순서를 끌어 바꾸거나 이동 버튼을 사용하세요. 저장하면 이 방의 같은 품목·항구에 유지됩니다.');
+      const add=action('사진 추가',e=>{if(e.isTrusted&&editable())chooser.click()},'pg-primary');
+      const save=action('사진 저장',e=>commit(e,'save'),'pg-primary');
+      const off=action('연결 해제',e=>commit(e,'unlink'));
+      const auto=action('자동 연결 복원',e=>commit(e,'auto'));
+      const restore=action('이전 선택 복원',e=>commit(e,'restore'));
+      restore.hidden=!link.restorable;
+      const more=action('더 보기',()=>page());
+      const reloadLink=action('변경 내용 다시 보기',()=>{
+        if(busy||!live())return;
+        if(dirty&&!window.confirm('현재 선택을 취소하고 최신 연결을 불러올까요?'))return;
+        pgClose();rev='';load(false);
+      });
+      reloadLink.hidden=true;
+      modal.pgConflict=()=>{
+        stale=true;reloadLink.hidden=false;
+        report('이 품목의 사진이 변경됐습니다. 덮어쓰지 않고 현재 선택을 유지합니다. 최신 연결을 다시 확인해 주세요.');
+        controls();
+      };
+      function controls(){
+        add.disabled=!editable();exit.disabled=busy;
+        save.disabled=!editable()||!choice.size||choice.size>100;
+        save.textContent=busy?'저장 중…':choice.size?choice.size+'장 저장':'사진 저장';
+        off.disabled=!editable()||link.mode==='off';
+        auto.disabled=!editable()||!['manual','off'].includes(link.mode);
+        restore.disabled=!editable()||!link.restorable;
+        more.disabled=loading||busy||stale;
+        for(const {id,btn} of picks){
+          btn.disabled=!editable();
+          const chosen=choice.has(id);
+          btn.textContent=chosen?'선택 해제':'선택';btn.setAttribute('aria-pressed',String(chosen));
+        }
+      }
+      function showPhoto(pic){
+        if(!live()||pgZoom)return;
+        pgHover?.remove();pgHover=null;
+        const z=pgZoom=E('dialog','pg-modal pg-zoom'),box=E('div','pg-big','원본을 불러오는 중…');
+        const end=()=>{z.close();z.remove();pgZoom=null};
+        z.oncancel=e=>{e.preventDefault();end()};z.setAttribute('aria-label','사진 확대');
+        z.append(action('확대 닫기',end),box);dialog.append(z);z.showModal();
+        if(pic.url){const img=E('img','pg-img');img.alt='추가할 사진';img.src=pic.url;box.replaceChildren(img)}
+        else pgImage(v,pic.id,box,true);
+      }
+      function move(pic,index){
+        if(!editable()||(!choice.has(pic.id)&&choice.size>=100))return;
+        const arr=[...choice.values()].filter(p=>p.id!==pic.id);
+        arr.splice(Math.max(0,Math.min(index,arr.length)),0,pic);
+        choice.clear();for(const p of arr)choice.set(p.id,p);
+        dirty=true;redraw();
+      }
+      function tile(pic,index=-1){
+        const card=E('div','pg-card'),view=action('…',()=>showPhoto(pic),'pg-view');
+        const when=pic.file?'추가 예정':pic.local?'직접 추가':[pic.day,pic.time].filter(Boolean).join(' ');
+        const info=[index===0?'대표':index>0?(index+1)+'번':'',when,pic.duplicate?'중복':''].filter(Boolean).join(' · ');
+        view.setAttribute('aria-label',info+' 사진 확대');
+        if(pic.url){const img=E('img','pg-img');img.src=pic.url;img.alt='추가할 사진';img.draggable=false;view.replaceChildren(img)}
+        else pgImage(v,pic.id,view);
+        card.append(view,E('small','',info));card.draggable=true;
+        card.ondragstart=e=>{if(!editable()){e.preventDefault();return}drag=pic.id;e.dataTransfer.effectAllowed='copyMove';e.dataTransfer.setData('text/plain','사진')};
+        card.ondragend=()=>{drag=''};
+        if(index>=0){
+          if(index===0)card.className+=' pg175-lead';
+          const lead=action(index===0?'대표':'대표로',()=>move(pic,0));
+          const prev=action('앞',()=>move(pic,index-1)),next=action('뒤',()=>move(pic,index+1));
+          lead.disabled=prev.disabled=index===0;next.disabled=index===choice.size-1;
+          prev.setAttribute('aria-label',(index+1)+'번 사진 앞으로');next.setAttribute('aria-label',(index+1)+'번 사진 뒤로');
+          const remove=action('빼기',()=>{if(editable()){choice.delete(pic.id);if(pic.url){URL.revokeObjectURL(pic.url);urls.delete(pic.url)}dirty=true;redraw()}});
+          card.append(lead,prev,next,remove);
+          card.ondragover=e=>{if(drag&&editable())e.preventDefault()};
+          card.ondrop=e=>{
+            if(!drag||!editable())return;
+            e.preventDefault();e.stopPropagation();
+            const p=choice.get(drag)||catalog.get(drag);drag='';
+            if(p)move(p,index);
+          };
+        }else{
+          catalog.set(pic.id,pic);
+          if(pic.caption&&!pic.local)card.append(E('small','',pic.caption));
+          const btn=action('선택',()=>{
+            if(!editable())return;
+            if(choice.has(pic.id))choice.delete(pic.id);
+            else if(choice.size<100)choice.set(pic.id,pic);
+            else return report('한 품목에 100장까지 선택할 수 있습니다.');
+            dirty=true;redraw();
+          });
+          picks.push({id:pic.id,btn});card.append(btn);
+        }
+        return card;
+      }
+      function redraw(){
+        pgHover?.remove();pgHover=null;
+        if(pgWatch)for(const box of picked.querySelectorAll('.pg-view'))pgWatch.unobserve(box);
+        picked.replaceChildren(...[...choice.values()].map((p,i)=>tile(p,i)));
+        if(!choice.size)picked.append(E('div','pg-note','사진을 추가하거나 보관함에서 선택하세요.'));
+        controls();
+      }
+      function insert(files){
+        if(!live()||busy||stale||!files.length)return;
+        if(!ready){queue.push(...files);return}
+        let bytes=[...choice.values()].reduce((n,p)=>n+(p.file?.size||0),0),rejected=0;
+        for(const f of files){
+          if(!['image/jpeg','image/png'].includes(f.type)||!f.size||f.size>5*1024*1024||
+             bytes+f.size>48*1024*1024||choice.size>=100){rejected++;continue}
+          const url=URL.createObjectURL(f),id='draft-'+(++seq);urls.add(url);
+          choice.set(id,{id,url,file:f});bytes+=f.size;dirty=true;
+        }
+        redraw();report(rejected?rejected+'장은 형식·크기·수량 제한으로 제외했습니다.':'');
+        status('아직 저장하지 않았습니다. 첫 사진과 순서를 확인하고 저장해 주세요.');
+      }
+      chooser.onchange=e=>{const files=Array.from(chooser.files||[]);chooser.value='';if(e.isTrusted)insert(files)};
+      modal.ondragover=pg175Over;
+      modal.ondrop=modal.onpaste=e=>{const files=pg175Files(e);if(e.isTrusted&&!pgZoom)insert(files)};
+      picked.ondragover=e=>{if(drag&&editable())e.preventDefault()};
+      picked.ondrop=e=>{
+        if(!drag||!editable())return;
+        e.preventDefault();e.stopPropagation();const pic=choice.get(drag)||catalog.get(drag);drag='';
+        if(pic)move(pic,choice.size);
+      };
+      tray.tabIndex=0;tray.append(add,chooser,E('span','','여기에 사진을 놓거나 Ctrl+V로 붙여넣으세요. 여러 장 선택 가능'),
+        E('small','','JPG·PNG 한 장당 5MB, 한 번에 48MB까지 · 이 PC에 저장'));
+      const dataOf=file=>new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onerror=reader.onabort=()=>reject(Error());
+        reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.readAsDataURL(file);
+      });
+      async function commit(e,op){
+        if(!e.isTrusted||!editable())return;
+        const prompt={unlink:'이 품목의 사진 연결을 해제할까요? 원본과 증빙 사진은 그대로 남습니다.',
+          auto:'직접 선택한 순서 대신 견적마다 받은 사진을 표시할까요?',restore:'이 품목의 이전 선택과 순서를 복원할까요?'};
+        if(op!=='save'&&!window.confirm(prompt[op]+(dirty?' 저장 전 변경은 취소됩니다.':'')))return;
+        const fields={confirmed:true};
+        busy=true;controls();report('');status('연결을 저장하고 있습니다.');
+        let reason='저장 결과를 확인하지 못했습니다. 다시 확인해 주세요.';
+        try{
+          if(op==='save'){
+            const ids=[];
+            for(const p of choice.values()){
+              if(!p.file){ids.push(p.id);continue}
+              status('사진 확인 중 '+(ids.length+1)+' / '+choice.size);
+              const data=await dataOf(p.file);
+              if(!live()||stale)return;
+              const r=await pgCall(v,'stage',{confirmed:true,mime:p.file.type,data});
+              if(!live())return;
+              if(r.stale)return modal.pgConflict();
+              if(r.invalid){reason='읽을 수 없는 사진이 있습니다. JPG·PNG 형식과 2,500만 화소 이하인지 확인하세요.';throw Error()}
+              if(r.limit){reason='사진 용량이 큽니다. 장수를 줄이거나 잠시 후 다시 저장하세요.';throw Error()}
+              if(!/^pc:[a-f0-9]{64}$/.test(r.id))throw Error();
+              ids.push(r.id);
+            }
+            if(!ids.length||ids.length!==new Set(ids).size){reason='같은 사진이 두 번 선택됐습니다. 중복을 빼고 저장하세요.';throw Error()}
+            fields.ids=ids;
+          }
+          if(!live()||stale)return;
+          const j=await pgCall(v,op,fields);
+          if(!live())return;
+          if(j.stale)return modal.pgConflict();
+          if(j.limit){reason='이 품목에 직접 보관할 수 있는 사진 수를 초과했습니다.';throw Error()}
+          if(!j.saved)throw Error();
+          pgClose();rev='';load(true);
+        }catch{if(live()&&!stale){report(reason);status('선택한 사진은 창에 남아 있습니다.')}}
+        finally{if(live()){busy=false;controls()}}
+      }
+      async function page(){
+        if(!live()||loading||busy||stale)return;
+        loading=true;controls();
+        try{
+          const j=await pgCall(v,'list',{offset:pos});
+          if(!live()||stale)return;
+          if(j.stale)return modal.pgConflict();
+          if(!ready){
+            for(const p of j.selected)choice.set(p.id,p);
+            for(const pic of j.evidence||[])proof.append(tile(pic));
+            ready=true;
+            status((link.legacy?'이전 견적에만 저장된 선택입니다. ':link.mode==='off'?'직접 연결을 해제한 품목입니다. ':'')+
+                   (link.missing?'확인할 수 없는 연결 사진 '+link.missing+'장. ':'')+'견적 원본은 변경되지 않습니다.');
+            redraw();
+            if(queue.length)insert(queue.splice(0));
+          }
+          for(const p of j.items)shelf.append(tile(p));
+          pos+=j.items.length;more.hidden=pos>=j.total;
+          if(failed)report('');failed=false;
+        }catch{if(live()){failed=true;storage.open=true;more.hidden=false;report('보관함을 불러오지 못했습니다. 더 보기를 눌러 다시 확인하세요.')}}
+        finally{loading=false;controls()}
+      }
+      source.append(E('summary','','이 견적에서 받은 사진 · '+link.evidence.length+'장'),proof);
+      if(!link.evidence.length)proof.append(E('div','pg-note',link.evidenceMode==='none'?'원문에 사진 없음으로 표시됐습니다.':link.evidenceMode==='hold'?'자동 연결을 보류했습니다.':'이 견적과 함께 보관된 사진이 없습니다.'));
+      storage.append(E('summary','','직접 추가한 사진과 이 방의 수신 사진 · '+link.total+'장'),shelf,more);
+      bottom.append(save,off,auto,restore,reloadLink);
+      modal.append(bar,subtitle,help,tray,note,alert,picked,source,storage,bottom);
+      dialog.append(modal);modal.showModal();status('보관된 사진을 확인하고 있습니다.');controls();page();
+    }
+
     function pgShow(v,byKey){
+      if(v.photos?.product)return pg175Open(v,byKey);
       pgClose();
       const link=v.photos,modal=pgDialog=E('dialog','pg-modal'),live=()=>pgDialog===modal&&!stop&&context.active();
       const note=E('div','pg-note'),picked=E('div','pg-grid'),shelf=E('div','pg-grid'),storage=E('details','pg-storage');
@@ -2732,7 +3258,7 @@ const priceHistory = (quotes) => {
     }
     function pg174Strip(block,v,byKey){
       const link=v.photos,first=link.ids[0],show=()=>pgShow(v,byKey);
-      const captions={auto:'자동',manual:'직접',off:'연결 해제됨',hold:'연결 보류',none:'원문 사진 없음',empty:'보관 사진 없음'};
+      const captions={auto:'자동',prior:(link.coverDay||'이전')+' 대표',manual:'직접',off:'연결 해제됨',hold:'연결 보류',none:'원문 사진 없음',empty:'보관 사진 없음'};
       if(first){
         const strip=E('div','pg-strip');
         link.ids.slice(0,3).forEach((mid,i)=>{
@@ -2744,13 +3270,195 @@ const priceHistory = (quotes) => {
       }
       const status=E('div','pg-meta'),tag=[captions[link.mode],first?link.ids.length+'장':'',link.duplicate?'중복':'',link.missing?'누락 '+link.missing+'장':''].filter(Boolean).join(' · ');
       status.append(E('span','',tag));
-      if(!link.compat)status.append(action(first?'보기·변경':link.total?'사진 선택':'보관함',show));
+      if(link.product&&['manual','off','prior'].includes(link.mode))
+        status.append(E('span','',link.evidence?.length?'이번 견적 '+link.evidence.length+'장':link.evidenceMode==='hold'?'이번 견적 연결 보류':'이번 견적 사진 없음'));
+      if(!link.compat)status.append(action(first?'보기·변경':link.product?'사진 추가':link.total?'사진 선택':'보관함',show));
       block.append(status);
     }
     function pgAttach(p,v,byKey){
       if(!pgHasLinks(v)){pg174Legacy(p,v,byKey);return}
       if(!v.photos||!Array.isArray(v.photos.ids)){p.append(E('div','vtl-note','사진 연결 정보 확인 필요'));return}
-      const block=E('div','pg-row');pg174Strip(block,v,byKey);p.append(block);
+      const block=E('div','pg-row');pg174Strip(block,v,byKey);p.append(block);pg175Cell(p,v,byKey);
+    }
+
+
+    let form175=null;
+    const enabled175=()=>!stop&&context.active();
+    function dismiss175(){
+      const d=form175;form175=null;if(!d)return;
+      d.close();d.remove();
+    }
+    function preserve175(data){
+      if(!form175)return;
+      const d=form175,live=data.quotes.find(z=>z.activeItem&&z.itemKey===d.itemKey);
+      if(!live){dismiss175();return}
+      if(live.edition!==d.etag){
+        d.blocked=true;d.querySelectorAll('button[data-write]').forEach(x=>x.disabled=true);
+        d.message.textContent='새 정보가 도착했습니다. 입력한 내용을 복사한 뒤 최신 견적에서 확인하세요.';
+      }
+    }
+    async function ledgerOp175(q,op,fields={}){
+      if(!enabled175()||!q.activeItem)throw Error('no room');
+      const [channel,id]=q.key.split(':');
+      const res=await context.request('ledger',{channel,id,sku:q.sku,edition:q.edition,confirmed:true,op,...fields},new AbortController(),24000);
+      if(!res?.ok||!enabled175())throw Error('no result');
+      if(['toggle','edit','ignore'].includes(op)){
+        const y=pane.scrollTop;
+        dismiss175();rev='';await load(true);pane.scrollTop=y;
+      }
+      return res;
+    }
+    function dialog175(q,heading){
+      dismiss175();const d=form175=E('dialog','l175-dialog'),bar=E('div','l175-bar');
+      d.itemKey=q.itemKey;d.etag=q.edition;d.message=E('p','l175-msg');
+      d.message.setAttribute('role','status');
+      d.setAttribute('aria-label',heading);
+      bar.append(E('strong','',heading+' · '+q.title),action('닫기',dismiss175));
+      d.append(bar,d.message);dialog.append(d);d.oncancel=e=>{e.preventDefault();dismiss175()};d.showModal();return d;
+    }
+    function submit175(d,title,cb){
+      const b=action(title,async ev=>{
+        if(!ev.isTrusted||d!==form175||!enabled175())return;
+        b.disabled=true;d.message.textContent='확인 중…';
+        try { await cb(); }
+        catch(e){d.message.textContent=e?.user||'저장되지 않았습니다. 입력 범위와 최신 견적을 확인해 주세요.'}
+        finally{if(d===form175&&d.isConnected&&!d.blocked)b.disabled=false}
+      },'l175-primary');
+      b.dataset.write='yes';return b;
+    }
+    function field175(grid,title,value,kind='text',hint=''){
+      const l=E('label'),el=E(kind==='area'?'textarea':'input');
+      l.append(E('span','',title),el);
+      if(kind==='area'){el.rows=3;l.className='l175-all'}else el.type=kind;
+      if(kind==='checkbox')el.checked=!!value;else el.value=value??'';
+      if(kind==='number'){el.min='0';el.step='any'}
+      el.placeholder=hint;grid.append(l);return el;
+    }
+    function tags175(p,v){
+      if(v.assumed)p.append(E('span','l175-est','24톤 기준 · 실중량 미확인'));
+      if(v.locked)p.append(E('span','l175-est','직접 지정 · 수신 '+n(v.received)+'엔'+(v.changedSinceLock?' · 새 견적 확인':'')));
+      if(v.manualKg)p.append(E('small','vtl-note',(v.fixedKg?'중량 직접 지정 ':'대화 확인 ')+n(v.manualKg)+'kg'));
+      if(v.memo)p.append(E('div','l175-memo','★ '+v.memo));
+      if(v.checks?.length)p.append(E('b','l175-plan','확인할 대화 '+v.checks.length+'건'));
+      if(v.facts?.kgSource||v.facts?.countSource||v.autoNotes?.length||v.checks?.length){
+        const block=E('details','l175-remark');block.append(E('summary','','조건 · 답변 원문'));
+        const seen=new Set();
+        for(const note of [...(v.checks||[]),v.facts?.kgSource,v.facts?.countSource,...(v.autoNotes||[])]){
+          if(!note||seen.has(note.i))continue;seen.add(note.i);
+          const row=E('div');row.append(E('b','',note.day+' '+(note.why||'거래 조건')),E('div','',note.text||''));
+          if(note.raw!==note.text)row.append(E('small','',note.raw));
+          if(note.hash&&v.activeItem)row.append(action('확인 완료',async e=>{if(e.isTrusted)try{await ledgerOp175(v,'ignore',{hash:note.hash})}catch{e.target.textContent='다시 확인'}}));
+          block.append(row)
+        }
+        p.append(block);
+      }
+    }
+    function edit175(q){
+      if(!enabled175()||!q.activeItem)return;
+      const d=dialog175(q,'품목 · 중요 메모'),grid=E('div','l175-form');
+      d.append(E('p','vtl-note','입력한 값은 이 품목에 유지됩니다. 새 견적을 자동 적용하려면 단가 고정을 해제하세요. 공개 가격은 별도 승인합니다.'),grid);
+      const title=field175(grid,'내 단가표 상품명',q.manualTitle,'text',q.title);
+      const lock=field175(grid,'직접 지정 단가 고정',q.locked,'checkbox');
+      const now=field175(grid,'현재 단가 · 엔/kg',q.current,'number');
+      const plan=field175(grid,'예정 단가 · 엔/kg',q.future,'number','미정이면 비우기');
+      now.oninput=plan.oninput=()=>{lock.checked=true};
+      const kg=field175(grid,'컨테이너 실중량 · kg',q.fixedKg,'number',q.facts?.kg||'공란이면 등록값 사용');
+      const count=field175(grid,'베일 수량',q.fixedCount,'number',q.facts?.count||'등록 수량 사용');
+      const sale=field175(grid,'판매가 직접 지정 · 원',q.manualSale,'number','공란이면 환율 자동 계산');
+      const info=E('span','l175-all vtl-note');grid.append(info);
+      const by=new Map(cache.rooms.map(x=>[x.key,x])),actual=forecastCost(q,by);
+      const projected=()=>{
+        const c=actual.now,p=Number(sale.value)||c?.container;
+        if(!c||!actual.official||!p||!Number.isFinite(c.inVat)){info.textContent='중량과 단가를 저장하면 원가를 다시 계산합니다.';return}
+        const net=p/1.1-(c.total-c.inVat);
+        info.textContent='저장된 원가 기준 · 예상이익 '+won(net)+' · 공급가 대비 '+n(Math.round(net/(p/1.1)*1000)/10)+'%';
+      };sale.oninput=projected;projected();
+      const memo=field175(grid,'★ 중요 메모 · 내부 전용',q.memo,'area','거래 조건을 기록하세요');
+      const pinned=field175(grid,'맨 위에 중요 메모 고정',q.pinnedMemo,'checkbox');
+      const custom=field175(grid,'확인할 일 · 한 줄에 한 건',(q.custom||[]).map(x=>x.text).join('\n'),'area','문의할 사항을 추가하거나 지우세요');
+      const msg=E('p','vtl-note','중량과 수량은 실제 값만 입력하세요. 거래처 원문과 수입 장부는 그대로 보관합니다.');
+      const number=x=>x.value.trim()?Number(x.value):null;
+      d.append(msg,submit175(d,'변경 저장',async()=>{
+        if((sale.value!==""&&Number(sale.value)<=1000000))throw {user:"직접 지정 판매가는 100만 원을 초과해야 합니다."};
+        if((lock.checked&&!(+now.value>0))||[now,plan,kg,count,sale].some(x=>x.validity.badInput||x.value!==''&&Number(x.value)<=0))throw {user:'0보다 큰 수를 입력하세요.'};
+        await ledgerOp175(q,'edit',{title:title.value,locked:lock.checked,current:number(now),future:number(plan),kg:number(kg),count:number(count),sale:number(sale),memo:memo.value,pin:pinned.checked,custom:custom.value})
+      }));
+    }
+    function status175(el,q,by){
+      const x=forecastCost(q,by),m=x.item,c=x.now;
+      if(!x.official||!m||!c)return;
+      const a=E('div','l175-status'),u=E('a','', '도매몰 상품 보기 ↗');
+      u.href='https://wholesale.vintagetalk.co.kr/ko/#it-'+encodeURIComponent(q.sku);u.target='_blank';u.rel='noopener noreferrer';
+      const change=(m.approvedSale??null)!==(q.manualSale??null)||m.approvedCount!==m.bales||m.approvedIndicative!==m.indicative||m.approvedYen!==q.current||m.approvedKg!==m.kg||
+        (q.planPct==null?m.approvedPlan!=null:Math.abs(q.planPct-(m.approvedPlan??-1000))>0.01);
+      a.append(E('strong',change?'l175-plan':'',change?'승인 대기 · 게시 전':'확정 기준 연결'),u);
+      if(c.publicProfit!=null&&m.public?.container){
+        const pc=Math.round(c.publicProfit*1100/m.public.container)/10;
+        a.append(E('span',c.publicProfit<2000000?'vtl-warn':'','게시가 기준 이익률 '+n(pc)+'%'+(c.publicProfit<2000000?' · 목표 미달':'')));
+      }
+      if(q.manualSale)a.append(E('span','l175-est','판매가 직접 지정'));
+      el.append(a);
+    }
+
+    function approval175(q,by){
+      const d=dialog175(q,'도매몰 반영'),x=forecastCost(q,by),m=x.item,c=x.now;
+      const sub=E('div','l175-status'),state=E('p','l175-msg','도매몰 연결 확인 중…');
+      d.append(sub,state);
+      if(x.official&&c&&m){
+        sub.append(E('b','','게시 중 '+(m.public?won(m.public.container):'확인 필요')),E('strong','','계산 판매가 '+won(c.container)),E('span','',n(m.kg)+'kg'+(m.indicative?' 기준 · 실제 중량 변동 가능':'')),E('span','',n(q.current)+'엔/kg'));
+        if(q.future!=null) d.append(E('p','l175-plan','예정 '+n(q.future)+'엔 · '+signed(q.planPct,2)+'% 안내만 공개합니다. 현재 판매가에는 적용하지 않습니다.'));
+      }
+      d.append(E('p','vtl-note','이 품목의 판매가 계산 기준만 반영합니다. 직접 지정한 판매가는 고정되며, 자동 계산 가격은 환율에 따라 달라집니다. 매입가와 중요 메모는 비공개입니다.'));
+      const ops=E('div','l175-status');d.append(ops);
+      let approving175=false;
+      const show=res=>{
+        state.textContent=(res.configured?'전용 연결 저장됨 · ':'PC 승인 보관 · ')+(res.sku&&res.sku!==q.sku?'최근 처리 '+res.sku+' · ':'')+(res.note||'')+(res.pending?' · 대기 '+res.pending+'건':'');
+        if(d.etag===q.edition&&safe&&!d.blocked)publish.disabled=approving175||res.state==='running';
+        publish.textContent=res.configured?'이 품목 승인 후 게시 요청':'이 품목 승인만 PC에 저장';
+      };
+      const check=async()=>{try{show(await ledgerOp175(q,'status'))}catch{state.textContent='승인 상태를 읽지 못했습니다.'}};
+      const publish=submit175(d,'승인 연결 확인 중',async()=>{
+        approving175=true;try{const r=await ledgerOp175(q,'approve',{publish:true});show(r);d.message.textContent=r.note;
+        if(r.state==='running')for(let i=0;i<10&&form175===d;i++){
+          await new Promise(resolve=>setTimeout(resolve,1700));
+          if(form175!==d||!enabled175())return;
+          const next=await ledgerOp175(q,'status');show(next);d.message.textContent=next.note;
+          if(next.state!=='running')break
+        }
+        }finally{approving175=false}
+      });
+      const safe=x.official&&c&&m&&!costs?.wholesale?.stale&&!q.conflict&&!q.changedSinceLock&&!q.checks?.length&&q.day&&!q.undated;
+      if(safe){publish.disabled=true;ops.append(publish)}
+      else ops.append(E('strong','vtl-warn','환율과 최신 견적의 확인 사항을 해결한 뒤 승인하세요.'));
+      ops.append(action('상태 확인',check));
+      if(location.hostname==='127.0.0.1'){
+        const box=E('details','l175-remark'),grid=E('div','l175-form');
+        box.append(E('summary','','게시 연결 설정 · 이 PC 전용'),E('p','vtl-note','vintagetalk/vintagetalk.github.io의 Actions 및 Secrets 쓰기용 세분화 토큰을 이 PC에 암호화해 저장합니다. 보관된 승인 건은 다시 승인해야 합니다.'),grid);
+        const pass=field175(grid,'전용 GitHub 토큰','','password');pass.autocomplete='new-password';
+        const cfg=async value=>{pass.value='';const r=await ledgerOp175(q,'configure',{value});d.message.textContent=r.note;show(r)};
+        grid.append(submit175(d,'연결 정보 저장',async()=>{if(!pass.value.trim())throw {user:'전용 토큰을 입력하세요.'};await cfg(pass.value.trim())}),submit175(d,'연결 해제',()=>cfg('')));
+        d.append(box);
+      }else d.append(E('small','vtl-note','게시 연결 설정은 이 PC의 메신저 바로가기에서 변경할 수 있습니다.'));
+      check();
+      const ids=q.photos?.ids||[];
+      if(ids.length){
+        const photo=E('div','l175-picks'),picks=[];
+        d.append(E('h4','','도매몰용 사진 준비'),E('p','vtl-note','사진에 얼굴, 연락처, 거래처 정보가 없는지 확인하고 선택하세요. 선택한 사진만 문서 폴더에 복사합니다. 홈페이지 게시는 별도입니다.'),photo);
+        for(const mid of ids){
+          const l=E('label'),pic=E('span'),chk=E('input');
+          chk.type='checkbox';chk.setAttribute('aria-label',q.title+' 사진 '+(picks.length+1));picks.push({mid,chk,pic});
+          l.append(pic,chk);photo.append(l);pgImage(q,mid,pic);
+        }
+        d.append(submit175(d,'선택한 사진만 복사',async()=>{
+          const selected=picks.filter(x=>x.chk.checked);
+          if(!selected.length||selected.some(x=>!x.pic.querySelector('img')?.complete))throw {user:'미리보기가 끝난 사진을 한 장 이상 선택하세요.'};
+          const res=await ledgerOp175(q,'photoexport',{photoVersion:q.photos.version,mediaIds:selected.map(x=>x.mid)});
+          d.message.textContent=res.count?res.count+'장 저장 · '+res.where:res.note;
+        }));
+      }
+    }
+    function ops175row(controls,q,by){
+      controls.append(action('품목·메모 수정',()=>edit175(q)),action('도매몰 반영',()=>approval175(q,by)));
     }
 
     function prices(data,byKey){
@@ -2758,7 +3466,9 @@ const priceHistory = (quotes) => {
         if(v.conflict||!v.day)return true;
         if(seen.has(v.group))return false;seen.add(v.group);return true;
       });
+      latest.sort((a,b)=>(a.seq||999)-(b.seq||999));
       const filtered=latest.filter(v=>bucket(v,trend)),qs=checkCosts&&costs?filtered.filter(q=>{const x=forecastCost(q,byKey);return x.check||!x.now}):filtered,bar=E('div','vtl-summary');
+      brief175(latest,byKey);
       costHead(byKey,filtered);body.append(trends(latest));
       bar.append(E('h3','',(day.value||search.value?'검색 견적 ':'최근 견적 ')+n(qs.length)+'건 · 엔/kg'),E('span','vtl-note','이력에서 이전 견적을 확인하세요.'));
       if(qs.length)bar.append(action('단가표 CSV 저장',e=>{if(e.isTrusted)csv(qs,byKey)}));
@@ -2801,21 +3511,26 @@ const priceHistory = (quotes) => {
         const row=E('tr'),d=E('td','',v.day||'날짜 미상'),p=E('td','',v.title),a=E('td'),tools=E('td');
         d.append(E('div','vtl-note',roomName(byKey.get(v.key))));
         p.append(E('div','vtl-note','FOB '+v.place));
+        if(v.seq){p.prepend(E('b','l175-code',String(v.seq).padStart(2,'0')))}
         pgAttach(p,v,byKey);
+        if(v.sku)tags175(p,v);
         a.append(E('strong','vt173-now',n(v.current)+'엔'));
+        if(v.future!=null)a.append(E('b','l175-plan',(v.future>v.current?'인상':'인하')+' 예정 '+n(v.future)+'엔 · '+signed(v.planPct,2)+'%'));
         const change=E('td','vtl-'+v.trend, v.delta==null?'—':trendName[v.trend]+' '+diff(v.delta,v.pct));
         change.append(E('div','vtl-note',sourceOf(v)));
         if(v.conflict)change.append(E('div','vtl-warn','비교 확인'));
-        const forecast=E('td','vtl-plan',v.future==null?'—':n(v.future)+'엔 예정');
+        const forecast=E('td','vtl-plan',v.future==null?'—':(v.future>v.current?'인상':v.future<v.current?'인하':'변경')+' 예정 '+n(v.future)+'엔');
         if(v.future!=null)forecast.append(E('div','vtl-plan',diff(v.planDelta,v.planPct)));
         const values=E('td','vt173-values'),controls=E('div','vt173-buttons'),idRow=idOf(v);
         values.append(costText(v,byKey));
+        if(v.sku)status175(values,v,byKey);
         const expandHistory=()=>{showHistory(v);tools.append(historyHost)};
         const expandCalc=()=>{q=v;chosen=costOpen=idOf(v);indicate();tools.append(calcPanel)};
         const expandSource=()=>{show(v);tools.append(source)};
         const pick=action('원가 근거',()=>{if(under(calcPanel)){costOpen='';calcPanel.remove()}else expandCalc()});
         function under(node){return node.parentNode===tools&&!node.hidden}
         controls.append(action('가격 이력',()=>{if(under(historyHost)&&!historyHost.firstChild?.hidden){detailId='';historyHost.remove()}else expandHistory()}),pick,action('견적 원문',()=>{if(under(source)){showSource='';source.remove()}else expandSource()}));
+        if(v.sku&&v.activeItem&&v.edition)ops175row(controls,v,byKey);
         tools.append(controls);
         row.oncontextmenu=e=>{
           if(e.target.closest('textarea,input,select,a,button')||window.getSelection()?.toString())return;
@@ -2833,6 +3548,8 @@ const priceHistory = (quotes) => {
     }
     function paint(data){
       window.vtPop?.close();
+      preserve175(data);
+      pg175Keep(data);
       if((!pgDialog||pgDialog.viewRev!==rev)&&(!pgZoom||pgZoom.viewRev!==rev))pgReset();
       const byKey=new Map(data.rooms.map(x=>[x.key,x]));
       if(scope.value&&!byKey.has(scope.value)){scope.value='';day.value='';reload();return}
@@ -2852,7 +3569,7 @@ const priceHistory = (quotes) => {
       if(stop||!context.active()||(poll&&(ctrl||delay)))return;
       const stamp=++serial;
       ctrl?.abort();const ac=ctrl=new AbortController();
-      if(!poll){pgReset();sync.textContent='자료 확인 중…';body.replaceChildren();pane.scrollTop=0}
+      if(!poll){release175();pgReset();sync.textContent='자료 확인 중…';body.replaceChildren();pane.scrollTop=0}
       try{
         const summary=mode==='prices'||mode==='overview';
         const args={mode:summary?'prices':mode,scope:scope.value,service:service.value,query:search.value.trim(),day:day.value,role:role.value,kind,offset,known:poll?rev:''};
@@ -2885,16 +3602,17 @@ const priceHistory = (quotes) => {
         }
         paint(data);
       }catch(e){
-        if(!stop&&stamp===serial){pgReset();rev='';sync.textContent='연결을 다시 확인하고 있습니다.';body.replaceChildren(E('p','vtl-empty','연결되면 단가표를 자동으로 불러옵니다.'));window.vtPhotos?.prune?.()}
+        if(!stop&&stamp===serial){release175();pgReset();rev='';sync.textContent='연결을 다시 확인하고 있습니다.';body.replaceChildren(E('p','vtl-empty','연결되면 단가표를 자동으로 불러옵니다.'));window.vtPhotos?.prune?.()}
       }finally{if(stamp===serial)ctrl=null}
     }
     if(wanted&&mode!=='people'){
       options(scope,[[wanted,'현재 대화방']]);scope.value=wanted;init=false;
     }
-    load(false);timer=setInterval(()=>load(true),3500);
+    load(false);timer=setInterval(()=>load(true),2400);
     costTimer=setInterval(()=>{if(['prices','overview'].includes(mode)&&Date.now()-costStamp>600000)getCost()},60000);
   }
   window.vtLibrary={open,close};
+  window.vtLibrary.today=()=>jump175?.();
 })();
 /* Both messenger windows provide the existing authenticated request function. */
 (() => {
@@ -3845,7 +4563,51 @@ const priceHistory = (quotes) => {
         });
       }
       let launchRight=false;
-      const deskContext=()=>({channel,id:allowed()?id:'',request,active});
+      const today175=byId('waToday175');
+      function syncToday175(){
+        today175.hidden=!allowed()||!/(쿄산|교산|kyosan|キョウサン)/i.test((current()?.name||'').normalize('NFKC').replace(/\s/g,''));
+      }
+      today175.onclick=e=>{
+        if(!e.isTrusted||!allowed()||today175.hidden)return;
+        window.vtDesk?.launch(deskContext());
+        window.vtLibrary?.today();
+      };
+      function deskContext(){
+        const roomId=allowed()?id:'',app=channel,target=current()?.name,stamp=generation;
+        const live=()=>!!roomId&&allowed()&&id===roomId&&app===channel&&stamp===generation&&current()?.name===target;
+        return {channel,id:roomId,request,active,briefOps175:{
+          live,
+          count(total){
+            if(!live())return;
+            if(total!=null)today175.hidden=false;
+            today175.textContent=total==null?'오늘 확인':'오늘 확인 · '+total+'건';
+          },
+          move(ko,ja){
+            if(!live())return '선택한 대화방을 다시 확인하세요.';
+            if(sending||writing||pendingTransfer||checkSend.open||prepareCheck.open||!vtvHost.hidden)
+              return '진행 중인 답장이나 음성 작업을 먼저 마쳐 주세요.';
+            if(input.value||!output.hidden)return '작성 중인 답장을 유지했습니다. 일본어를 복사하거나 기존 답장을 먼저 정리하세요.';
+            if(!ko||ko.length>2000||ja.length>2000)return '답장 문장은 각각 2,000자까지 넣을 수 있습니다.';
+            if(ja&&app!=='wa')return 'LINE은 한국어를 AI 답장으로 넘겨 번역 후 확인하세요.';
+            clearDraft(false);input.value=ko;draft.hidden=false;draft.open=true;
+            if(ja){
+              const note='직접 작성한 확인 질문입니다. 두 언어의 내용과 받는 방을 대조하세요.';
+              byId('waKorean').textContent=ko;byId('waJapanese').textContent=ja;byId('waWarning').textContent=note;
+              output.hidden=byId('waKoGroup').hidden=byId('waJaGroup').hidden=false;
+              transferText={id:roomId,channel:app,name:target,t:ticket,ja,ko,note,input:ko,tone:tone.value};
+            }
+            draftState.textContent=ja?'WhatsApp 전송 준비에서 받는 방과 문장을 확인하세요.':'수정하거나 ‘교정하고 일본어로 번역’을 누르세요.';
+            buttons();
+            requestAnimationFrame(()=>{
+              if(!live()||input.value!==ko)return;
+              if(byId('pMessenger').dataset.vtOnly==='true')window.vtDesk?.hide();
+              if(ja)draft.scrollTop=draft.scrollHeight;
+              else{input.focus();input.scrollIntoView({block:'nearest'})}
+            });
+            return '';
+          }
+        }};
+      }
       byId('waLibrary').onclick=()=>{
         if(!active()||!pass('owner'))return;
         window.vtDesk?.toggle(deskContext());
@@ -3907,6 +4669,7 @@ const priceHistory = (quotes) => {
         unseen.clear();unseenButton.hidden=true;unseenButton.textContent='';drawLog(true);
       };
       function clearChat(){
+        today175.hidden=true;today175.textContent='오늘 확인';
         window.vtDesk?.cancel();
         clearReading();
         clearReport();
@@ -4083,7 +4846,7 @@ const priceHistory = (quotes) => {
         if(listChanged)drawList();
         updateRows(current()?.enabled ? j.rows : [],same);
         dayFilter.disabled=both.disabled=search.disabled=original.disabled=byId('waKoreanMode').disabled=draft.hidden=!allowed();
-        reportArea.hidden=!allowed();
+        reportArea.hidden=!allowed();syncToday175();
         if(resume && allowed() && id===resume.id && channel===resume.channel){
           input.value=resume.text;tone.value=resume.tone||'standard';draft.open=resume.open;
           if(resume.provider===providerName){turns=resume.turns;corrected=resume.corrected;drawHistory();}
