@@ -1329,7 +1329,6 @@
     <button role="tab" id="tTaxManagement" aria-controls="pTaxManagement" aria-selected="false">세무관리</button>
     <button role="tab" id="tPayroll" aria-controls="pPayroll" aria-selected="false">직원 급여</button>
     <button role="tab" id="tTax" aria-controls="pTax" aria-selected="false">세금계산서</button>
-    <button role="tab" id="tCleanup" aria-controls="pCleanup" aria-selected="false">FTP삭제</button>
     <button role="tab" id="tSms" aria-controls="pSms" aria-selected="false">문자보내기</button><!-- 11/25 사장님: 세금계산서 오른쪽 · 사장 비밀번호로만 -->
     <button role="tab" id="tDesign" aria-controls="pDesign" aria-selected="false">디자인 편집기</button>
     <button role="tab" id="tAds" aria-controls="pAds" aria-selected="false">광고관리</button>
@@ -1341,7 +1340,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 176</span>
+    <span id="shellVer" title="작업실 화면 버전">판 177</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -1355,7 +1354,7 @@
   <div class="panes">
     <iframe id="pSchedule" role="tabpanel" aria-labelledby="tSchedule" title="스케줄" hidden allow="clipboard-write"></iframe>
     <iframe id="pBright" role="tabpanel" aria-labelledby="tBright" title="사진 밝기 조절" hidden allow="clipboard-read; clipboard-write"></iframe>
-    <iframe id="pCleanup" role="tabpanel" aria-labelledby="tCleanup" title="FTP삭제" hidden></iframe>
+    <iframe id="pCleanup" role="tabpanel" aria-label="FTP삭제" title="FTP삭제" hidden></iframe>
     <iframe id="pAuto" role="tabpanel" aria-labelledby="tAuto" title="쇼핑몰 자동화" hidden allow="clipboard-write"></iframe>
     <iframe id="pPick" role="tabpanel" aria-labelledby="tAuto" title="찾는 목록" hidden></iframe><!-- 11/24 사장님: 위 '배송관리' 탭은 뺌, 쇼핑몰 자동화의 [찾는 목록] 단추로만 이 화면으로 바뀜 -->
     <iframe id="pLeave" role="tabpanel" aria-labelledby="tLeave" title="연차 관리" hidden></iframe><!-- 11/25 사장님: 쇼핑몰 자동화 오른쪽 · 사장 또는 직원 비밀번호 -->
@@ -5194,7 +5193,6 @@ const priceHistory = (quotes) => {
     }
     document.getElementById('tBright').onclick = function () { show('bright'); };
     document.getElementById('tSchedule').onclick = function () { show('schedule'); };   // 12/11 판 153 스케줄(비밀번호 없음)
-    document.getElementById('tCleanup').onclick = function () { show('cleanup'); };
     document.getElementById('tAuto').onclick = function () { show('auto'); };
     // 11/24: 쇼핑몰 자동화 화면의 [찾는 목록] 단추가 보내는 신호 → 이 창 안에서 찾는 목록 화면으로 바꿈(매번 새로 읽음)
     window.addEventListener('message', function (e) {
