@@ -218,6 +218,10 @@
   #pMessenger .wa-contact button[aria-current] { font-weight:700; color:var(--accent); }
   #pMessenger .wa-contact label { display:flex; align-items:center; gap:5px; font-size:12px; cursor:pointer; padding:12px 8px; }
   #pMessenger .wa-load { background:var(--accent); color:#fff; border-color:var(--accent); font-size:16px; font-weight:700; padding:12px 30px; border-radius:10px; }
+  #pMessenger .wa-rank { display:inline-block; min-width:20px; box-sizing:border-box; padding:0 5px; margin-right:7px; border-radius:10px; background:var(--accent); color:#fff; font-size:12px; font-weight:700; line-height:20px; text-align:center; }
+  #pMessenger .wa-menu .wa-ranks { display:flex; flex-wrap:wrap; gap:6px; padding:4px 6px 8px; }
+  #pMessenger .wa-menu .wa-ranks button { width:auto; min-width:40px; text-align:center; border:1px solid var(--wa-line,var(--rule)); }
+  #pMessenger .wa-menu .wa-ranks button[aria-current] { background:var(--accent); color:#fff; }
   #pMessenger .wa-load[hidden] { display:none; }
   #pMessenger .wa-menu { position:fixed; z-index:60; width:250px; padding:6px; border:1px solid var(--wa-line,var(--rule)); border-radius:12px; background:var(--wa-bg,Canvas); color:inherit; box-shadow:0 12px 34px #0005; }
   #pMessenger .wa-menu button { display:block; width:100%; text-align:left; border:0; border-radius:8px; background:transparent; color:inherit; padding:10px 12px; font-size:14px; }
@@ -1157,7 +1161,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 171</span>
+    <span id="shellVer" title="작업실 화면 버전">판 172</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -3238,6 +3242,19 @@ const priceHistory = (quotes) => {
         if(r.enabled)add('이 방 체크 해제',done(()=>select(r.id,false)));
         else add('이 방 불러오기'+(r.stored?' · '+r.stored+'건':''),done(()=>select(r.id,true)));
         menu.append(node('hr'));
+        const ranked=rooms.filter(x=>x.rank).length;
+        if(r.rank!==1)add('맨 위로 올리기 · 1순위',done(()=>change(r.id,{pin:1},'올리지')));
+        if(ranked>(r.rank?1:0))add('순위 정하기'+(r.rank?' · 지금 '+r.rank+'순위':''),()=>{
+          const row=node('div','wa-ranks');
+          for(let n=1;n<=ranked+(r.rank?0:1);n++){
+            const b=node('button','',String(n));b.type='button';b.setAttribute('aria-label',n+'순위');
+            if(n===r.rank)b.setAttribute('aria-current','true');
+            b.onclick=()=>{closeMenu();if(n!==r.rank)change(r.id,{pin:n},'바꾸지');};row.append(b);
+          }
+          menu.replaceChildren(node('small','',r.name+' · 몇 순위로 둘까요?'),row);row.firstChild.focus();
+        });
+        if(r.rank)add('순위에서 빼기',done(()=>change(r.id,{pin:0},'빼지')));
+        menu.append(node('hr'));
         add('전체 선택 · '+(channel==='wa'?'대화 있는 방 ':'')+off.length+'개',done(()=>selectMany(off,true)),!off.length);
         if(channel==='wa')add('전체 해제 · '+on.length+'개',done(()=>selectMany(on,false)),!on.length);
         if(channel==='wa'){
@@ -3246,7 +3263,7 @@ const priceHistory = (quotes) => {
             const box=node('input'),save=node('button','','저장');save.type='button';
             box.type='text';box.maxLength=60;box.value=r.nick||'';box.placeholder='예: 태국 거래처';box.setAttribute('aria-label','방 이름');
             menu.replaceChildren(node('small','',(r.tel?'+'+r.tel:r.name)+' 이름 (비우면 원래대로)'),box,save);
-            const go=()=>{const nick=box.value.trim();closeMenu();rename(r.id,nick);};
+            const go=()=>{const nick=box.value.trim();closeMenu();change(r.id,{nick},'바꾸지');};
             save.onclick=go;box.onkeydown=k=>{if(k.key==='Enter'&&!k.isComposing)go();};box.focus();
           });
           if(r.tel)add('번호 복사',done(async()=>{
@@ -3279,11 +3296,11 @@ const priceHistory = (quotes) => {
           if(stamp===generation){busy=null;selecting=false;choose(keep||targets[0].id);status.textContent=count+'번째 방에서 멈췄습니다. 다시 눌러 주세요.';}
         }finally{if(busy===c)busy=null;}
       }
-      async function rename(key,nick){
+      async function change(key,body,verb){
         if(selecting||!active())return;
         const c=new AbortController();
-        try{const j=await request('select',{id:key,nick},c,12000);if(j)poll();}
-        catch(e){status.textContent='이름을 바꾸지 못했습니다. 바탕화면에서 메신저를 새로 연 뒤 다시 해 주세요.';}
+        try{const j=await request('select',{id:key,...body},c,12000);if(j){if(body.pin===1)list.scrollTo(0,0);poll();}}
+        catch(e){status.textContent=verb+' 못했습니다. 바탕화면에서 메신저를 새로 연 뒤 다시 해 주세요.';}
       }
       function info(title,detail){
         empty.hidden=!title;loadRoom.hidden=true;
@@ -3472,7 +3489,7 @@ const priceHistory = (quotes) => {
         rooms.forEach(r=>{
           if(!matches(r.name,find.value))return;
           const box=node('div','wa-contact'), open=node('button','',r.name), label=node('label'), check=node('input');
-          open.type='button'; open.title=r.name+(r.tel&&!r.name.includes(r.tel)?' · +'+r.tel:'')+' · 우클릭하면 메뉴'; box.oncontextmenu=e=>openMenu(e,r);
+          open.type='button'; open.title=r.name+(r.tel&&!r.name.includes(r.tel)?' · +'+r.tel:'')+' · 우클릭하면 메뉴'; if(r.rank){const mark=node('span','wa-rank',String(r.rank));mark.title=r.rank+'순위';open.prepend(mark);} box.oncontextmenu=e=>openMenu(e,r);
           if(r.id===id)open.setAttribute('aria-current','true');
           open.onclick=()=>{if(r.id!==id && !selecting && active())choose(r.id);};
           check.type='checkbox'; check.checked=r.enabled; check.disabled=selecting;
