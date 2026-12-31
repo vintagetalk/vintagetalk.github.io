@@ -284,7 +284,43 @@
   #waAi[open] .wa-ai-body {max-height:33dvh;overflow:auto}
   #pMessenger .wa-side {overflow-y:auto}
   #waRooms {min-height:84px}
+  #waAccounts { grid-column:1/-1; flex:none; min-width:0; background:var(--wash); border:1px solid var(--rule); border-radius:11px; }
+  #waAccountTitle { font-size:14px; font-weight:700; color:var(--accent); padding:10px 11px; cursor:pointer; border-radius:10px; }
+  .wa-account-body { display:grid; gap:8px; padding:0 11px 11px; font-size:14px; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; }
+  .wa-account { border-top:1px solid var(--rule); padding-top:8px; display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 6px; }
+  .wa-account span,.wa-account small { grid-column:1/-1; }
+  .wa-account span { font-size:13px; }
+  .wa-account span[data-state=ready] { color:var(--accent); font-weight:650; }
+  #pMessenger #waAccounts button { font-size:13px; padding:7px 10px; border-radius:8px; }
+  #pMessenger #waAccounts .wa-account button { border-color:var(--accent); color:var(--on); background:var(--accent); }
+  #waConnectNote:empty,.wa-account small:empty { display:none; }
+  #waAccounts .wa-meta-api>* { grid-column:1/-1; }
+  .wa-meta-links { display:flex; gap:5px 10px; flex-wrap:wrap; padding:6px 0; }
+  .wa-meta-links a { color:var(--accent); font-size:13px; text-underline-offset:3px; font-weight:600; }
+  #waMetaPanel,#waMetaPanel label { display:grid; gap:5px; font-size:13px; }
+  #pMessenger #waMetaPanel input { width:100%; min-width:0; background:var(--bar); padding:6px; }
+  #pMessenger #waMetaPanel button { color:var(--on); background:var(--accent); }
+  #waReportArea { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  #waReportFile { display:inline-block; font-size:14px; padding:9px 12px; color:var(--on); background:var(--accent); border-radius:10px; text-decoration:none; }
+  #waReportNote:empty { display:none; }
+  #pMessenger #waTotals { display:inline; font-variant-numeric:tabular-nums; }
+  #pMessenger .wa-side { gap:9px; }
+  @media(max-width:720px) {
+    #pMessenger:has(#waAccounts[open]) .wa-side { max-height:58dvh; align-items:start; }
+    #pMessenger .wa-side header { gap:3px 8px; }
+    #pMessenger #waTotals { font-size:12px; }
+    #waAccountTitle { padding:8px 10px; }
+    #pMessenger .wa-side { gap:6px; }
+  }
   @media(max-width:720px){#waRooms{min-height:48px}#waAi summary{padding:6px 0}}
+
+#pMessenger #waHookSetup input{width:100%;min-width:0;padding:6px;margin:3px 0 6px}#waHookSetup label{display:block;font-size:13px}#waHookSetup summary{cursor:pointer;color:var(--accent)} #waHookStatus{color:var(--sub)}
+
+  .panes.ms-account #pSet { top:42px; height:calc(100% - 42px) }
+  #msConnectBar[hidden]{display:none!important}
+  #msConnectBar{align-items:center;gap:10px;justify-content:space-between;padding:0 16px;font-size:14px;background:var(--bar);color:var(--sub)}
+  #msConnectBar button{font-weight:700;color:var(--accent);border-bottom:0;cursor:pointer;padding:6px 12px;border:1px solid var(--accent);border-radius:8px}
+  @media(max-width:500px){#msConnectBar{padding:0 6px}#msConnectBar button{font-size:13px}}
 </style>
 </head>
 <body>
@@ -317,7 +353,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 164</span>
+    <span id="shellVer" title="작업실 화면 버전">판 165</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -348,7 +384,39 @@
           <button id="waApp" type="button" aria-pressed="true">WhatsApp</button>
           <button id="waLine" type="button" aria-pressed="false">LINE · 시험 연동</button>
         </div>
-        <header><strong>대화</strong><small>이 PC 기준 · 자동 발송 없음</small></header>
+        <details id="waAccounts">
+          <summary id="waAccountTitle">메신저 로그인 설정</summary>
+          <div class="wa-account-body">
+            <div class="wa-account wa-meta-api">
+              <b>WhatsApp · Meta Cloud API</b>
+              <span id="waConnection"></span><small id="waKnown"></small>
+              <div class="wa-meta-links">
+                <a href="https://business.facebook.com/wa/manage/phone-numbers/" target="_blank" rel="noopener noreferrer">Meta 로그인 · 번호 관리 ↗</a>
+                <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">개발자 앱 ↗</a>
+              </div>
+              <div id="waMetaPanel"><small>PC 도우미에서 메신저를 열어 API를 설정하세요. 바탕화면 → 메신저(통역) → 빈티지 작업실 메신저</small></div>
+              <small id="waMetaResult" role="status"></small>
+              <small id="waHookStatus"></small>
+              <details id="waHookSetup" hidden>
+                <summary>수신 서버 설정</summary>
+                <small>앱 시크릿과 검증 토큰은 이 PC에 암호화하여 저장합니다. Meta에서 앱의 수신 주소와 구독을 별도로 등록해야 합니다.</small>
+                <label>앱 시크릿<input id="waHookSecret" type="password" autocomplete="off" maxlength="160"></label>
+                <label>검증 토큰<input id="waVerifyToken" type="password" autocomplete="off" maxlength="160"></label>
+                <button id="waHookSave" type="button">이 PC에 저장</button>
+                <small id="waHookNote" role="status"></small>
+              </details>
+              <small>Meta가 제공하는 대화만 받을 수 있습니다. 기존 대화는 ‘대화 가져오기’에서 추가할 수 있습니다.</small>
+            </div>
+            <div class="wa-account">
+              <b>LINE</b><button type="button" id="lineLaunch" aria-label="LINE PC 앱 열기">앱 열기</button>
+              <span id="lineConnection"></span><small id="lineKnown"></small>
+              <small>공식 PC 앱에서 직접 로그인한 뒤 대화 목록을 열어 두세요.</small>
+            </div>
+            <button type="button" id="waRecheck">연결 상태 새로고침</button>
+            <small id="waConnectNote" role="status"></small>
+          </div>
+        </details>
+        <header><strong>대화</strong><small id="waTotals">목록 확인 중</small></header>
         <input id="waFind" type="search" placeholder="대화방 찾기" aria-label="대화방 찾기" autocomplete="off" spellcheck="false">
         <details id="waAi">
           <summary>AI 설정　<span id="waCurrent">ChatGPT · 추천</span></summary>
@@ -388,6 +456,11 @@
             <button id="waKoreanMode" type="button" aria-pressed="true">한국어 번역</button>
           </div>
           <input id="waSearch" type="search" placeholder="한국어·원문 검색" aria-label="한국어 또는 원문 검색" autocomplete="off" spellcheck="false">
+          <div id="waReportArea" hidden>
+            <button type="button" id="waReport" title="선택한 방의 자료 정리 파일 준비">자료 정리</button>
+            <a id="waReportFile" download="메신저_자료정리.html" hidden>HTML 저장</a>
+            <small id="waReportNote" role="status"></small>
+          </div>
         </header>
         <div class="wa-stage">
           <div id="waLog" tabindex="0" role="region" aria-label="대화 내용"></div>
@@ -423,7 +496,7 @@
           <p id="waTarget"></p>
           <div id="waCheckText" lang="ja"></div>
           <div class="wa-note" id="waCheckNote"></div>
-          <p>PC 앱에서 같은 대화방이 열려 있는지, 상대와 보낼 내용이 맞는지 확인하세요.</p>
+          <p>발송할 메신저와 상대, 보낼 내용이 맞는지 확인하세요.</p>
           <div class="wa-actions">
             <button id="waCancel" type="button" autofocus>취소</button>
             <button id="waConfirm" type="button">확인하고 실제 발송</button>
@@ -446,6 +519,7 @@
         <p id="nasStatus" role="status"></p>
       </div>
     </section>
+    <div class="subsw" id="msConnectBar" hidden><strong>연결 설정</strong><button type="button" id="msSettings">메신저 로그인 · WhatsApp / LINE ↗</button></div>
     <iframe id="pSet" role="tabpanel" aria-labelledby="tSet" title="설정" hidden allow="clipboard-write"></iframe>
     <div id="paneLoading" hidden><span id="paneStatus" role="status" aria-live="polite"></span><button id="paneRetry" type="button" hidden>다시 열기</button></div>
     <div class="pwgate" id="pwGate" hidden>
@@ -779,7 +853,7 @@
     var desk = byId('desk'), query = byId('deskQuery'), mode = byId('deskMode'), again = byId('deskAgain');
     var deskCache, deskSeq = 0, fetchingDesk = false;
     var names = Object.assign({}, TITLE, {pick:'찾는 목록',import:'수입현황',whsales:'창고매출',bright:'사진 밝기 조절'});
-    var aliases = {consign:'위탁정산 요청 택배비 달력',import:'수입창고매출 통관 도착 입고 증빙',whsales:'창고재고 수익 베일 임대료', messenger:'LINE 라인 왓츠앱 WhatsApp 와츠앱 왓츠업 채팅 번역 통역 메시지 대화',sales:'신고 부가세 그래프 매출통계',payroll:'급여대장 월급 임금 인건비',tax:'발행 발급 세금계산서',soldout:'품절 삭제 복구',sale:'할인 적용 세일관리',settings:'연결 텔레그램 비밀번호',schedule:'일정 예약 작업 수거',leave:'휴가 직원',auto:'주문 상품',ads:'광고 예산',cleanup:'사진 삭제 FTP',network:'NAS 공유 폴더'};
+    var aliases = {consign:'위탁정산 요청 택배비 달력',import:'수입창고매출 통관 도착 입고 증빙',whsales:'창고재고 수익 베일 임대료', messenger:'LINE 라인 왓츠앱 WhatsApp 와츠앱 왓츠업 채팅 번역 통역 메시지 대화',sales:'신고 부가세 그래프 매출통계',payroll:'급여대장 월급 임금 인건비',tax:'발행 발급 세금계산서',soldout:'품절 삭제 복구',sale:'할인 적용 세일관리',settings:'연결 텔레그램 비밀번호 메신저 로그인 왓츠앱 라인 WhatsApp LINE Meta',schedule:'일정 예약 작업 수거',leave:'휴가 직원',auto:'주문 상품',ads:'광고 예산',cleanup:'사진 삭제 FTP',network:'NAS 공유 폴더'};
     function deskOwner() { return gate.hidden && NEED[CUR] === 'owner' && pass('owner'); }
     function deskButton(k) {
       var b = document.createElement('button');
@@ -899,6 +973,173 @@
       const active=()=>CUR==='messenger' && gate.hidden && !panel.hidden && !document.hidden && !expired;
       const current=()=>rooms.find(r=>r.id===id);
       const allowed=()=>active() && !!pass('owner') && ready && !selecting && !!current()?.enabled;
+      const accountBox=byId('waAccounts'), connectNote=byId('waConnectNote'), totals=byId('waTotals'),
+        launchers=[byId('lineLaunch'),byId('waRecheck')];
+      const offlineHint='바탕화면 → 메신저(통역) → 빈티지 작업실 메신저를 실행하고 연결 상태를 새로고침하세요.';
+      const appLabels={line:'LINE'};
+      const localMeta=typeof location!=='undefined' && location.hostname==='127.0.0.1';
+      const metaFields=[],metaResult=byId('waMetaResult');
+      let metaBusy=null,filledDefaults=false;
+      const hook=byId('waHookSetup'),secretBox=byId('waHookSecret'),verifyBox=byId('waVerifyToken'),hookNote=byId('waHookNote');
+      function clearHook(){secretBox.value=verifyBox.value='';hookNote.textContent='';}
+      function resetMeta(){
+        filledDefaults=false;clearHook();hook.open=false;hook.hidden=true;
+        byId('waHookStatus').textContent='';
+        for(const field of metaFields)field.value='';
+        if(metaBusy)metaBusy.abort();
+        metaBusy=null;metaResult.textContent='';
+      }
+      if(localMeta){
+        hook.ontoggle=()=>{if(!hook.open)clearHook();};
+        byId('waHookSave').onclick=async e=>{
+          if(!e?.isTrusted||metaBusy||!active()||!accountBox.open||!hook.open||hook.hidden||!pass('owner'))return;
+          const secret=secretBox.value.trim(),verify=verifyBox.value.trim();
+          clearHook();
+          if(![secret,verify].every(x=>/^[a-zA-Z0-9._-]{16,160}$/.test(x))){
+            hookNote.textContent='영문·숫자 또는 . _ - 조합으로 16~160자를 입력하세요.';return;
+          }
+          const c=metaBusy=new AbortController();
+          try{
+            const data=await request('hook-config',{secret,verify},c,9000);
+            if(c===metaBusy)hookNote.textContent=data?.saved?'로컬 설정 저장 완료 · 외부 수신 등록 필요':'먼저 Meta API 연결을 확인하세요.';
+          }catch(e){if(c===metaBusy)hookNote.textContent='저장하지 못했습니다.';}
+          finally{if(c===metaBusy)metaBusy=null;}
+        };
+        const host=byId('waMetaPanel');
+        host.replaceChildren();
+        for(const name of ['WhatsApp 비즈니스 계정 ID (WABA ID)','전화번호 ID (Phone Number ID)','액세스 토큰']){
+          const label=node('label','',name),field=node('input');
+          field.type=metaFields.length===2?'password':'text';
+          if(field.type==='text')field.inputMode='numeric';
+          field.autocomplete='off';field.spellcheck=false;
+          field.setAttribute('autocapitalize','off');
+          metaFields.push(field);label.append(field);host.append(label);
+        }
+        const connect=node('button','','Meta API 연결 확인');
+        connect.type='button';host.append(connect);
+        connect.onclick=async e=>{
+          if(!e?.isTrusted||!active()||!accountBox.open||!pass('owner')||metaBusy||location.hostname!=='127.0.0.1')return;
+          const [waba,phone,tokenValue]=metaFields.map(f=>f.value.trim());
+          for(const field of metaFields)field.value='';
+          if(!/^\d+$/.test(waba)||!/^\d+$/.test(phone)||!tokenValue){
+            metaResult.textContent='두 ID는 숫자로 입력하고 액세스 토큰을 확인하세요.';return;
+          }
+          if(checking)checking.abort();
+          checking=null;for(const b of launchers)b.disabled=false;
+          const c=metaBusy=new AbortController();
+          metaResult.textContent='Meta API 연결 확인 중…';
+          try{
+            const data=await request('meta',{waba,phone,tokenValue},c,35000);
+            if(c!==metaBusy||!accountBox.open||!active())return;
+            if(data?.apps)showConnections(data.apps);
+            metaResult.textContent=data?.connected===true?'Meta API 연결을 확인했습니다.':'연결을 확인하지 못했습니다. Meta 앱과 권한을 확인하세요.';
+          }catch(e){
+            if(c===metaBusy)metaResult.textContent='연결을 확인하지 못했습니다. PC 도우미와 Meta 설정을 확인하세요.';
+          }finally{if(c===metaBusy)metaBusy=null;}
+        };
+      }
+      let accountTimer=0, checking=null, wantSettings=false;
+      function showConnections(apps){
+        const labels={ready:'최근 대화 목록 확인됨',open:'앱 실행 중 · 목록 미확인',
+          missing:'공식 PC 앱 설치가 필요합니다.',unknown:'PC 앱 상태 미확인',closed:'앱이 닫혀 있습니다.'};
+        for(const app of ['wa','line']){
+          const a=apps?.[app],badge=byId(app+'Connection'),known=byId(app+'Known');
+          const state=Object.hasOwn(labels,a?.state)?a.state:'unknown';
+          if(app==='wa'){
+            if(localMeta&&a?.ids&&!filledDefaults&&!metaFields[0].value&&!metaFields[1].value){
+              metaFields[0].value=a.ids.waba;metaFields[1].value=a.ids.phone;filledDefaults=true;
+            }
+            hook.hidden=!localMeta||state!=='ready';
+            byId('waHookStatus').textContent=!apps?'':a?.received?'이번 실행 중 Meta 메시지 수신 확인':
+              a?.hook?'수신 설정 저장됨 · 실제 메시지 미확인':'실시간 수신 미확인';
+          }
+          badge.setAttribute('data-state',state);
+          badge.textContent=!apps?'':app==='wa'?(state==='ready'?'공식 Cloud API 연결 확인됨 · 24시간 이내 권한 확인':'미연결 · Meta 로그인 또는 API 권한 확인 필요'):labels[state];
+          known.textContent=Number.isInteger(a?.count) && Number.isInteger(a?.selected)?
+            '이 PC에 기록된 방 '+a.count+'개 · 번역 체크 '+a.selected+'개':'';
+        }
+      }
+      function stopConnections(){
+        resetMeta();
+        clearInterval(accountTimer);accountTimer=0;
+        if(checking)checking.abort();
+        checking=null;showConnections(null);connectNote.textContent='';
+        for(const button of launchers)button.disabled=false;
+      }
+      async function checkConnections(app,automatic=false){
+        if(metaBusy||checking||!accountBox.open||!active()||!pass('owner'))return;
+        const c=checking=new AbortController();
+        if(!automatic){
+          connectNote.textContent=app?appLabels[app]+' 앱을 여는 중…':'연결 상태 확인 중…';
+          for(const button of launchers)button.disabled=true;
+        }
+        try{
+          const data=await request(app?'connect':'connections',app?{app}:{},c,15000);
+          if(c!==checking||!accountBox.open||!active())return;
+          if(!data?.apps)throw Error('unavailable');
+          showConnections(data.apps);
+          connectNote.textContent=app?(data.opened?
+            appLabels[app]+' 실행을 요청했습니다. PC 앱에서 로그인과 대화 목록을 확인하세요.':
+            appLabels[app]+' 앱을 직접 열고 로그인하세요.'):'6초마다 상태를 확인합니다.';
+        }catch(e){
+          if(c===checking){showConnections(null);connectNote.textContent=offlineHint;}
+        }finally{
+          if(c===checking){checking=null;for(const b of launchers)b.disabled=false;}
+        }
+      }
+      function watchConnections(){
+        if(!accountBox.open||!active()||!pass('owner')){stopConnections();return;}
+        if(accountTimer)return;
+        accountTimer=setInterval(()=>checkConnections(null,true),6000);
+        checkConnections(null);
+      }
+      function openSettings(){
+        wantSettings=true;
+        if(!active()||!pass('owner'))return;
+        wantSettings=false;accountBox.open=true;watchConnections();
+        byId('waAccountTitle').focus?.();
+        byId('waAccountTitle').scrollIntoView?.({block:'nearest'});
+      }
+      accountBox.ontoggle=watchConnections;
+      byId('lineLaunch').onclick=e=>{if(e?.isTrusted)checkConnections('line');};
+      byId('waRecheck').onclick=()=>checkConnections(null);
+      const reportArea=byId('waReportArea'), report=byId('waReport'), reportFile=byId('waReportFile'),
+        reportNote=byId('waReportNote');
+      let preparing=null, reportURL='', reportOwner=null;
+      function clearReport(){
+        if(preparing)preparing.abort();
+        preparing=null;reportOwner=null;
+        if(reportURL)URL.revokeObjectURL(reportURL);
+        reportURL='';reportFile.removeAttribute('href');reportFile.hidden=true;
+        reportNote.textContent='';report.disabled=false;reportArea.hidden=true;
+      }
+      function sameReport(){
+        return allowed() && reportOwner && reportOwner.id===id && reportOwner.channel===channel &&
+          reportOwner.stamp===generation && reportOwner.name===current().name;
+      }
+      report.onclick=async ()=>{
+        if(!allowed()||preparing)return;
+        clearReport();reportArea.hidden=false;report.disabled=true;
+        const c=preparing=new AbortController();
+        reportOwner={id,channel,stamp:generation,name:current().name};
+        reportNote.textContent='정리 중…';
+        try{
+          const data=await request('report',{id},c,100000);
+          if(c!==preparing||!sameReport())return;
+          if(typeof data?.html!=='string'||!data.html.trim())throw Error('report');
+          reportURL=URL.createObjectURL(new Blob([data.html],{type:'text/html;charset=utf-8'}));
+          reportFile.href=reportURL;reportFile.hidden=false;
+          reportNote.textContent='저장할 준비가 됐습니다.';
+        }catch(e){
+          if(c===preparing)reportNote.textContent='자료와 PC 도우미 연결을 확인하세요.';
+        }finally{
+          if(c===preparing){preparing=null;report.disabled=false;}
+        }
+      };
+      reportFile.onclick=e=>{
+        if(!sameReport()||!reportURL||!e.isTrusted){e.preventDefault();return;}
+        reportNote.textContent='다운로드 목록을 확인하세요.';
+      };
       const chat=byId('waChat'), toJa=byId('waToJa'), historyBox=byId('waHistory'),
         copy=byId('waCopy'), send=byId('waSend'), checkSend=byId('waCheck'),
         confirmSend=byId('waConfirm'), receipt=byId('waReceipt');
@@ -938,7 +1179,7 @@
         providerName=p;
         const label=modelNames[p].find(pair=>pair[0]===m);
         byId('waCurrent').textContent=providers[p]+' · '+(label?label[1]:'추천');
-        byId('waPrivacy').textContent='체크한 방에서 이 PC가 읽은 이전·새 대화와 통역용 초안은 '+providers[p]+'로 보냅니다. 작업실을 닫아도 체크는 유지됩니다.';
+        byId('waPrivacy').textContent='체크한 방에서 이 PC가 읽은 과거·새 메시지(받은 글과 보낸 글)와 초안을 '+providers[p]+'로 보냅니다. 작업실을 닫아도 체크는 유지됩니다.';
       }
       function chooseAI(value){
         const p=svc.value;
@@ -1100,6 +1341,7 @@
         buttons();
       }
       function clearChat(){
+        clearReport();
         clearDraft(true); rows=[]; ready=false; source=false; rev='';
         search.value=''; search.disabled=original.disabled=byId('waKoreanMode').disabled=true;
         original.setAttribute('aria-pressed','false');
@@ -1108,10 +1350,12 @@
         room.textContent=channelName(); status.textContent=''; info('');
       }
       function clearAll(){
+        totals.textContent='목록 미확인';
         clearChat(); clearImport();resume=null; id=''; rooms=[]; list.replaceChildren(); find.value='';
         byId('waNames').replaceChildren();
       }
       function stop(){
+        stopConnections();accountBox.open=false;wantSettings=false;
         aiSerial++;aiBox.open=false;
         generation++; clearInterval(interval); interval=0;
         if(busy)busy.abort();
@@ -1123,7 +1367,7 @@
       }
       function fail(){
         clearAll(); status.textContent='연결 대기 중';
-        info('이 PC의 통역 도우미를 확인하세요',channelName()+' 앱과 통역 도우미를 실행하고 브라우저의 로컬 네트워크 연결을 확인하세요. 자동으로 다시 연결합니다.');
+        info('이 PC의 통역 도우미를 확인하세요',offlineHint+' 브라우저의 로컬 네트워크 연결도 확인하세요.');
       }
       async function request(path,body,ctrl,ms){
         const owner=pass('owner'), stamp=generation;
@@ -1146,6 +1390,7 @@
       }
       const matches=(s,q)=>s.normalize('NFKC').toLowerCase().includes(q.normalize('NFKC').toLowerCase().trim());
       function drawList(){
+        totals.textContent='전체 '+rooms.length+'개 · 번역 체크 '+rooms.filter(r=>r.enabled).length+'개';
         byId('waNames').replaceChildren(...rooms.map(r=>option(r.name)));
         const nodes=document.createDocumentFragment(), left=list.scrollLeft, top=list.scrollTop;
         let count=0;
@@ -1175,7 +1420,7 @@
         if(!rooms.length){info(channelName()+' 대화를 기다리고 있습니다',status.textContent || '이 PC에서 메신저를 실행하고 대화방을 열어 주세요.');return;}
         if(!current()){info('대화방을 선택하세요','목록에서 방 이름을 누르면 해당 방을 엽니다.');return;}
         if(!current().enabled){
-          info('이 방의 번역이 꺼져 있습니다','왼쪽에서 번역을 체크하면 PC에 저장된 대화와 새로 보이는 메시지를 양쪽 모두 번역합니다. PC 앱의 대화방을 열어 두세요.');return;
+          info('이 방의 번역이 꺼져 있습니다','대화 목록에서 번역을 체크하면 이 PC가 확보한 과거와 새 대화의 받은 글과 보낸 글을 모두 번역합니다. '+(channel==='wa'?'메신저 로그인 설정에서 Meta API 연결 상태를 확인하세요.':'LINE PC 앱에서 해당 방을 열어 두세요.'));return;
         }
         rows.forEach((r,i)=>{
           if(!matches(r.text||'',search.value) && !matches(r.ko||'',search.value))return;
@@ -1206,11 +1451,12 @@
         if(id && next && next!==id && j.rooms.some(r=>r.id===id))throw Error('room');
         const listChanged=reset || JSON.stringify(rooms)!==JSON.stringify(j.rooms);
         id=next; rooms=j.rooms; rev=j.rev;
-        if(reset || !current()?.enabled || !was?.enabled || was.name!==current().name){clearDraft(true);search.value='';}
+        if(reset || !current()?.enabled || !was?.enabled || was.name!==current().name){clearReport();clearDraft(true);search.value='';}
         ready=true; room.textContent=current()?.name||channelName();
         if(listChanged)drawList();
         rows=current()?.enabled ? j.rows : [];
         search.disabled=original.disabled=byId('waKoreanMode').disabled=draft.hidden=!allowed();
+        reportArea.hidden=!allowed();
         if(resume && allowed() && id===resume.id && channel===resume.channel){
           input.value=resume.text;draft.open=resume.open;
           if(resume.provider===providerName){turns=resume.turns;corrected=resume.corrected;drawHistory();}
@@ -1230,6 +1476,7 @@
         finally {if(busy===c)busy=null;}
       }
       function choose(next){
+        resetMeta();
         clearImport();resume=null;
         generation++; if(busy)busy.abort();busy=null;
         clearChat(); id=next; room.textContent=current()?.name||channelName();drawList();
@@ -1237,6 +1484,7 @@
       }
       async function select(next,enabled){
         if(selecting || !active() || !rooms.some(r=>r.id===next))return;
+        resetMeta();
         clearImport();resume=null;
         if(busy)busy.abort();
         const stamp=++generation,c=busy=new AbortController();
@@ -1303,13 +1551,13 @@
         if(!event?.isTrusted||!checkSend.open||!canSend()||byId('waCheckText').textContent!==offer.text)return;
         const item=offer;
         offer=null;sending=true;confirmSend.disabled=true;send.hidden=true;dismiss();buttons();
-        receipt.textContent='PC 메신저에 발송을 요청하고 있습니다…';
-        const unknown='발송 여부를 확인할 수 없습니다. 중복 발송을 피하려면 PC 앱에서 대화를 먼저 확인하세요.';
+        receipt.textContent='메신저에 발송을 요청하고 있습니다…';
+        const unknown='발송 여부를 확인할 수 없습니다. 중복 발송을 피하려면 메신저에서 대화를 먼저 확인하세요.';
         try{
           const j=await request('send',{id:item.id,sendKey:item.key,text:item.text,confirmed:true},new AbortController(),30000);
           if(!j||item.t!==ticket||!allowed()||item.id!==id||item.channel!==channel)return;
           const states={blocked:'발송이 차단되었습니다.',filled:'입력창에만 채웠습니다. 발송 전입니다.',
-            invoked:'보내기 동작을 요청했습니다. PC 앱에서 결과를 확인하세요.',unknown};
+            invoked:'보내기 동작을 요청했습니다. 메신저에서 결과를 확인하세요.',unknown};
           const label=Object.prototype.hasOwnProperty.call(states,j.status)?states[j.status]:unknown;
           receipt.textContent=label+(typeof j.note==='string'&&j.note?'\n'+j.note:'');
         }catch(e){if(item.t===ticket)receipt.textContent=unknown;}
@@ -1346,7 +1594,9 @@
       log.onscroll=()=>{down.hidden=!ready || atEnd();};
       down.onclick=jump;
       function start(){
-        if(!active()||interval)return;
+        if(!active())return;
+        if(wantSettings)openSettings();
+        if(interval)return;
         status.textContent='통역 도우미 연결 중…';
         interval=setInterval(poll,1500);poll();
       }
@@ -1354,14 +1604,18 @@
         if(document.hidden){
           const keep=ready&&current()?.enabled&&(input.value||turns.length)&&pass('owner')?
             {id,channel,text:input.value,open:draft.open,turns,corrected,provider:providerName}:null;
-          stop();resume=keep;
+          const restoreAccounts=accountBox.open;
+          stop();resume=keep;wantSettings=restoreAccounts;
         }else{
           if(resume)id=resume.id;
           start();
         }
       });
       window.addEventListener('pagehide',stop);window.addEventListener('pageshow',start);
-      return {start,stop,expired:()=>expired,reset(){stop();expired=false;}};
+      return {start,stop,openSettings,expired:()=>expired,reset(){
+        const requested=wantSettings && CUR==='messenger';
+        stop();expired=false;wantSettings=requested;
+      }};
     })();
     function resetSessionPanes() {
       waPanel.reset();
@@ -1521,6 +1775,8 @@
       });
       gate.hidden = true;
       var inWh = name === 'import' || name === 'whsales', whSub = document.getElementById('whSub');   // 12/12 판 155 창고매출 | 수입현황 줄
+      document.getElementById('msConnectBar').hidden=locked || name!=='settings';
+      document.querySelector('.panes').classList.toggle('ms-account',!locked && name==='settings');
       whSub.hidden = !inWh || locked; document.querySelector('.panes').classList.toggle('sub', inWh && !locked);
       document.getElementById('sWhsales').setAttribute('aria-selected', String(name === 'whsales')); document.getElementById('sImport').setAttribute('aria-selected', String(name === 'import'));
       var fr = document.getElementById(tabs[name][1]);
@@ -1624,6 +1880,10 @@
     document.getElementById('nasConnect').onclick = function (event) {
       if (!pass(NEED.network)) { event.preventDefault(); show('network'); return; }
       document.getElementById('nasStatus').textContent = '이 PC에 NAS 연결을 요청했어요. 진행 상태는 Windows에서 확인하세요.';
+    };
+    document.getElementById('msSettings').onclick=function(){
+      if(CUR!=='settings')return;
+      show('messenger');waPanel.openSettings();
     };
     document.getElementById('tSet').onclick = function () { show('settings'); };
     // 12/07 판 148 사장님: 「상단 메뉴 버튼들도 누르고 있으면 버튼 이동이 가능하게」 — 0.4초 누르고 있다가 끌면 자리를 옮김(마우스 · 손가락 둘 다).
