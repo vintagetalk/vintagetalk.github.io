@@ -1310,8 +1310,166 @@
 #pMessenger #vtLibrary .l175-dialog .l175-status{font-size:14px;padding:6px 0}
 
 </style>
-</head>
-<body>
+<style>
+.vtp-panel{--p-ink:var(--vttx,var(--vt-ink,#17352e));--p-bg:var(--vtpn,var(--vt-panel,#fff));--p-line:var(--vtbd,var(--vt-line,#d4e2df));--p-ac:var(--vtpr,var(--vt-primary,#086d5b));--p-muted:color-mix(in srgb,var(--p-ink) 75%,var(--p-bg));--p-bad:color-mix(in srgb,#de4939 75%,var(--p-ink));background:var(--p-bg);color:var(--p-ink);border:1px solid var(--p-line);border-radius:13px;display:block;min-width:0;padding:14px;line-height:1.52;font:400 13px/1.52 'Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums;container-type:inline-size;margin:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.vtp-panel,.vtp-panel *{box-sizing:border-box}
+.vtp-panel .vtp-header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.vtp-panel .vtp-title{font-size:15px;letter-spacing:-.3px}
+.vtp-panel .vtp-badge,.vtp-panel .vtp-reset{font-size:12px;border-radius:6px;padding:3px 7px;font-weight:700;margin:0}
+.vtp-panel .vtp-badge{background:#fff2dc;color:#854b08}
+.vtp-panel[data-state=final] .vtp-badge{background:#d5f6e9;color:#006249}
+.vtp-panel[data-state=check] .vtp-badge{background:#ffe2df;color:#a72c1e}
+.vtp-panel[data-state=pending] .vtp-badge{background:#e1efff;color:#14538f}
+.vtp-panel .vtp-note,.vtp-panel .vtp-notice{font-size:12px;color:var(--p-muted);margin:5px 0}
+.vtp-panel .vtp-notice{font-weight:700}
+.vtp-panel .vtp-notice[data-warn=true]{color:var(--p-bad)}
+.vtp-panel .vtp-reset{background:transparent;color:var(--p-ink);margin-left:auto;border:1px solid var(--p-line);cursor:pointer}
+.vtp-panel .vtp-reset:disabled{opacity:.48;cursor:default}
+.vtp-panel .vtp-fields,.vtp-panel .vtp-stats,.vtp-panel .vtp-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(156px,100%),1fr));gap:8px;margin:10px 0}
+.vtp-panel .vtp-field{display:flex;flex-direction:column;justify-content:space-between;gap:4px;font-size:12px;color:var(--p-muted);margin:0;min-width:0}
+.vtp-panel .vtp-field input,#pMessenger .vtp-panel .vtp-field input{width:100%;min-width:0;height:35px;display:block;margin:0;border:1px solid var(--p-line);border-radius:8px;background:var(--p-bg);color:var(--p-ink);text-align:right;padding:5px 9px;line-height:1.3;font-family:inherit;font-size:14px;font-weight:600;box-sizing:border-box}
+.vtp-panel .vtp-field input[aria-invalid=true]{outline:2px solid var(--p-bad)}
+.vtp-panel :is(input,button,summary):focus-visible{outline:2px solid var(--p-ac);outline-offset:1px}
+.vtp-panel .vtp-stats{background:color-mix(in srgb,var(--p-ac) 7%,var(--p-bg));border-radius:10px;padding:11px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.vtp-panel .vtp-stats>div,.vtp-panel .vtp-plan{display:grid;gap:4px;line-height:1.4;text-align:left;align-content:start}
+.vtp-panel .vtp-stats span,.vtp-panel .vtp-plan span{color:var(--p-muted);font-size:12px}
+.vtp-panel .vtp-stats strong{font-size:16px;letter-spacing:-.4px}
+.vtp-panel .vtp-total strong{color:var(--p-ac);font-size:18px}
+.vtp-panel .vtp-parts{background:transparent;color:inherit;margin:8px 0;padding:0;border:0}
+.vtp-panel .vtp-parts summary{color:var(--p-ac);font-size:13px;cursor:pointer;font-weight:700;padding:6px 0}
+.vtp-panel .vtp-list>div{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;border-bottom:1px solid var(--p-line);padding:6px 0}
+.vtp-panel .vtp-em{font-weight:700}
+.vtp-panel .vtp-plan,#pMessenger .vtp-panel .vtp-plan{padding:7px 9px;min-width:0;margin:0;border-radius:8px;border:1px solid var(--p-line);background:var(--p-bg);color:var(--p-ink);font-size:14px;cursor:pointer}
+.vtp-panel .vtp-plan[aria-pressed=true],#pMessenger .vtp-panel .vtp-plan[aria-pressed=true]{border-color:var(--p-ac);background:color-mix(in srgb,var(--p-ac) 10%,var(--p-bg))}
+.vtp-panel .vtp-plan:hover{outline:1px solid var(--p-ac)}
+@container (max-width:620px){.vtp-panel .vtp-stats,.vtp-panel .vtp-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:305px){.vtp-panel .vtp-stats,.vtp-panel .vtp-fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+(function(root){
+'use strict';
+if(root.VTProfit)return;
+const integer=x=>Number.isSafeInteger(x)&&x>=0&&x<=999999999999;
+function basis(o){
+ if(!o||!integer(o.paid)||!o.paid||!integer(o.credit)||o.credit>o.paid)return null;
+ const target=o.target==null?2000000:o.target;
+ if(!integer(target))return null;
+ const base=o.paid-o.credit;
+ const price=t=>Math.ceil((base+t)*11/100000)*10000;
+ return {target,base,minimum:price(target),price};
+}
+function calculate(o){
+ const b=basis(o);
+ if(!b||!integer(o.gross)||!o.gross)return null;
+ const net=Math.round(o.gross*10/11),outputVat=o.gross-net,bank=o.gross-o.paid,vatDue=outputVat-o.credit,profit=bank-vatDue;
+ return {profit,net,outputVat,vatDue,bank,minimum:b.minimum,room:o.gross-b.minimum,margin:net?profit*100/net:null,goalGap:profit-b.target,
+  perKg:Number.isFinite(o.kg)&&o.kg>0?Math.round(profit/o.kg):null,perBale:integer(o.qty)&&o.qty?Math.round(profit/o.qty):null};
+}
+const money=v=>Number.isFinite(v)?Math.round(v).toLocaleString('ko-KR')+'원':'—';
+const inputMoney=v=>integer(v)?v.toLocaleString('ko-KR'):'';
+function parse(s){
+ const t=s.trim();
+ if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(t))return null;
+ const v=Number(t.replace(/,/g,''));return integer(v)?v:null;
+}
+const el=(tag,c,t)=>{const x=document.createElement(tag);if(c)x.className='vtp-'+c;if(t!=null)x.textContent=t;return x};
+function mount(host,opts){
+ let orig={...opts},active=true;
+ const panel=el('section','panel');panel.setAttribute('aria-label','부가세 정산 후 총수익 계산');
+ const row=el('div','header'),title=el('strong','title'),badge=el('span','badge'),revert=el('button','reset','입력 복원');
+ revert.type='button';row.append(title,badge,revert);
+ const note=el('div','note');
+ const fields=el('div','fields'),edits={};
+ for(const [k,h] of [['gross','판매가 · 부가세 포함'],['target','목표 수익'],['paid','총지출 · 부가세 포함'],['credit','공제할 매입세액']]){
+  const label=el('label','field'),span=el('span',null,h+' (원)'),input=edits[k]=el('input');
+  input.type='text';input.inputMode='numeric';input.autocomplete='off';input.maxLength=16;input.placeholder=k==='credit'?'없으면 0 입력':'금액 입력';input.setAttribute('aria-label',h+' 원');
+  input.addEventListener('input',()=>{
+   if(/^[\d,]+$/.test(input.value)&&/\d/.test(input.value)&&input.value.replace(/,/g,'').length<=12){
+    const caret=input.selectionStart, tail=input.value.slice(caret).replace(/,/g,'').length;
+    input.value=inputMoney(Number(input.value.replace(/,/g,'')));
+    let i=input.value.length;for(let j=0;i>0&&j<tail;){if(input.value[--i]!==',')j++}
+    input.setSelectionRange(i,i);
+   }
+   show();
+  });
+  input.addEventListener('focus',()=>input.select());
+  input.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();input.blur()}});
+  label.append(span,input);fields.append(label)
+ }
+ const stats=el('div','stats'),notice=el('div','notice'),details=el('details','parts'),breakdown=el('div','list'),plans=el('div','plans'),foot=el('div','note','계산용 입력입니다. 장부와 게시 가격은 바뀌지 않습니다. 소득세·법인세 및 미입력 비용 제외.');
+ stats.setAttribute('aria-live','polite');notice.setAttribute('role','status');
+ const summ=el('summary',null,'부가세 내역과 목표별 판매가');
+ details.append(summ,breakdown,el('div','note','목표 수익별 판매가 · 부가세 포함, 1만 원 단위 올림'),plans);
+ panel.append(row,note,fields,stats,notice,details,foot);
+ for(const e of ['input','change','submit','keydown','keyup','click','dblclick','paste'])panel.addEventListener(e,ev=>{if(ev.type==='submit')ev.preventDefault();if(!['keydown','keyup'].includes(ev.type)||ev.key!=='Escape')ev.stopPropagation()});
+ const labels={estimate:'예상',pending:'정산 중',final:'확정',check:'확인 필요'};
+ function show(){
+  const o={...orig},warnings=[];
+  for(const k of Object.keys(edits)){
+   o[k]=parse(edits[k].value);
+   const bad=o[k]===null&&edits[k].value!==''||o[k]===0&&(k==='paid'||k==='gross');
+   edits[k].setAttribute('aria-invalid',String(bad));if(bad)warnings.push('금액은 원 단위 정수로 입력하세요.');
+  }
+  const modified=Object.keys(edits).some(k=>(orig[k]??null)!==o[k]);
+  const validCredit=o.credit!=null&&o.credit<=o.paid;
+  const b=o.target===null?null:basis(o),z=b&&calculate(o);
+  if(!o.paid)warnings.push('총지출을 확인하세요.');
+  else if(!validCredit)warnings.push(o.credit==null?'매입세액을 확인하세요. 공제액이 없으면 0을 입력하세요.':'공제액이 총지출을 초과합니다.');
+  if(o.target==null)warnings.push('목표 수익을 입력하세요.');
+  if(!o.gross&&!warnings.length)warnings.push('판매가를 입력하면 수익을 계산합니다.');
+  const st=warnings.length?'check':modified?'estimate':(labels[orig.state]?orig.state:'estimate');
+  badge.textContent=modified&&st!=='check'?'모의 계산':labels[st];panel.dataset.state=st;revert.disabled=!modified;
+  stats.replaceChildren();breakdown.replaceChildren();plans.replaceChildren();
+  const metric=(label,val,c)=>{const x=el('div',c||'metric');x.append(el('span',null,label),el('strong',null,val));stats.append(x);};
+  metric((st==='final'?'':'예상 ')+'총수익',money(z?.profit),'total');
+  metric('공급가액 대비 수익률',z?.margin!=null?z.margin.toFixed(2)+'%':'—');
+  metric('목표 판매가',money(b?.minimum));
+  metric(z?.room<0?'목표가까지 부족':'할인 가능액',z?money(Math.abs(z.room)):'—');
+  const per=[];
+  if(z){
+   if(z.perBale!=null)per.push('베일당 '+money(z.perBale));
+   if(z.perKg!=null)per.push('kg당 '+money(z.perKg));
+   if(z.goalGap<0)warnings.push('목표 수익보다 '+money(-z.goalGap)+' 부족합니다.');
+   else per.push('목표 대비 +'+money(z.goalGap));
+  }
+  if(z&&z.profit<0)warnings.unshift('손실 예상');
+  if(orig.state==='check'&&modified)warnings.push('원자료 확인 필요');
+  notice.textContent=[...new Set(warnings),...per].join(' · ');notice.dataset.warn=String(warnings.length>0);
+  const line=(k,v,hi=false)=>{const tr=el('div',hi?'em':'row');tr.append(el('span',null,k),el('strong',null,money(v)));breakdown.append(tr)};
+  line('① 판매금액',o.gross);line('② 총지출',o.paid);line('통장에 남는 돈 ① − ②',z?.bank,true);
+  line('매출 공급가액',z?.net);line('매출 부가세',z?.outputVat);line('공제할 매입세액',o.credit);
+  line(z?.vatDue<0?'③ 이 거래의 매입세액 초과분':'③ 이 거래의 납부 예상액',z?Math.abs(z.vatDue):null,true);
+  line('부가세 정산 후 총수익',z?.profit,true);
+  if(b){
+   for(const t of [...new Set([1500000,2000000,2500000,3000000,3500000,b.target])].sort((a,b)=>a-b)){
+    const btn=el('button','plan');btn.type='button';btn.setAttribute('aria-pressed',String(t===b.target));btn.append(el('span',null,'수익 '+(t%10000===0?(t/10000).toLocaleString('ko-KR')+'만 원':money(t))),el('strong',null,money(b.price(t))));
+    btn.onclick=()=>{edits.target.value=inputMoney(t);show();edits.target.focus()};plans.append(btn);
+   }
+  }
+  summ.textContent=z?'부가세 내역과 목표별 판매가 · '+(z.vatDue<0?'매입 초과 ':'납부 예상 ')+money(Math.abs(z.vatDue)):'부가세 내역과 목표별 판매가';
+ }
+ function reset(){
+  if(orig.target==null)orig.target=2000000;
+  title.textContent=orig.title||'컨테이너 수익';note.textContent=orig.note||'';note.hidden=!note.textContent;
+  for(const k of Object.keys(edits))edits[k].value=inputMoney(orig[k]);
+  show();
+ }
+ revert.onclick=reset;
+ host.replaceChildren(panel);reset();
+ if(orig.expanded)details.open=true;
+ return {update(next){if(!active)return;orig={...orig,...next};reset()},destroy(){active=false;panel.remove()}};
+}
+root.VTProfit=Object.freeze({mount,calculate});
+})(window);
+</script>
+
+<style>
+#pMessenger #vtLibrary .vt-profit-wide{width:min(775px,94vw);padding:14px}
+#pMessenger #vtLibrary .vt-profit-wide .vt-cost-select{display:block;max-width:100%;width:100%;margin:6px 0}
+#pMessenger #vtLibrary .vt173-buttons button.vt-profit-btn{color:var(--vton);background:var(--vtpr);border-color:var(--vtpr);font-weight:700}
+#pMessenger #vtLibrary .vt-profit-wide .vtp-plan{display:grid}
+</style>
+</head><body>
   <nav role="tablist" aria-label="작업 고르기">
     <button type="button" id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="tabList" aria-label="메뉴 열기, 지금 화면: 스케줄"><span class="mi" aria-hidden="true">☰</span><span class="cur" id="menuCur">스케줄</span><span class="ca" aria-hidden="true">▾</span></button>
     <div class="tabs" id="tabList" role="none">
@@ -1340,7 +1498,7 @@
     <button type="button" id="deskOpen" aria-haspopup="dialog" aria-controls="desk" title="메뉴 찾기 · 업무 확인 (Alt+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>메뉴 찾기</span></button>
     <button role="tab" id="tNetwork" class="setbtn" aria-controls="pNetwork" aria-selected="false">네트워크</button>
     <button role="tab" id="tSet" aria-controls="pSet" aria-selected="false" class="setbtn" title="연결 · 로그인 · 알림 · 비밀번호(사장님만)">⚙ 설정</button>
-    <span id="shellVer" title="작업실 화면 버전">판 177</span>
+    <span id="shellVer" title="작업실 화면 버전">판 178</span>
   </nav>
   <dialog id="desk" aria-labelledby="deskTitle">
     <div id="deskHead"><h2 id="deskTitle">메뉴 찾기</h2><button id="deskMode" hidden>업무 확인</button><button id="deskClose" aria-label="닫기">×</button></div>
@@ -2476,13 +2634,13 @@ const priceHistory = (quotes) => {
         won(r.spent)+' ('+won(r.spent/r.kg)+'/kg)','부대비 '+won(r.fees)
       ].filter(Boolean).join(' · ');
     }
-    function forecastCost(q,byKey){
+    function forecastCost(q,byKey,ignoreChoice=false){
       const w=costs?.wholesale,registered=byKey.get(q.key)?.wholesaleEligible;
       const manual=choices.get(basisKey(q));
       const match=m=>cleanName(m.label)===cleanName(q.label)&&nameKey(m.port)===nameKey(q.port);
       const item=registered&&w?.items?.find(match);
       const v=item&&[...w.variants,...w.items].find(m=>match(m)&&(!q.edition||m.custom===q.edition)&&m.now?.yen===q.current&&(m.future?.yen??null)===(q.future??null)&&(m.previous?.yen??null)===(q.prev??null));
-      if(!manual&&!q.conflict&&v){
+      if((ignoreChoice||!manual)&&!q.conflict&&v){
         const warning=w.stale||v.show&&(!v.public||w.publicStale||v.now.diff!==0||v.now.bale!==v.public.bale);
         return {official:true,ref:null,item:v,now:v.now,future:v.future,previous:v.previous,why:'도매 등록 중량 · 보수적 원가',check:!!warning,fx:{day:w.date,v:w.jpy100,label:'송금'}};
       }
@@ -2512,7 +2670,13 @@ const priceHistory = (quotes) => {
         if(m.show){
           metric('도매몰 판매가',won(sale));
           metric('계산 판매가',won(c.container));
-          metric('게시가 예상이익',won(c.publicProfit),c.publicProfit<0?'vtl-warn':'');
+          const z=sale?priced178(q,x):null;
+            metric('정산 후 예상 수익',won(z?.profit),z?.profit<0?'vtl-warn':'vt173-key');
+            if(z){
+              metric('납부 예상액',z.vatDue>=0?won(z.vatDue):'매입 초과 '+won(-z.vatDue));
+              metric('목표 판매가 · 수익 200만 원',won(z.minimum));
+              metric(z.room>=0?'할인 가능액':'목표가까지 부족',won(Math.abs(z.room)),z.room<0?'vtl-warn':'vt173-key');
+            }
         }
         wrap.append(E('div',x.check?'vtl-warn':'vtl-note',online(x)+(m.public?.bale?' · 게시 '+won(m.public.bale)+'/베일':'')+(m.show?' · 부가세 포함 판매가':'')));
       }else wrap.append(E('div',x.check?'vtl-warn':'vtl-note',x.why+(c?'':' · 원가 미산정')));
@@ -2597,7 +2761,7 @@ const priceHistory = (quotes) => {
     }
     function costCSV(q,byKey){
       const x=forecastCost(q,byKey),recent=importMatches(q,byKey)[0];
-      return [x.fx?.day,x.fx?.v,x.fx?.label,x.ref?shortRow(x.ref):'',x.why,x.ref?.fees,x.now?.perKg,x.now?.perUnit,x.now?.total,x.future?.perKg,x.check?'확인 필요':'',x.fx?Math.round(q.current*x.fx.v/100):null,x.item?.kg??x.ref?.kg,x.now?.container,x.item?.public?.container,x.item?.public?.bale,x.now?.publicProfit,online(x),x.item?costs.wholesale.publicDate:'',x.future?.total,recent?.invoiceDate,recent?portName(recent):'',recent?.kg,recent?.spent,recent?Math.round(recent.spent/recent.kg):''];
+      return [x.fx?.day,x.fx?.v,x.fx?.label,x.ref?shortRow(x.ref):'',x.why,x.ref?.fees,x.now?.perKg,x.now?.perUnit,x.now?.total,x.future?.perKg,x.check?'확인 필요':'',x.fx?Math.round(q.current*x.fx.v/100):null,x.item?.kg??x.ref?.kg,x.now?.container,x.item?.public?.container,x.item?.public?.bale,x.item?.public?priced178(q,x)?.profit:null,online(x),x.item?costs.wholesale.publicDate:'',x.future?.total,recent?.invoiceDate,recent?portName(recent):'',recent?.kg,recent?.spent,recent?Math.round(recent.spent/recent.kg):'',x.now?.inVat,x.item?.public?priced178(q,x)?.vatDue:null,priced178(q,x)?.minimum,x.item?.public?priced178(q,x)?.room:null];
     }
     async function getCost(force=false){
       if(stop||!context.active()||costBusy||!cache?.costsAvailable)return;
@@ -2618,7 +2782,7 @@ const priceHistory = (quotes) => {
     }
 
     function csv(items,byKey){
-      const lines=[['견적일','시각','거래처','품목','원문 품목','FOB 항구','비교 기준','직전 견적일','직전 엔/kg','비교가 엔/kg','견적 당시 엔/kg','변동','차액 엔/kg','변동률(%)','예정 엔/kg','예정 차액 엔/kg','예정 변동률(%)','대조 필요','원문 사진 없음 표시','환율 기준일','100엔당 원','환율 종류','수입 기준 건','비교 방식','부대비 원','예상 원/kg','예상 원/단위','예상 원가 합계','예정가 적용 원/kg','원가 확인','FOB 원/kg','중량 kg','계산 판매가','게시 판매가','게시 베일가','게시가 예상이익','홈페이지 대조','게시일','예정 총원가','최근 수입 송장일','실적 출항지','수입 중량 kg','수입 실지출 원','수입 실지출 원/kg']];
+      const lines=[['견적일','시각','거래처','품목','원문 품목','FOB 항구','비교 기준','직전 견적일','직전 엔/kg','비교가 엔/kg','견적 당시 엔/kg','변동','차액 엔/kg','변동률(%)','예정 엔/kg','예정 차액 엔/kg','예정 변동률(%)','대조 필요','원문 사진 없음 표시','환율 기준일','100엔당 원','환율 종류','수입 기준 건','비교 방식','부대비 원','예상 원/kg','예상 원/단위','예상 원가 합계','예정가 적용 원/kg','원가 확인','FOB 원/kg','중량 kg','계산 판매가','게시 판매가','게시 베일가','게시가 예상이익','홈페이지 대조','게시일','예정 총원가','최근 수입 송장일','실적 출항지','수입 중량 kg','수입 실지출 원','수입 실지출 원/kg','공제 예상 원','납부 예상 원(음수는 매입 초과)','목표 판매가 원','할인 가능 원(음수는 목표가 미달)']];
       for(const q of items)lines.push([q.day,q.time,roomName(byKey.get(q.key)),q.title,q.label,q.place,sourceOf(q),q.prevQuote?.day,q.prevQuote?.current,q.prev,q.current,trendName[q.trend],q.delta,q.pct==null?null:Number(q.pct.toFixed(2)),q.future,q.planDelta,q.planPct==null?null:Number(q.planPct.toFixed(2)),q.conflict?'원문 확인':'',q.noPhoto?'사진 없음':'',...costCSV(q,byKey)]);
       const field=value=>{let s=String(value??'').replace(/[\r\n\t]/g,' ');if(typeof value!=='number'&&/^\s*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
       const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(row=>row.map(field).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
@@ -3323,8 +3487,8 @@ const priceHistory = (quotes) => {
       const projected=()=>{
         const c=actual.now,p=Number(sale.value)||c?.container;
         if(!c||!actual.official||!p||!Number.isFinite(c.inVat)){info.textContent='중량과 단가를 저장하면 원가를 다시 계산합니다.';return}
-        const net=p/1.1-(c.total-c.inVat);
-        info.textContent='저장된 원가 기준 · 예상이익 '+won(net)+' · 공급가 대비 '+n(Math.round(net/(p/1.1)*1000)/10)+'%';
+        const z=priced178(q,actual,p),net=z?.profit;
+        info.textContent='저장된 원가 기준 · 예상이익 '+won(net)+' · 공급가 대비 '+(z?z.margin.toFixed(2)+'%':'—');
       };sale.oninput=projected;projected();
       const memo=field175(grid,'★ 중요 메모 · 내부 전용',q.memo,'area','거래 조건을 기록하세요');
       const pinned=field175(grid,'맨 위에 중요 메모 고정',q.pinnedMemo,'checkbox');
@@ -3337,6 +3501,49 @@ const priceHistory = (quotes) => {
         await ledgerOp175(q,'edit',{title:title.value,locked:lock.checked,current:number(now),future:number(plan),kg:number(kg),count:number(count),sale:number(sale),memo:memo.value,pin:pinned.checked,custom:custom.value})
       }));
     }
+    function quoteProfit178(q,x,sale){
+      if(!x.official||!x.item||!x.now)return null;
+      const m=x.item,c=x.now,published=m.public?.container;
+      const note=[published?'현재 게시가 기준':'계산 판매가 기준','FOB '+n(q.current)+'엔/kg',n(m.kg)+'kg'+(m.indicative?' 가정 · 실중량 미확인':''),'대전 운송비와 송금·물류 여유분 포함'];
+      if(costs?.wholesale?.stale||costs?.wholesale?.publicStale)note.push('최근 고시 자료 · 환율과 게시일 확인');
+      if(q.future!=null)note.push('예정 단가 미적용');
+      return {title:'도매 견적 · '+q.title,gross:sale??published??c.container,paid:c.total,credit:c.inVat,qty:m.bales||null,kg:m.kg,state:'estimate',note:note.join(' · ')};
+    }
+    function priced178(q,x,sale){
+      const o=quoteProfit178(q,x,sale);
+      return o?window.VTProfit.calculate(o):null;
+    }
+    function profit178(q,by){
+      const x=forecastCost(q,by,true),base=quoteProfit178(q,x);
+      const d=dialog175(q,'수익 · 가격 협상'),slot=E('div'),l=E('label','vtl-note','수익 계산 기준');
+      d.classList.add('vt-profit-wide');
+      const src=[['','도매몰 보수적 원가 · 현재 견적']];
+      const all=costs?.records||[],counts=new Map(),sku=mat(q);
+      for(const r of all)if(r.id!=null)counts.set(String(r.id),(counts.get(String(r.id))||0)+1);
+      const rows=all.filter(y=>sku&&!q.conflict&&y.materialId===sku&&String(y.id??'').trim()&&counts.get(String(y.id))===1&&y.kg>0&&!ambiguous175(y)&&/^(베일|짝|bales?|pcs)$/i.test(y.unit||'')).sort((a,b)=>String(b.invoiceDate).localeCompare(String(a.invoiceDate)));
+      for(const r of rows)src.push([String(r.id),'수입 '+r.id+' · '+shortRow(r)+(r.complete?' · 정산':' · 예상')]);
+      const sel=select('도매 원가 또는 수입 건','vt-cost-select',src);
+      const hint=E('div','vtl-note');
+      const update=()=>{
+        const y=rows.find(z=>String(z.id)===sel.value);
+        let opt=base;
+        hint.textContent='';
+        if(y){
+          const sync=y.profitBasis;
+          const msg=['선택한 수입 건 '+y.id,'수입현황 '+(costs?.asOf||'기준일 확인'),base?'현재 '+(x.item?.public?.container?'게시가':'계산가')+'에 판매하는 가정':'판매가 입력 필요'];
+          if(y.supplier!==by.get(q.key)?.supplierHint)msg.push('견적 거래처와 수입 공급자 다름');
+          if(!samePort175(y,q))msg.push('출항지 다름');
+          if(!sync)msg.push('저장된 자료에 매입세액 없음 · 수입현황 동기화 또는 직접 입력');
+          if(sync?.note)msg.push(sync.note);
+          opt={title:'수입 원가 · '+q.title,gross:base?.gross??null,paid:sync?sync.paid:(y.complete?y.spent:y.estSpent),credit:sync?.credit??null,kg:y.kg,qty:sync?sync.qty:qty175(y),state:sync?.state==='check'?'check':sync?.state==='pending'?'pending':'estimate',note:msg.join(' · ')};
+        }
+        if(!opt)opt={title:q.title,paid:null,credit:null,gross:null,kg:null,qty:null,state:'check',note:'환율 또는 등록 원가를 확인하세요. 직접 입력해서 가정할 수 있습니다.'};
+        window.VTProfit.mount(slot,{...opt,expanded:true});
+      };
+      sel.onchange=update;l.append(sel);d.append(l,hint,slot,E('div','vtl-note','계산 기준을 바꾸면 입력이 초기화됩니다. 실제 변경은 품목·메모 수정 후 도매몰 반영에서 승인합니다.'));
+      update();
+    }
+
     function status175(el,q,by){
       const x=forecastCost(q,by),m=x.item,c=x.now;
       if(!x.official||!m||!c)return;
@@ -3346,8 +3553,8 @@ const priceHistory = (quotes) => {
         (q.planPct==null?m.approvedPlan!=null:Math.abs(q.planPct-(m.approvedPlan??-1000))>0.01);
       a.append(E('strong',change?'l175-plan':'',change?'승인 대기 · 게시 전':'확정 기준 연결'),u);
       if(c.publicProfit!=null&&m.public?.container){
-        const pc=Math.round(c.publicProfit*1100/m.public.container)/10;
-        a.append(E('span',c.publicProfit<2000000?'vtl-warn':'','게시가 기준 이익률 '+n(pc)+'%'+(c.publicProfit<2000000?' · 목표 미달':'')));
+        const z=priced178(q,x),pc=z?.margin;
+        if(z)a.append(E('span',z.goalGap<0?'vtl-warn':'','게시가 수익률 '+pc.toFixed(2)+'%'+(z.goalGap<0?' · 목표 미달':'')));
       }
       if(q.manualSale)a.append(E('span','l175-est','판매가 직접 지정'));
       el.append(a);
@@ -3359,6 +3566,8 @@ const priceHistory = (quotes) => {
       d.append(sub,state);
       if(x.official&&c&&m){
         sub.append(E('b','','게시 중 '+(m.public?won(m.public.container):'확인 필요')),E('strong','','계산 판매가 '+won(c.container)),E('span','',n(m.kg)+'kg'+(m.indicative?' 기준 · 실제 중량 변동 가능':'')),E('span','',n(q.current)+'엔/kg'));
+        const z=priced178(q,x,c.container);
+        if(z)sub.append(E('strong',z.goalGap<0?'vtl-warn':'','계산 판매가 기준 · 정산 후 예상 '+won(z.profit)+(z.goalGap<0?' · 목표보다 '+won(-z.goalGap)+' 부족':'')));
         if(q.future!=null) d.append(E('p','l175-plan','예정 '+n(q.future)+'엔 · '+signed(q.planPct,2)+'% 안내만 공개합니다. 현재 판매가에는 적용하지 않습니다.'));
       }
       d.append(E('p','vtl-note','이 품목의 판매가 계산 기준만 반영합니다. 직접 지정한 판매가는 고정되며, 자동 계산 가격은 환율에 따라 달라집니다. 매입가와 중요 메모는 비공개입니다.'));
@@ -3411,6 +3620,7 @@ const priceHistory = (quotes) => {
       }
     }
     function ops175row(controls,q,by){
+      controls.prepend(action('수익·협상',()=>profit178(q,by),'vt-profit-btn'));
       controls.append(action('품목·메모 수정',()=>edit175(q)),action('도매몰 반영',()=>approval175(q,by)));
     }
 
@@ -3488,6 +3698,7 @@ const priceHistory = (quotes) => {
         row.oncontextmenu=e=>{
           if(e.target.closest('textarea,input,select,a,button')||window.getSelection()?.toString())return;
           const actions=[['가격 이력',expandHistory],['원가 근거',expandCalc],['견적 원문',expandSource],['이 품목 CSV 저장',()=>csv([v],byKey)]];
+          if(v.activeItem&&v.edition)actions.unshift(['수익·협상',()=>profit178(v,byKey)]);
           if(v.photos)actions.push(['사진 보기·연결',()=>pgShow(v,byKey)]);
           window.vtPop?.show(e,actions,row);
         };
